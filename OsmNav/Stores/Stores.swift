@@ -1,4 +1,5 @@
 import Foundation
+import UIKit
 
 /** Kleiner Helfer: Codable-Listen in UserDefaults (Ersatz für JSON-in-SharedPreferences). */
 private enum DefaultsCodable {
@@ -281,27 +282,87 @@ final class OfflinePlacesStore {
     /** Anzahl je Paket (für die Paketliste, ohne die Suchwörter aufzubereiten). */
     private var counts: [String: Int] = [:]
     private let lock = NSLock()
+    /** Zählt je Paket jedes Ersetzen/Löschen — ohne Sperre Dekodiertes wird nur übernommen, wenn es noch aktuell ist. */
+    private var generations: [String: Int] = [:]
 
     private func file(_ regionId: String) -> URL { directory.appendingPathComponent("\(regionId).json") }
+    /** Winzige Nebendatei mit der Anzahl — die Paketliste muss dafür nicht das ganze JSON lesen. */
+    private func countFile(_ regionId: String) -> URL { directory.appendingPathComponent("\(regionId).count") }
+
+    init() {
+        // Wenig Speicher (iPhone 6 mit 1 GB): aufbereitete Suchwörter verwerfen, sie werden bei der
+        // nächsten Suche neu gelesen. Sonst beendet iOS die App bei großen Downloads.
+        NotificationCenter.default.addObserver(forName: UIApplication.didReceiveMemoryWarningNotification, object: nil, queue: nil) { [weak self] _ in
+            self?.dropCache()
+        }
+    }
+
+    func dropCache() {
+        lock.lock(); cache.removeAll(); lock.unlock()
+    }
 
     func replace(regionId: String, places: [OverpassPlace]) {
         try? JSONEncoder().encode(places).write(to: file(regionId), options: .atomic)
-        lock.lock(); cache[regionId] = nil; counts[regionId] = places.count; lock.unlock()
+        try? Data("\(places.count)".utf8).write(to: countFile(regionId), options: .atomic)
+        lock.lock(); cache[regionId] = nil; counts[regionId] = places.count; generations[regionId, default: 0] += 1; lock.unlock()
     }
 
     func delete(regionId: String) {
         try? FileManager.default.removeItem(at: file(regionId))
-        lock.lock(); cache[regionId] = nil; counts[regionId] = nil; lock.unlock()
+        try? FileManager.default.removeItem(at: countFile(regionId))
+        lock.lock(); cache[regionId] = nil; counts[regionId] = nil; generations[regionId, default: 0] += 1; lock.unlock()
     }
 
     func count(regionId: String) -> Int {
-        lock.lock(); defer { lock.unlock() }
-        if let count = counts[regionId] ?? cache[regionId]?.count { return count }
+        // Lesen/Dekodieren OHNE Sperre: die Paketliste ruft das auf dem Main-Thread auf, während
+        // `warmUp` im Hintergrund große Pakete dekodiert — mit Sperre stand die Oberfläche so lange.
+        lock.lock()
+        let known = counts[regionId] ?? cache[regionId]?.count
+        let generation = generations[regionId, default: 0]
+        lock.unlock()
+        if let known { return known }
+        if let data = try? Data(contentsOf: countFile(regionId)), let stored = Int(String(decoding: data, as: UTF8.self)) {
+            lock.lock()
+            if generations[regionId, default: 0] == generation { counts[regionId] = stored }
+            lock.unlock()
+            return stored
+        }
+        // Ältere Daten ohne Nebendatei: einmal zählen und die Nebendatei nachtragen.
         guard let data = try? Data(contentsOf: file(regionId)),
               let places = try? JSONDecoder().decode([OverpassPlace].self, from: data) else { return 0 }
-        counts[regionId] = places.count
+        try? Data("\(places.count)".utf8).write(to: countFile(regionId), options: .atomic)
+        lock.lock()
+        if generations[regionId, default: 0] == generation { counts[regionId] = places.count }
+        lock.unlock()
         return places.count
     }
+
+    /**
+     * Für die Paketliste (Haupt-Thread): nie das große JSON lesen. Fehlt die Nebendatei (Daten von vor
+     * 0.11.0), wird im Hintergrund gezählt und die Liste danach aktualisiert; bis dahin 0.
+     */
+    func countWithoutWaiting(regionId: String) -> Int {
+        lock.lock()
+        let known = counts[regionId] ?? cache[regionId]?.count
+        lock.unlock()
+        if let known { return known }
+        if let data = try? Data(contentsOf: countFile(regionId)), let stored = Int(String(decoding: data, as: UTF8.self)) {
+            lock.lock(); counts[regionId] = stored; lock.unlock()
+            return stored
+        }
+        lock.lock()
+        let started = counting.insert(regionId).inserted
+        lock.unlock()
+        if started {
+            DispatchQueue.global(qos: .utility).async {
+                _ = self.count(regionId: regionId)
+                self.lock.lock(); self.counting.remove(regionId); self.lock.unlock()
+                DispatchQueue.main.async { OfflineMapsManager.shared.setNeedsRefresh() }
+            }
+        }
+        return 0
+    }
+    private var counting: Set<String> = []
 
     /** Lädt alle Pakete im Hintergrund in den Speicher, damit schon die erste Offline-Suche flott ist
      *  (≈ 40.000 Einträge aufbereiten dauert sonst beim ersten Tastendruck über eine Sekunde). */
@@ -313,8 +374,11 @@ final class OfflinePlacesStore {
     }
 
     private func entries(_ regionId: String) -> [Entry] {
-        lock.lock(); defer { lock.unlock() }
-        if let cached = cache[regionId] { return cached }
+        lock.lock()
+        let cachedEntries = cache[regionId]
+        let generation = generations[regionId, default: 0]
+        lock.unlock()
+        if let cachedEntries { return cachedEntries }
         guard let data = try? Data(contentsOf: file(regionId)),
               let places = try? JSONDecoder().decode([OverpassPlace].self, from: data) else { return [] }
         // Auch ältere, schon gespeicherte Daten von Nur-Nummer-Namen („4“, „Q-3“, „4 12“) befreien.
@@ -323,7 +387,10 @@ final class OfflinePlacesStore {
             return Entry(place: place, words: nameWords + Self.normalizedWords(place.locality ?? ""), nameWords: nameWords,
                          joinedName: nameWords.joined())
         }
-        cache[regionId] = loaded
+        // Inzwischen ersetzt/gelöscht (`replace`/`delete`)? Dann nichts Veraltetes zwischenspeichern.
+        lock.lock()
+        if generations[regionId, default: 0] == generation { cache[regionId] = loaded }
+        lock.unlock()
         return loaded
     }
 

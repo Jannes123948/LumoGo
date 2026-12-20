@@ -1,7 +1,7 @@
 import SwiftUI
 
 /**
- * Liquid Glass ab iOS 26, auf iOS 16–25 bleibt der bisherige Look (Material/Farbflächen).
+ * Liquid Glass ab iOS 26, auf iOS 16–25 schlichte, deckende Farbflächen (kein Glas, keine Unschärfe-Imitation).
  *
  * Zwei Bedingungen müssen erfüllt sein: Die App wurde mit dem iOS-26-SDK gebaut (Xcode 26,
  * Swift ≥ 6.2 — mit Xcode 16 wird der Glass-Code per `#if compiler` gar nicht erst kompiliert)
@@ -180,7 +180,7 @@ extension View {
     /** Runder Kartenknopf. */
     func glassCircle() -> some View {
         modifier(GlassSurface(shape: Circle(), tint: nil, interactive: true,
-                              fallback: AnyShapeStyle(.regularMaterial), shadowRadius: 3))
+                              fallback: AnyShapeStyle(Color(.secondarySystemBackground)), shadowRadius: 3))
     }
 
     /** Eingefärbte Fläche (Navigationsleisten): Glas mit Farbton, sonst die Farbe selbst. */

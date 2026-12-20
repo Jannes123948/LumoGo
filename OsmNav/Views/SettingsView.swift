@@ -59,6 +59,10 @@ struct SettingsView: View {
                     NavigationLink { SearchSettingsPage() } label: {
                         SettingsRow(title: "Suche & Orte", symbol: "magnifyingglass", color: .purple)
                     }
+                    NavigationLink { MusicSettingsPage() } label: {
+                        SettingsRow(title: "Musik", symbol: "music.note", color: .pink,
+                                    value: settings.musicButton ? String(localized: "An") : String(localized: "Aus"))
+                    }
                 } header: {
                     Text("Unterwegs")
                 }
@@ -86,7 +90,7 @@ struct SettingsView: View {
                             .foregroundStyle(.red)
                     }
                 } footer: {
-                    Text("Favoriten, Suchverlauf, Fahrtenbuch und Offline-Karten bleiben erhalten.\n\nKartendaten © OpenStreetMap-Mitwirkende · Kacheln: OpenFreeMap · Routing: OSRM · Suche: Nominatim/Overpass")
+                    Text("Favoriten, Suchverlauf, Fahrtenbuch und Offline-Karten bleiben erhalten.\n\nKartendaten © OpenStreetMap-Mitwirkende · Kacheln: OpenFreeMap · Routing: OSRM · Meiden: © openrouteservice.org by HeiGIT, Valhalla (FOSSGIS) · Suche: Photon, Nominatim, Overpass · Wetter: Open-Meteo")
                 }
             }
             .navigationTitle("Einstellungen")
@@ -120,6 +124,7 @@ private struct SettingsHeaderCard: View {
             VStack(alignment: .leading, spacing: 4) {
                 Text("LumoGo").font(.title2.weight(.bold))
                 Text("Version \(version)").font(.subheadline).foregroundStyle(.secondary)
+                Text(verbatim: "„\(AppInfo.codename)“").font(.subheadline.weight(.semibold)).foregroundStyle(.tint)
                 HStack(spacing: 6) {
                     Label(settings.routingProfile.label, systemImage: settings.routingProfile.symbol)
                     if settings.fullyOffline || settings.offlineMapsOnly {
@@ -270,11 +275,19 @@ private struct MapSettingsPage: View {
 
 private struct MapStyleSettingsPage: View {
     @EnvironmentObject private var settings: AppSettings
+    @State private var confirmOsm = false
+
+    /** OSM-Karte gibt es offline nicht: bei „Komplett offline“ erst nachfragen. */
+    private var engine: Binding<MapEngine> {
+        Binding(get: { settings.mapEngine }, set: { engine in
+            if engine == .osm, settings.fullyOffline { confirmOsm = true } else { settings.mapEngine = engine }
+        })
+    }
 
     var body: some View {
         Form {
             Section {
-                Picker(selection: $settings.mapEngine) {
+                Picker(selection: engine) {
                     ForEach(MapEngine.allCases) { Text($0.label).tag($0) }
                 } label: {
                     SettingsRow(title: "Karte", symbol: "map.fill", color: .green)
@@ -308,29 +321,122 @@ private struct MapStyleSettingsPage: View {
                     SettingToggle("Kompass-Knopf", symbol: "safari.fill", color: .red, isOn: $settings.showCompassButton)
                 }
             }
+            Section {
+                Picker(selection: $settings.glassFps) {
+                    Text("30 fps (sparsam)").tag(30)
+                    Text(verbatim: "60 fps").tag(60)
+                } label: {
+                    SettingsRow(title: "Bildrate", symbol: "speedometer", color: .blue)
+                }
+            } footer: {
+                Text("60 fps bewegt die Karte flüssiger, 30 fps schont den Akku.")
+            }
         }
         .navigationTitle("Kartenstil")
+        .alert("Komplett offline ausschalten?", isPresented: $confirmOsm) {
+            Button("Nein", role: .cancel) {}
+            Button("Ja") {
+                settings.fullyOffline = false
+                settings.mapEngine = .osm
+            }
+        } message: {
+            Text("Die OSM-Karte gibt es nicht offline — mit „Komplett offline“ bliebe sie leer. Zur OSM-Karte wechseln und „Komplett offline“ ausschalten? Routing, Suche und Karte nutzen dann wieder das Internet.")
+        }
     }
 }
 
+/**
+ * Alles zu Offline an EINER Stelle (früher: Modus unter Karte, Datenquelle unter Navigation → Mehr,
+ * Pakete nur über den Hauptbildschirm): Modus, Offline-Karten, Quelle für Suche & Routing.
+ */
 private struct MapOfflineSettingsPage: View {
     @EnvironmentObject private var settings: AppSettings
+    @ObservedObject private var manager = OfflineMapsManager.shared
+    @State private var showPacks = false
+    @State private var confirmReload = false
+
+    /** „Komplett offline“ schließt „Nur Offline-Karten“ ein — der Schalter zeigt dann „an“. */
+    private var mapsOnly: Binding<Bool> {
+        Binding(get: { settings.offlineMapsOnly || settings.fullyOffline }, set: { settings.offlineMapsOnly = $0 })
+    }
+
+    private var packsValue: String {
+        guard !manager.packs.isEmpty else { return String(localized: "Keine") }
+        let bytes = manager.packs.reduce(Int64(0)) { $0 + Int64($1.bytes) }
+        return "\(manager.packs.count) · \(ByteCountFormatter.string(fromByteCount: bytes, countStyle: .file))"
+    }
 
     var body: some View {
         Form {
             Section {
-                SettingToggle("Nur Offline-Karten verwenden", symbol: "map", color: .gray, isOn: $settings.offlineMapsOnly)
+                SettingToggle("Nur Offline-Karten verwenden", symbol: "map", color: .gray, isOn: mapsOnly)
                     .disabled(settings.fullyOffline)
                 SettingToggle("Komplett offline", symbol: "wifi.slash", color: .gray, isOn: $settings.fullyOffline)
             } header: {
-                Text("Offline")
+                Text("Modus")
             } footer: {
                 Text(settings.mapEngine == .osm && (settings.offlineMapsOnly || settings.fullyOffline)
                      ? "Achtung: Offline-Pakete gibt es nur für die Vektorkarte (MapLibre) — die OSM-Karte bleibt offline leer. Oben „MapLibre“ wählen."
                      : "Nur Offline-Karten: Die Karte lädt nichts aus dem Internet und zeigt nur heruntergeladene Gebiete (spart Datenvolumen). Komplett offline: auch Routing, Suche und Ort-Infos nur aus den Offline-Daten. Eigene Offline-Downloads funktionieren trotzdem.")
             }
+            Section {
+                Button { showPacks = true } label: {
+                    HStack {
+                        SettingsRow(title: "Offline-Karten verwalten", symbol: "arrow.down.circle.fill", color: .blue, value: packsValue)
+                        Image(systemName: "chevron.right").font(.footnote.weight(.semibold)).foregroundStyle(.tertiary)
+                    }
+                }
+                .foregroundStyle(.primary)
+                if manager.activeDownloadFraction != nil {
+                    Label("Downloads laufen — es lädt immer nur ein Paket gleichzeitig, weitere warten in der Reihe.", systemImage: "arrow.down.circle")
+                        .font(.footnote)
+                        .foregroundStyle(.secondary)
+                }
+                SettingToggle("Neues Design (Beta)", symbol: "sparkles", color: .purple, isOn: $settings.offlineNewDesign)
+            } header: {
+                Text("Offline-Karten")
+            } footer: {
+                Text("Neues Design: Speicherübersicht, Paket-Karten mit Restzeit und Tempo, Gebietswahl mit Größenschätzung. Noch in Arbeit — bei Problemen einfach ausschalten.")
+            }
+            Section {
+                Picker(selection: $settings.offlineRoadSource) {
+                    ForEach(OfflineRoadSource.allCases) { Text($0.label).tag($0) }
+                } label: {
+                    SettingsRow(title: "Offline-Daten aus", symbol: "point.3.connected.trianglepath.dotted", color: .purple)
+                }
+                SettingToggle("Rad- und Fußwege mitladen", symbol: "figure.walk", color: .green, isOn: $settings.offlinePaths)
+                SettingToggle("Bau-Details anzeigen", symbol: "stopwatch", color: .indigo, isOn: $settings.offlineBuildDetails)
+                if manager.packs.contains(where: { $0.isComplete }) {
+                    Button { confirmReload = true } label: {
+                        SettingsRow(title: "Daten aller Pakete neu laden", symbol: "arrow.clockwise", color: .orange)
+                    }
+                    .foregroundStyle(.primary)
+                }
+            } header: {
+                Text("Suche & Routing offline")
+            } footer: {
+                Text("Gilt für Offline-Routing UND Offline-Suche. Kartenkacheln: in Sekunden fertig, auch für große Gebiete, Suche mit Adressen und Straßen; Routing ohne Abbiegeverbote und echte Tempolimits (Tempo nach Straßenart, innerorts 50). Overpass: genauere Routing-Daten, Suche nur mit benannten Orten (keine Adressen), aber der Server ist oft überlastet — klappt eine Quelle nicht, wird automatisch die andere versucht. Rad- und Fußwege aus: nur Straßen, kleiner und schneller, reicht fürs Auto; an: auch Feld-, Rad- und Fußwege fürs Fahrrad oder zu Fuß. Gilt für neu geladene Daten — bestehende Pakete mit „Daten aller Pakete neu laden“ aktualisieren. Bau-Details: beim Paket stehen die Zeit fürs Laden der Kacheln (Internet bzw. Speicher) und fürs Bauen (iPhone) und was gerade bremst.")
+            }
         }
         .navigationTitle("Offline")
+        .sheet(isPresented: $showPacks) { OfflineMapsScreen() }
+        .confirmationDialog("Suchdaten und Straßennetz aller Pakete mit den aktuellen Einstellungen neu laden? Die Pakete werden nacheinander bearbeitet.",
+                            isPresented: $confirmReload, titleVisibility: .visible) {
+            Button("Neu laden") { OfflineMapsManager.shared.refreshAllPacks() }
+        }
+    }
+}
+
+/** Offline-Karten im gewählten Design (Einstellungen → Karte → Offline → „Neues Design (Beta)“). */
+struct OfflineMapsScreen: View {
+    @EnvironmentObject private var settings: AppSettings
+
+    var body: some View {
+        if settings.offlineNewDesign {
+            OfflineDownloaderView()
+        } else {
+            OfflineMapsView()
+        }
     }
 }
 
@@ -733,6 +839,7 @@ private struct NavigationSettingsPage: View {
 
 private struct RouteSettingsPage: View {
     @EnvironmentObject private var settings: AppSettings
+    @State private var habitCount = 0
 
     var body: some View {
         Form {
@@ -771,13 +878,33 @@ private struct RouteSettingsPage: View {
             } footer: {
                 Text("Lupe in der Navi-Leiste bzw. „Auf der Route“ vor dem Start: Tankstellen, Rastplätze, Supermärkte, Toiletten, Essen, Parken, Ladesäulen entlang der Strecke — mit Umweg in Minuten; Antippen fügt einen Zwischenstopp ein. Größere Bereiche dauern länger.")
             }
+            Section {
+                SettingToggle("Meine Strecken lernen", symbol: "brain.head.profile", color: .purple, isOn: $settings.learnRoutes)
+                SettingToggle("Kürzere Strecke bevorzugen", symbol: "arrow.triangle.swap", color: .teal, isOn: $settings.preferShorterRoute)
+                Button(role: .destructive) {
+                    RouteHabitStore.clear()
+                    habitCount = 0
+                } label: {
+                    SettingsRow(title: "Gelernte Strecken löschen", symbol: "trash.fill", color: .red, value: "\(habitCount)")
+                        .foregroundStyle(.red)
+                }
+                .disabled(habitCount == 0)
+            } header: {
+                Text("Gewohnte Strecken")
+            } footer: {
+                Text("Lernen: Fährst du von ungefähr demselben Start zum selben Ziel mindestens zweimal gleich (und öfter als anders), schlägt LumoGo diese Strecke zuerst vor — auch wenn die Berechnung eine andere für besser hält. Gelernt wird nur bei Ankunft, mit dem Auto und bei einem Ziel ohne Zwischenstopp; alles bleibt auf dem Gerät. Kürzere Strecke: bei Alternativrouten die kürzeste wählen, wenn sie höchstens etwa 12 % länger dauert.")
+            }
         }
+        .onAppear { habitCount = RouteHabitStore.count }
         .navigationTitle("Route")
     }
 }
 
 private struct AvoidSettingsPage: View {
     @EnvironmentObject private var settings: AppSettings
+    @Environment(\.openURL) private var openURL
+
+    private var hasKey: Bool { !settings.orsKey.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty }
 
     var body: some View {
         Form {
@@ -787,8 +914,34 @@ private struct AvoidSettingsPage: View {
                 SettingToggle("Fähren meiden", symbol: "ferry.fill", color: .teal, isOn: $settings.avoidFerries)
             } header: {
                 Text("Route meiden")
+            }
+            Section {
+                HStack(spacing: 12) {
+                    SettingsIcon(symbol: "key.fill", color: .teal)
+                    TextField("OpenRouteService-Schlüssel (kostenlos)", text: $settings.orsKey)
+                        .textInputAutocapitalization(.never)
+                        .autocorrectionDisabled()
+                        .font(.footnote.monospaced())
+                    if hasKey {
+                        Button { settings.orsKey = "" } label: {
+                            Image(systemName: "xmark.circle.fill").foregroundStyle(.secondary)
+                        }
+                        .buttonStyle(.plain)
+                    }
+                }
+                if !hasKey {
+                    Button { openURL(OpenRouteServiceClient.signupURL) } label: {
+                        Label("Kostenlosen Schlüssel holen", systemImage: "arrow.up.right.square")
+                    }
+                }
+            } header: {
+                Text(verbatim: "OpenRouteService")
             } footer: {
-                Text("Nur Profil Auto und nur online. Der Streckenverlauf kommt vom Valhalla-Server (FOSSGIS), die Abbiegehinweise berechnet wie gewohnt OSRM. Lässt sich Maut oder eine Fähre nicht umgehen, sagt die App es. Ohne Internet (Offline-Routing) wird „Meiden“ nicht berücksichtigt. Auf langen Strecken kann die Route stellenweise vom Idealverlauf abweichen. GPX-Touren sind ausgenommen. Auch im Routen-Panel unter dem Profil umschaltbar.")
+                Text("Nur Profil Auto und nur online. Den Streckenverlauf liefert OpenRouteService (mit eigenem, kostenlosem Schlüssel, bis 2000 Routen am Tag) oder ohne Schlüssel der Valhalla-Server (FOSSGIS); die Abbiegehinweise berechnet wie gewohnt OSRM. Lässt sich Maut oder eine Fähre nicht umgehen, sagt die App es. Ohne Internet (Offline-Routing) wird „Meiden“ nicht berücksichtigt. Auf langen Strecken kann die Route stellenweise vom Idealverlauf abweichen. GPX-Touren sind ausgenommen. Auch im Routen-Panel unter dem Profil umschaltbar.")
+            }
+            Section {
+            } footer: {
+                Text("Streckenverlauf beim Meiden: © openrouteservice.org by HeiGIT bzw. Valhalla (FOSSGIS) · Kartendaten © OpenStreetMap-Mitwirkende")
             }
         }
         .navigationTitle("Route meiden")
@@ -815,8 +968,9 @@ private struct FuelCostSettingsPage: View {
             } header: {
                 Text("Spritkosten")
             } footer: {
-                Text("Geschätzte Kosten je Route (Profil Auto) und im Fahrtenbuch: Strecke × Verbrauch × Literpreis. Mit Tankerkönig-Schlüssel (Suche & Orte → Spritpreise) wird der aktuelle Durchschnittspreis der Tankstellen in der Nähe genommen, sonst der eigene Literpreis.")
+                Text("Geschätzte Kosten je Route (Profil Auto) und im Fahrtenbuch: Strecke × Verbrauch × Literpreis. Mit Tankerkönig-Schlüssel (unten bei „Spritpreise“) wird der aktuelle Durchschnittspreis der Tankstellen in der Nähe genommen, sonst der eigene Literpreis.")
             }
+            FuelPriceSection()
         }
         .navigationTitle("Spritkosten")
     }
@@ -840,6 +994,20 @@ private struct NavDisplaySettingsPage: View {
                 Text("Während der Navigation")
             } footer: {
                 Text("Pfeil flüssig: gleitet zwischen den GPS-Punkten, statt zu springen; die Karte fährt gleichmäßig mit. Pfeil unten: mehr Strecke voraus im Blick (wie Google Maps). Straßenname ohne Navigation: unter dem Pfeil, solange die Karte dir folgt (kommt mit dem Einrasten auf die Straße, offline aus den Routing-Daten). Abbiegepfeil: weißer Pfeil auf der Straße am nächsten Manöver. Autobahn-Leiste: auf der Autobahn die nächsten Ausfahrten und Rastanlagen mit Entfernung, deine Ausfahrt hervorgehoben (OpenStreetMap, nur online berechnete Auto-Routen).")
+            }
+            Section {
+                SettingToggle("Rastanlagen unten rechts", symbol: "fuelpump.fill", color: .blue, isOn: $settings.restAreaPanel)
+            } header: {
+                Text("Rastanlagen")
+            } footer: {
+                Text("Auf der Autobahn stehen unten rechts die nächsten Rastanlagen und Parkplätze mit Entfernung und Symbolen für Tankstelle, Ladesäule, Restaurant, Café und WC (OpenStreetMap, nur online berechnete Auto-Routen). Die Autobahn-Leiste oben zeigt dann nur Ausfahrten und Kreuze.")
+            }
+            Section {
+                SettingToggle("Head-up-Anzeige spiegeln", symbol: "arrow.up.and.down.righttriangle.up.righttriangle.down", color: .indigo, isOn: $settings.headUpMirror)
+            } header: {
+                Text("Head-up-Anzeige")
+            } footer: {
+                Text("Während der Navigation öffnet der Knopf rechts eine schwarze Anzeige mit Pfeil, Entfernung und Tempo. Nachts das iPhone flach aufs Armaturenbrett legen (Oberkante zur Scheibe): Gespiegelt ist die Spiegelung in der Windschutzscheibe richtig herum lesbar. Antippen zeigt die Knöpfe.")
             }
         }
         .navigationTitle("Anzeige")
@@ -867,6 +1035,13 @@ private struct NavGuidanceSettingsPage: View {
                 Text("Autobahn")
             } footer: {
                 Text("Vor deiner Ausfahrt sagt die App einmal etwa 1,5 km vorher und einmal kurz davor, auf welche Seite du dich einordnen sollst („Bald Ausfahrt 78 – bitte rechts einordnen“). Nur mit online berechneten Auto-Routen.")
+            }
+            Section {
+                SettingToggle("Kehrtwende erlauben", symbol: "arrow.uturn.left", color: .red, isOn: $settings.rerouteUTurn)
+            } header: {
+                Text("Neuberechnung")
+            } footer: {
+                Text("Kehrtwende erlauben: Aus = nach dem Abweichen führt die neue Route in Fahrtrichtung weiter, ohne gleich zu wenden. Das gilt nur bei verlässlichem GPS-Kurs; ist wirklich nur ein Wenden möglich, wird trotzdem gewendet.")
             }
         }
         .navigationTitle("Führung")
@@ -901,6 +1076,13 @@ private struct NavWarningsSettingsPage: View {
             } footer: {
                 Text("Nach der eingestellten reinen Fahrzeit kommt eine Ansage mit der nächsten Rastmöglichkeit auf der Autobahn (falls bekannt). Steht das Auto länger als 15 Minuten, beginnt die Zählung neu.")
             }
+            Section {
+                SettingToggle("Blendung durch tiefe Sonne", symbol: "sun.max.fill", color: .orange, isOn: $settings.sunGlareWarning)
+            } header: {
+                Text("Sonne")
+            } footer: {
+                Text("Steht die Sonne tief (unter 15°) in Fahrtrichtung, erscheint ein Hinweis, und eine Ansage warnt (höchstens alle 20 Minuten). Berechnet aus Uhrzeit, Ort und Routenverlauf, geht auch offline; meldet das Routen-Wetter bedeckten Himmel oder Regen, kommt keine Warnung.")
+            }
         }
         .navigationTitle("Warnungen")
     }
@@ -919,6 +1101,28 @@ private struct LockScreenSettingsPage: View {
                 Text("Sperrbildschirm & Widget")
             } footer: {
                 Text("Sperrbildschirm: nächstes Abbiegen, Entfernung und Ankunft ohne Entsperren — braucht in den iPhone-Einstellungen → LumoGo „Live-Aktivitäten“. Navigations-Widget (Ersatz für Bild-im-Bild): Homescreen lange drücken → „+“ → LumoGo → „LumoGo Navigation“ (klein, mittel, groß); zeigt Abbiegen, Ankunft und eine schematische Route, iOS aktualisiert es etwa alle 10 Sekunden. Ankunft teilen: Knopf in der unteren Navi-Leiste; verschiebt sich die Ankunft danach um mehr als 5 Minuten, erscheint „Neu teilen“.")
+            }
+            Section {
+                Picker(selection: $settings.lockScreenMode) {
+                    ForEach(LockScreenMode.allCases, id: \.self) { Text($0.label).tag($0) }
+                } label: {
+                    SettingsRow(title: "Zusätzlich auf dem Sperrbildschirm", symbol: "bell.badge.fill", color: .red)
+                }
+            } footer: {
+                Text("Mitteilung: kommt nur, wenn eine Abbiegung bevorsteht (ab 1 km), und wird bei jedem neuen Hinweis ersetzt; auf langen Geraden kommt nichts. Der Bildschirm geht dabei kurz an. Wie Musik-Player: Pfeil und Entfernung im Player-Feld, weckt den Bildschirm nicht — läuft beim Losfahren schon Musik, kommt stattdessen die Mitteilung (sonst würde die Musik angehalten).")
+            }
+            Section {
+                Picker(selection: $settings.restScreenSeconds) {
+                    Text("Aus").tag(0)
+                    ForEach([10, 20, 30, 60], id: \.self) { Text(L("%lld s", $0)).tag($0) }
+                } label: {
+                    SettingsRow(title: "Ruhe-Bildschirm nach", symbol: "moon.fill", color: .indigo)
+                }
+                SettingToggle("Nach dem Entsperren zeigen", symbol: "lock.open.fill", color: .gray, isOn: $settings.restScreenOnUnlock)
+            } header: {
+                Text("Ruhe-Bildschirm")
+            } footer: {
+                Text("Vollbild-Navi wie bei Apple Karten: schwarzer Bildschirm mit großem Pfeil, Entfernung, Straße und Tempo, gedimmt; kurz vor dem Abbiegen wird er hell. Erscheint, wenn du während der Navigation eine Weile nichts antippst, und nach dem Entsperren. Antippen bringt die Karte zurück.")
             }
             Section {
                 Label("„Hey Siri, mit LumoGo nach Hause“", systemImage: "house.fill")
@@ -961,26 +1165,9 @@ private struct ParkingTripsSettingsPage: View {
     }
 }
 
+/** Früher eigene Seite unter Navigation → Mehr; jetzt dieselbe Offline-Seite wie unter Karte. */
 private struct OfflineRoutingSettingsPage: View {
-    @EnvironmentObject private var settings: AppSettings
-
-    var body: some View {
-        Form {
-            Section {
-                Picker(selection: $settings.offlineRoadSource) {
-                    ForEach(OfflineRoadSource.allCases) { Text($0.label).tag($0) }
-                } label: {
-                    SettingsRow(title: "Offline-Daten aus", symbol: "point.3.connected.trianglepath.dotted", color: .purple)
-                }
-                SettingToggle("Rad- und Fußwege mitladen", symbol: "figure.walk", color: .green, isOn: $settings.offlinePaths)
-            } header: {
-                Text("Offline-Routing")
-            } footer: {
-                Text("Gilt für Offline-Routing UND Offline-Suche. Kartenkacheln: in Sekunden fertig, auch für große Gebiete, Suche mit Adressen und Straßen; Routing ohne Abbiegeverbote und echte Tempolimits (Tempo nach Straßenart, innerorts 50). Overpass: genauere Routing-Daten, Suche nur mit benannten Orten (keine Adressen), aber der Server ist oft überlastet — klappt eine Quelle nicht, wird automatisch die andere versucht. Rad- und Fußwege aus: nur Straßen, kleiner und schneller, reicht fürs Auto; an: auch Feld-, Rad- und Fußwege fürs Fahrrad oder zu Fuß. Gilt für neu geladene Routing-Daten (Paket-Menü → „Routing-Daten aktualisieren“).")
-            }
-        }
-        .navigationTitle("Offline-Routing")
-    }
+    var body: some View { MapOfflineSettingsPage() }
 }
 
 
@@ -990,6 +1177,7 @@ private struct VoiceSettingsPage: View {
     @EnvironmentObject private var settings: AppSettings
     @EnvironmentObject private var model: AppModel
     @State private var voices = SpeechService.voices()
+    @State private var showVoiceHelp = false
 
     var body: some View {
         Form {
@@ -1028,19 +1216,80 @@ private struct VoiceSettingsPage: View {
             }
             .disabled(!settings.voiceEnabled)
             Section {
+                SettingToggle("Kurze Ansagen", symbol: "text.badge.minus", color: .green, isOn: $settings.shortAnnouncements)
                 SettingToggle("Vorankündigungen", symbol: "megaphone.fill", color: .orange, isOn: $settings.preAnnouncements)
                 SettingToggle("„Danach …“-Hinweise", symbol: "arrow.turn.down.right", color: .teal, isOn: $settings.chainAnnouncements)
-                SettingToggle("Musik während Ansagen leiser", symbol: "music.note", color: .red, isOn: $settings.duckMusic)
                 SettingToggle("Lautstärke passt sich dem Tempo an", symbol: "speaker.wave.3.fill", color: .blue, isOn: $settings.speedAdaptiveVolume)
             } header: {
                 Text("Ansagen")
             } footer: {
-                Text("Vorankündigungen: in 1 km, 500 m und 200 m (auf der Autobahn 2 km, 1 km, 500 m). Lautstärke nach Tempo: in der Stadt etwas leiser, ab 100 km/h volle eingestellte Lautstärke — lauter als die iPhone-Lautstärke geht nicht.")
+                Text("Kurze Ansagen: „Jetzt links abbiegen“ statt ganzer Sätze mit Straßennamen. Vorankündigungen: in 1 km, 500 m und 200 m (auf der Autobahn 2 km, 1 km, 500 m). Lautstärke nach Tempo: in der Stadt etwas leiser, ab 100 km/h volle eingestellte Lautstärke — lauter als die iPhone-Lautstärke geht nicht.")
             }
             .disabled(!settings.voiceEnabled)
+            Section {
+                NavigationLink { CustomVoicePage() } label: {
+                    SettingsRow(title: "Eigene Stimme aufnehmen", symbol: "mic.fill", color: .red,
+                                value: settings.customVoice ? String(localized: "An") : String(localized: "Aus"))
+                }
+            } header: {
+                Text("Eigene Stimme")
+            } footer: {
+                Text("Sprich die Ansagen selbst ein. Die Aufnahmen bleiben nur in der App gespeichert.")
+            }
+            Section {
+                Button { showVoiceHelp = true } label: {
+                    SettingsRow(title: "Weitere Stimmen hinzufügen", symbol: "plus.circle.fill", color: .green)
+                }
+                .foregroundStyle(.primary)
+            } header: {
+                Text("Weitere Stimmen")
+            } footer: {
+                Text("Apple erlaubt Apps nicht, Stimmen selbst zu installieren — aber jede Stimme, die du in den iPhone-Einstellungen lädst, erscheint hier in der Liste „Stimme“.")
+            }
+        }
+        .alert("Weitere Stimmen hinzufügen", isPresented: $showVoiceHelp) {
+            Button("Einstellungen öffnen") {
+                if let url = URL(string: UIApplication.openSettingsURLString) { UIApplication.shared.open(url) }
+            }
+            Button("Schließen", role: .cancel) {}
+        } message: {
+            Text("1. iPhone-Einstellungen öffnen\n2. Bedienungshilfen → Gesprochene Inhalte → Stimmen\n3. Deutsch wählen und eine Stimme laden, z. B. „Anna (Premium)“ oder „Helena (Premium)“\n4. Zurück zu LumoGo: Die Stimme steht dann unter „Stimme“.")
         }
         .onAppear { voices = SpeechService.voices() }
         .navigationTitle("Sprachausgabe")
+    }
+}
+
+// MARK: - Musik
+
+private struct MusicSettingsPage: View {
+    @EnvironmentObject private var settings: AppSettings
+
+    var body: some View {
+        Form {
+            Section {
+                SettingToggle("Musik-Knopf auf der Karte", symbol: "music.note", color: .pink, isOn: $settings.musicButton)
+                Picker(selection: $settings.musicSkipSeconds) {
+                    ForEach(MusicSkip.options, id: \.self) { Text(L("%lld s", $0)).tag($0) }
+                } label: {
+                    SettingsRow(title: "Spulen um", symbol: "goforward", color: .orange)
+                }
+                SettingToggle("„Als Nächstes“ anzeigen", symbol: "music.note.list", color: .purple, isOn: $settings.musicShowNext)
+                SettingToggle("Alben/Playlists zufällig abspielen", symbol: "shuffle", color: .orange, isOn: $settings.musicShuffle)
+            } header: {
+                Text("Musik-Knopf")
+            } footer: {
+                Text("Der Knopf rechts auf der Karte blendet den Mini-Player unter der Navigationsleiste ein: Cover, Titel, Play/Pause, Lied vor/zurück und Spulen; Tippen auf Cover oder Titel öffnet den großen Player. Gesteuert wird die Musik-App von Apple (Apple Music und Lieder auf dem iPhone) — Spotify & Co. lassen sich unter iOS von anderen Apps aus nicht steuern. „Als Nächstes“ kennt LumoGo nur bei Alben/Playlists, die im großen Player gestartet wurden.")
+            }
+            Section {
+                SettingToggle("Musik während Ansagen leiser", symbol: "speaker.wave.2.fill", color: .red, isOn: $settings.duckMusic)
+            } header: {
+                Text("Navi hat Vorrang")
+            } footer: {
+                Text("Während einer Ansage wird die Musik leiser und danach wieder laut.")
+            }
+        }
+        .navigationTitle("Musik")
     }
 }
 
@@ -1147,10 +1396,6 @@ private struct SearchSettingsPage: View {
                 NavigationLink { PlacesSearchSettingsPage() } label: {
                     SettingsRow(title: "Orte & Suche", symbol: "magnifyingglass", color: .purple)
                 }
-                NavigationLink { FuelPriceSettingsPage() } label: {
-                    SettingsRow(title: "Spritpreise", symbol: "fuelpump.fill", color: .green,
-                                value: settings.tankerkoenigKey.trimmingCharacters(in: .whitespaces).isEmpty ? String(localized: "Aus") : settings.fuelType.label)
-                }
                 NavigationLink { SharedPlacesSettingsPage() } label: {
                     SettingsRow(title: "Aus anderen Apps teilen", symbol: "square.and.arrow.down.fill", color: .blue,
                                 value: settings.sharedPlaces ? String(localized: "An") : String(localized: "Aus"))
@@ -1191,15 +1436,6 @@ private struct PlacesSearchSettingsPage: View {
             }
         }
         .navigationTitle("Orte & Suche")
-    }
-}
-
-private struct FuelPriceSettingsPage: View {
-    var body: some View {
-        Form {
-            FuelPriceSection()
-        }
-        .navigationTitle("Spritpreise")
     }
 }
 

@@ -19,6 +19,21 @@ final class AnnouncementPlanner {
 
     /** „Danach …“ anhängen (Einstellung). */
     var chainEnabled = true
+    /** Kurze Ansagen („Jetzt links abbiegen“) ohne Straßennamen. */
+    var shortMode = false
+
+    /** Bausteine der zuletzt erzeugten Ansage für die eigene (aufgenommene) Stimme; nil = nicht aus Bausteinen bildbar. */
+    private(set) var clips: [String]?
+
+    private func clipKey(_ step: NavStep) -> String? {
+        CustomVoiceStore.actionKey(type: step.maneuverType, modifier: step.maneuverModifier, exit: step.exit)
+    }
+
+    /** Ansagetext eines Schritts: kurz oder mit Straßenname; [withDestinations] = „(Richtung …)“ dazu. */
+    private func action(_ step: NavStep, withDestinations: Bool) -> String {
+        if shortMode { return InstructionFormatter.tinyAction(type: step.maneuverType, modifier: step.maneuverModifier, exit: step.exit) }
+        return withDestinations ? step.spokenAction : step.spokenActionShort
+    }
 
     private var stepIndex = -1
     private var spokenStages = Set<Double>()
@@ -30,15 +45,18 @@ final class AnnouncementPlanner {
 
     /** Ansage beim Erreichen eines Manövers ("Jetzt …"), nil = nichts zu sagen. */
     func maneuverReached(_ tracker: RouteProgressTracker) -> String? {
+        clips = nil
         let step = tracker.currentStep()
         // Die Ankunft sagt die Navigation selbst an (erst bei < 15 m) — hier nicht doppelt.
         if step.maneuverType == "arrive" { return nil }
-        let main = AppLanguage.isEnglish ? EnglishInstructions.now(step.spokenActionShort) : "Jetzt \(step.spokenActionShort)"
-        return sentence(main, tracker: tracker, chainFrom: 1)
+        let text = action(step, withDestinations: false)
+        let main = AppLanguage.isEnglish ? EnglishInstructions.now(text) : "Jetzt \(text)"
+        return sentence(main, mainClips: clipKey(step).map { ["now", $0] }, tracker: tracker, chainFrom: 1)
     }
 
     /** Vorankündigung fürs nächste Manöver, falls gerade eine Stufe erreicht wurde. */
     func preAnnouncement(_ tracker: RouteProgressTracker, distanceToNext: Double, speedMps: Double) -> String? {
+        clips = nil
         guard let next = tracker.maneuver(after: 1) else { return nil }
         let stages = speedMps > Self.highwaySpeedMps ? Self.highwayStages : Self.cityStages
 
@@ -65,27 +83,34 @@ final class AnnouncementPlanner {
         // gerundete echte Distanz sagen statt z.B. "In 2 Kilometern" bei 1,2 km.
         let spoken = distanceToNext >= stage * 0.85 ? stage : Self.roundForSpeech(distanceToNext)
         let lead = AppLanguage.isEnglish ? EnglishInstructions.lead(spoken) : "In \(Self.spokenDistance(spoken))"
+        let leadClips: [String]? = CustomVoiceStore.distanceKey(spoken).flatMap { distance in clipKey(next).map { [distance, $0] } }
         if next.maneuverType == "arrive" {
-            return "\(lead) \(next.spokenAction)."
+            clips = leadClips
+            return shortMode ? "\(lead) \(action(next, withDestinations: true))." : "\(lead) \(next.spokenAction)."
         }
-        return sentence("\(lead) \(next.spokenAction)", tracker: tracker, chainFrom: stage <= 500 ? 2 : nil)
+        return sentence("\(lead) \(action(next, withDestinations: true))", mainClips: leadClips, tracker: tracker, chainFrom: stage <= 500 ? 2 : nil)
     }
 
     /** Hängt "Danach …" an, wenn das Manöver nach [chainFrom] dicht folgt. */
-    private func sentence(_ main: String, tracker: RouteProgressTracker, chainFrom offset: Int?) -> String {
+    private func sentence(_ main: String, mainClips: [String]?, tracker: RouteProgressTracker, chainFrom offset: Int?) -> String {
+        clips = mainClips
         guard chainEnabled, let offset,
               let first = tracker.maneuver(after: offset - 1),
               let following = tracker.maneuver(after: offset),
               first.distance <= Self.chainDistanceMeters else { return main + "." }
+        // „Danach …“ auch bei den Bausteinen; fehlt dafür einer, wird die Ansage nicht aus Bausteinen gebildet.
+        if let current = clips {
+            clips = clipKey(following).map { current + ["then", $0] }
+        }
         if AppLanguage.isEnglish {
             return following.maneuverType == "arrive"
                 ? "\(main). \(EnglishInstructions.thenArrive)"
-                : "\(main). \(EnglishInstructions.then(following.spokenActionShort))"
+                : "\(main). \(EnglishInstructions.then(action(following, withDestinations: false)))"
         }
         if following.maneuverType == "arrive" {
-            return "\(main). Danach erreichen Sie Ihr Ziel."
+            return shortMode ? "\(main). Danach Ziel." : "\(main). Danach erreichen Sie Ihr Ziel."
         }
-        return "\(main). Danach \(following.spokenActionShort)."
+        return "\(main). Danach \(action(following, withDestinations: false))."
     }
 
     /** Unter 1 km auf 100 m, darüber auf 0,5 km gerundet. */

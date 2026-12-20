@@ -185,7 +185,7 @@ struct SpeedIndicator: View {
                 .frame(width: 60, height: 54)
                 .glassSurface(RoundedRectangle(cornerRadius: 14, style: .continuous),
                               tint: model.isSpeeding ? Color(hex: settings.speedingHex).opacity(0.85) : nil,
-                              fallback: model.isSpeeding ? AnyShapeStyle(Color(hex: settings.speedingHex)) : AnyShapeStyle(.regularMaterial))
+                              fallback: model.isSpeeding ? AnyShapeStyle(Color(hex: settings.speedingHex)) : AnyShapeStyle(Color(.secondarySystemBackground)))
             }
         }
         .animation(.easeInOut(duration: 0.2), value: model.speedLimit)

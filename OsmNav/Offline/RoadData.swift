@@ -335,13 +335,20 @@ enum RoadDataStore {
         writeIndex(index.filter { $0.owner != packId })
     }
 
+    /** Index im Speicher: `has`/`list` laufen bei jeder Paketlisten-Aktualisierung und jedem Einrasten
+     *  auf die Straße — früher las jeder Aufruf die Datei von der Platte. Nur unter [lock] benutzen. */
+    private static var cachedIndex: [RoadDataInfo]?
+
     private static func readIndex() -> [RoadDataInfo] {
-        guard let data = try? Data(contentsOf: indexFile) else { return [] }
-        return (try? JSONDecoder().decode([RoadDataInfo].self, from: data)) ?? []
+        if let cachedIndex { return cachedIndex }
+        let index = (try? Data(contentsOf: indexFile)).flatMap { try? JSONDecoder().decode([RoadDataInfo].self, from: $0) } ?? []
+        cachedIndex = index
+        return index
     }
 
     private static func writeIndex(_ infos: [RoadDataInfo]) {
         try? JSONEncoder().encode(infos).write(to: indexFile, options: .atomic)
+        cachedIndex = infos
     }
 }
 
@@ -408,7 +415,9 @@ enum RoadDataBuilder {
                 inFlight -= 1
                 switch result {
                 case .data(let data):
-                    try parse(data, into: &ways, coordinates: &coordinates, restrictions: &restrictions)
+                    // Eigener Autorelease-Pool je Kachel: JSONSerialization legt viele Objekte an, die
+                    // sonst erst am Ende des ganzen Downloads frei würden (Speicher, iPhone 6).
+                    try autoreleasepool { try parse(data, into: &ways, coordinates: &coordinates, restrictions: &restrictions) }
                     done += 1
                 case .split(let part):
                     pending.insert(contentsOf: chunks(part, size: max((part.north - part.south) / 2, minChunkDegrees)), at: 0)

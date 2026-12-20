@@ -1,6 +1,72 @@
 import Foundation
 
 /**
+ * Zeitmessung beim Bau von Straßennetz/Suchdaten aus Kacheln: wie lange auf Kacheln gewartet wurde
+ * (Laden — Internet oder Datenbank) und wie lange gerechnet (Bauen), dazu woher die Kacheln kamen.
+ * Zeigt, was bremst. Thread-sicher (Laden läuft parallel zum Bauen).
+ */
+final class BuildStats {
+    struct Snapshot {
+        let total: Double
+        let wait: Double
+        let build: Double
+        let fromDisk: Int
+        let fromNetwork: Int
+        /** Gerade beim Warten auf Kacheln (sonst beim Bauen). */
+        var waiting = false
+
+        var asArray: [Double] { [total, wait, build, Double(fromDisk), Double(fromNetwork)] }
+
+        init(total: Double, wait: Double, build: Double, fromDisk: Int, fromNetwork: Int, waiting: Bool = false) {
+            self.total = total; self.wait = wait; self.build = build
+            self.fromDisk = fromDisk; self.fromNetwork = fromNetwork; self.waiting = waiting
+        }
+
+        init?(_ array: [Double]) {
+            guard array.count >= 5 else { return nil }
+            self.init(total: array[0], wait: array[1], build: array[2], fromDisk: Int(array[3]), fromNetwork: Int(array[4]))
+        }
+    }
+
+    private let lock = NSLock()
+    private let started = Date()
+    private var wait = 0.0, build = 0.0
+    private var disk = 0, network = 0
+    private var phaseStart: Date?
+    private var phaseIsWait = false
+
+    func addTiles(disk: Int = 0, network: Int = 0) {
+        lock.lock(); self.disk += disk; self.network += network; lock.unlock()
+    }
+
+    /** Beginn einer Phase (Warten auf Kacheln bzw. Bauen); die laufende Phase zählt in [snapshot] mit. */
+    func begin(waiting: Bool) {
+        lock.lock(); phaseStart = Date(); phaseIsWait = waiting; lock.unlock()
+    }
+
+    func end() {
+        lock.lock()
+        if let start = phaseStart {
+            let d = Date().timeIntervalSince(start)
+            if phaseIsWait { wait += d } else { build += d }
+        }
+        phaseStart = nil
+        lock.unlock()
+    }
+
+    func snapshot() -> Snapshot {
+        lock.lock(); defer { lock.unlock() }
+        var w = wait, b = build
+        if let start = phaseStart {
+            let d = Date().timeIntervalSince(start)
+            if phaseIsWait { w += d } else { b += d }
+        }
+        return Snapshot(total: Date().timeIntervalSince(started), wait: w, build: b, fromDisk: disk, fromNetwork: network,
+                        waiting: phaseStart != nil && phaseIsWait)
+    }
+}
+
+/**
  * Baut das Offline-Straßennetz aus z14-Vektorkacheln (OpenMapTiles-Schema: Layer `transportation`,
  * Namen aus `transportation_name`) — im selben Binärformat wie früher der Overpass-Download, damit
  * [RoadGraph] und [OfflineRouter] unverändert bleiben.
@@ -53,18 +119,55 @@ enum TileRoadBuilder {
     }
 
     /** Blockgröße in Kacheln: ≈ 600 Kacheln ≈ 35 × 35 km brauchen beim Bauen ≈ 250 MB — ein ganzes
-     *  Gebiet auf einmal (Test 1.073 Kacheln: 440 MB) würde bei Bundesländern das iPhone sprengen. */
-    private static let blockTiles = 24
+     *  Gebiet auf einmal (Test 1.073 Kacheln: 440 MB) würde bei Bundesländern das iPhone sprengen.
+     *  Geräte mit 1 GB (iPhone 6): 16 × 16 Kacheln ≈ 110 MB — mit 24 stürzte die App bei mehreren
+     *  Downloads ab (iOS beendet sie ohne Meldung, wenn der Speicher knapp wird). */
+    private static var blockTiles: Int { VectorTileSource.isLowMemoryDevice ? 16 : 24 }
+
+    /** Fortschritt über Laden (70 %) und Bauen (30 %) — von zwei Threads aus gezählt (Vorausladen). */
+    private final class BlockProgress {
+        private let lock = NSLock()
+        private var loaded = 0
+        private var built = 0
+        let totalTiles: Int
+        let blocks: Int
+        init(totalTiles: Int, blocks: Int) { self.totalTiles = max(totalTiles, 1); self.blocks = max(blocks, 1) }
+
+        func setLoaded(_ value: Int) -> (Int, Double) {
+            lock.lock(); defer { lock.unlock() }
+            loaded = max(loaded, value)
+            return (loaded, fraction)
+        }
+
+        func addBuilt() -> Double {
+            lock.lock(); defer { lock.unlock() }
+            built += 1
+            return fraction
+        }
+
+        func current() -> Double {
+            lock.lock(); defer { lock.unlock() }
+            return fraction
+        }
+
+        private var fraction: Double { 0.7 * Double(loaded) / Double(totalTiles) + 0.3 * Double(built) / Double(blocks) }
+    }
 
     /**
      * Lädt die Kacheln eines Gebiets (zuerst aus MapLibres Datenbank [databasePath]) und baut das
      * Straßennetz blockweise. Nachbarblöcke überlappen um eine Kachelreihe: deren Knoten-IDs (aus
      * dem globalen Raster) sind in beiden Blöcken gleich, [RoadGraph] verbindet die Blöcke darüber.
+     * Während ein Block gebaut wird, lädt schon der nächste (Netz und Rechnen gleichzeitig).
      * [progress]: Text für die Paketliste + Anteil 0…1 (Prozentanzeige neben der Suchleiste).
+     * [tileHandler]: bekommt die Kacheln jedes Blocks (z. B. für die Suchdaten — dann müssen die
+     * Kacheln nicht ein zweites Mal geladen werden).
      */
     static func download(_ bbox: BoundingBox, includePaths: Bool, databasePath: String?, preferNetwork: Bool = false,
-                         progress: @escaping (String, Double) -> Void) async throws -> [Part] {
+                         stats: BuildStats? = nil,
+                         progress: @escaping (String, Double) -> Void,
+                         tileHandler: (([TileData]) -> Void)? = nil) async throws -> [Part] {
         let range = VectorTileSource.tileRange(bbox)
+        let blockTiles = self.blockTiles
         func starts(_ r: ClosedRange<Int>) -> [Int] {
             stride(from: r.lowerBound, through: max(r.lowerBound, r.upperBound - 1), by: blockTiles - 1).map { $0 }
         }
@@ -74,25 +177,82 @@ enum TileRoadBuilder {
                 blocks.append((x...min(x + blockTiles - 1, range.xs.upperBound), y...min(y + blockTiles - 1, range.ys.upperBound)))
             }
         }
-        let totalTiles = blocks.reduce(0) { $0 + $1.xs.count * $1.ys.count }
-        var doneTiles = 0
-        var parts: [Part] = []
-        for (i, block) in blocks.enumerated() {
-            try Task.checkCancellation()
-            let offset = doneTiles
-            let tiles = try await VectorTileSource.load(block, databasePath: databasePath, preferNetwork: preferNetwork) { done, _ in
-                // Laden ≈ 70 %, Bauen ≈ 30 % der Zeit.
-                progress(String(localized: "Kacheln \(offset + done)/\(totalTiles)"), 0.7 * Double(offset + done) / Double(max(totalTiles, 1)))
+        var offsets: [Int] = []
+        var sum = 0
+        for block in blocks {
+            offsets.append(sum)
+            sum += block.xs.count * block.ys.count
+        }
+        let counter = BlockProgress(totalTiles: sum, blocks: blocks.count)
+
+        func startLoading(_ index: Int) -> Task<[TileData], Error> {
+            let block = blocks[index], offset = offsets[index], total = sum
+            return Task.detached(priority: .utility) {
+                try await VectorTileSource.load(block, databasePath: databasePath, preferNetwork: preferNetwork, stats: stats) { done, _ in
+                    let (loaded, fraction) = counter.setLoaded(offset + done)
+                    progress(L("Kacheln %lld/%lld", Int(loaded), Int(total)), fraction)
+                }
             }
-            doneTiles += block.xs.count * block.ys.count
-            progress(blocks.count > 1 ? String(localized: "Block \(i + 1)/\(blocks.count) wird gebaut …") : String(localized: "wird gebaut …"),
-                     0.7 + 0.3 * Double(i) / Double(blocks.count))
-            // Leerer Block (Meer, Grenzgebiet ohne Straßen) ist kein Fehler.
-            guard let (data, nodes) = try? build(tiles, includePaths: includePaths) else { continue }
-            parts.append(Part(boundingBox: boundingBox(block), data: data, nodeCount: nodes))
+        }
+
+        var parts: [Part] = []
+        var next: Task<[TileData], Error>? = blocks.isEmpty ? nil : startLoading(0)
+        defer { next?.cancel() }
+        for i in blocks.indices {
+            guard let current = next else { break }
+            // Wartezeit auf Kacheln (der Block lädt schon, während der vorige gebaut wurde).
+            stats?.begin(waiting: true)
+            let result = await withTaskCancellationHandler {
+                await current.result
+            } onCancel: {
+                current.cancel()
+            }
+            stats?.end()
+            try Task.checkCancellation()
+            let tiles = try result.get()
+            // Nächsten Block schon laden, während dieser gebaut wird.
+            next = i + 1 < blocks.count ? startLoading(i + 1) : nil
+            progress(blocks.count > 1 ? L("Block %lld/%lld wird gebaut …", Int(i + 1), Int(blocks.count)) : L("wird gebaut …"), counter.current())
+            // Eigener Autorelease-Pool je Block: sonst bleibt der Zwischenspeicher aller Blöcke bis
+            // zum Ende des Downloads liegen.
+            stats?.begin(waiting: false)
+            let built: (Data, Int)? = autoreleasepool {
+                tileHandler?(tiles)
+                // Leerer Block (Meer, Grenzgebiet ohne Straßen) ist kein Fehler.
+                return try? build(tiles, includePaths: includePaths)
+            }
+            stats?.end()
+            _ = counter.addBuilt()
+            if let (data, nodes) = built {
+                parts.append(Part(boundingBox: boundingBox(blocks[i]), data: data, nodeCount: nodes))
+            }
+            try Task.checkCancellation()
         }
         guard !parts.isEmpty else { throw AppError.noResults }
         return parts
+    }
+
+    /** Wie `map`, aber auf bis zu [maxParallel] Threads gleichzeitig (Reihenfolge bleibt erhalten). */
+    static func concurrentMap<T, R>(_ items: [T], maxParallel: Int, _ transform: (T) -> R) -> [R] {
+        guard items.count > 1, maxParallel > 1 else { return items.map(transform) }
+        var results = [R?](repeating: nil, count: items.count)
+        let lock = NSLock()
+        let workers = min(maxParallel, items.count)
+        var nextIndex = 0
+        results.withUnsafeMutableBufferPointer { buffer in
+            let out = buffer
+            DispatchQueue.concurrentPerform(iterations: workers) { _ in
+                while true {
+                    lock.lock()
+                    let i = nextIndex
+                    nextIndex += 1
+                    lock.unlock()
+                    guard i < items.count else { return }
+                    out[i] = transform(items[i])
+                }
+            }
+        }
+        return results.map { $0! }
     }
 
     private static func boundingBox(_ block: (xs: ClosedRange<Int>, ys: ClosedRange<Int>)) -> BoundingBox {
@@ -103,8 +263,8 @@ enum TileRoadBuilder {
                            west: lon(block.xs.lowerBound), east: lon(block.xs.upperBound + 1))
     }
 
-    /** [includePaths] = auch Feld-, Rad- und Fußwege (wie beim Overpass-Download, Einstellung `offline_paths`). */
-    static func build(_ tiles: [TileData], includePaths: Bool = true) throws -> (Data, Int) {
+    /** Ergebnis einer einzelnen Kachel (Indizes von Features/Namen lokal, werden beim Zusammenführen verschoben). */
+    private struct TilePart {
         var features: [Feature] = []
         var runs: [Run] = []
         var borderNodes = Set<Int64>()
@@ -112,47 +272,79 @@ enum TileRoadBuilder {
         var nameSegments: [NameSegment] = []
         var urbanCells = Set<Int64>()
         var buildingCells: [Int64: Double] = [:]
+    }
 
-        for tile in tiles {
-            guard let vt = try? VectorTile(data: tile.data, onlyLayers: ["transportation", "transportation_name", "landuse", "building"]) else { continue }
-            let x0 = Int64(tile.x) * tileExtent, y0 = Int64(tile.y) * tileExtent
-            if let layer = vt.layers["landuse"] {
-                rasterizeUrban(layer, x0: x0, y0: y0, into: &urbanCells)
+    /** Eine Kachel zerlegen — unabhängig von den anderen, deshalb parallel möglich. */
+    private static func processTile(_ tile: TileData, includePaths: Bool) -> TilePart {
+        var part = TilePart()
+        guard let vt = try? VectorTile(data: tile.data, onlyLayers: ["transportation", "transportation_name", "landuse", "building"],
+                                       geometryOnly: ["building"]) else { return part }
+        let x0 = Int64(tile.x) * tileExtent, y0 = Int64(tile.y) * tileExtent
+        if let layer = vt.layers["landuse"] {
+            rasterizeUrban(layer, x0: x0, y0: y0, into: &part.urbanCells)
+        }
+        if let layer = vt.layers["building"] {
+            countBuildings(layer, x0: x0, y0: y0, into: &part.buildingCells)
+        }
+        if let layer = vt.layers["transportation"] {
+            let scale = Double(tileExtent) / Double(layer.extent)
+            for f in layer.features where f.type == .line {
+                guard let tags = synthesizeTags(f.properties),
+                      includePaths || !pathHighways.contains(tags["highway"] ?? "") else { continue }
+                let featureIndex = Int32(part.features.count)
+                part.features.append(Feature(tags: tags, layerKey: layerKey(f.properties), className: f.properties["class"]?.string ?? ""))
+                for line in f.geometry where line.count >= 2 {
+                    let pts = line.map { (Double(x0) + Double($0.x) * scale, Double(y0) + Double($0.y) * scale) }
+                    clipPart(pts, x0: Double(x0), y0: Double(y0), feature: featureIndex, runs: &part.runs, borderNodes: &part.borderNodes)
+                }
             }
-            if let layer = vt.layers["building"] {
-                countBuildings(layer, x0: x0, y0: y0, into: &buildingCells)
-            }
-            if let layer = vt.layers["transportation"] {
-                let scale = Double(tileExtent) / Double(layer.extent)
-                for f in layer.features where f.type == .line {
-                    guard let tags = synthesizeTags(f.properties),
-                          includePaths || !pathHighways.contains(tags["highway"] ?? "") else { continue }
-                    let featureIndex = Int32(features.count)
-                    features.append(Feature(tags: tags, layerKey: layerKey(f.properties), className: f.properties["class"]?.string ?? ""))
-                    for part in f.geometry where part.count >= 2 {
-                        let pts = part.map { (Double(x0) + Double($0.x) * scale, Double(y0) + Double($0.y) * scale) }
-                        clipPart(pts, x0: Double(x0), y0: Double(y0), feature: featureIndex, runs: &runs, borderNodes: &borderNodes)
+        }
+        if let layer = vt.layers["transportation_name"] {
+            let scale = Double(tileExtent) / Double(layer.extent)
+            for f in layer.features where f.type == .line {
+                // Autobahnen haben oft nur `ref` („A 4“), keinen Namen.
+                let name = f.properties["name"]?.string ?? "", ref = f.properties["ref"]?.string ?? ""
+                guard !name.isEmpty || !ref.isEmpty else { continue }
+                let nameIndex = Int32(part.names.count)
+                part.names.append((name, ref))
+                for line in f.geometry where line.count >= 2 {
+                    for i in 0..<(line.count - 1) {
+                        part.nameSegments.append(NameSegment(
+                            ax: Double(x0) + Double(line[i].x) * scale, ay: Double(y0) + Double(line[i].y) * scale,
+                            bx: Double(x0) + Double(line[i + 1].x) * scale, by: Double(y0) + Double(line[i + 1].y) * scale,
+                            name: nameIndex))
                     }
                 }
             }
-            if let layer = vt.layers["transportation_name"] {
-                let scale = Double(tileExtent) / Double(layer.extent)
-                for f in layer.features where f.type == .line {
-                    // Autobahnen haben oft nur `ref` („A 4“), keinen Namen.
-                    let name = f.properties["name"]?.string ?? "", ref = f.properties["ref"]?.string ?? ""
-                    guard !name.isEmpty || !ref.isEmpty else { continue }
-                    let nameIndex = Int32(names.count)
-                    names.append((name, ref))
-                    for part in f.geometry where part.count >= 2 {
-                        for i in 0..<(part.count - 1) {
-                            nameSegments.append(NameSegment(
-                                ax: Double(x0) + Double(part[i].x) * scale, ay: Double(y0) + Double(part[i].y) * scale,
-                                bx: Double(x0) + Double(part[i + 1].x) * scale, by: Double(y0) + Double(part[i + 1].y) * scale,
-                                name: nameIndex))
-                        }
-                    }
-                }
-            }
+        }
+        return part
+    }
+
+    /** [includePaths] = auch Feld-, Rad- und Fußwege (wie beim Overpass-Download, Einstellung `offline_paths`). */
+    static func build(_ tiles: [TileData], includePaths: Bool = true) throws -> (Data, Int) {
+        // Kacheln parallel zerlegen (alle Kerne — das iPhone 6 hat zwei), danach zusammenführen.
+        let workers = max(1, min(ProcessInfo.processInfo.activeProcessorCount, 4))
+        let tileParts = concurrentMap(tiles, maxParallel: workers) { tile in
+            autoreleasepool { processTile(tile, includePaths: includePaths) }
+        }
+        try Task.checkCancellation()
+
+        var features: [Feature] = []
+        var runs: [Run] = []
+        var borderNodes = Set<Int64>()
+        var names: [(name: String, ref: String)] = []
+        var nameSegments: [NameSegment] = []
+        var urbanCells = Set<Int64>()
+        var buildingCells: [Int64: Double] = [:]
+        for part in tileParts {
+            let featureOffset = Int32(features.count), nameOffset = Int32(names.count)
+            features += part.features
+            runs += part.runs.map { Run(feature: $0.feature + featureOffset, nodes: $0.nodes) }
+            borderNodes.formUnion(part.borderNodes)
+            names += part.names
+            nameSegments += part.nameSegments.map { NameSegment(ax: $0.ax, ay: $0.ay, bx: $0.bx, by: $0.by, name: $0.name + nameOffset) }
+            urbanCells.formUnion(part.urbanCells)
+            for (k, area) in part.buildingCells { buildingCells[k, default: 0] += area }
         }
         guard !runs.isEmpty else { throw AppError.noResults }
 
@@ -271,7 +463,14 @@ enum TileRoadBuilder {
         let perTile = tileExtent / urbanCell
         for f in layer.features where f.type == .polygon && urbanLanduse.contains(f.properties["class"]?.string ?? "") {
             let rings = f.geometry.map { $0.map { (Double($0.x) * scale, Double($0.y) * scale) } }
-            for row in 0..<perTile {
+            // Nur die Zeilen, die die Fläche überhaupt berührt (früher alle Zeilen der Kachel je Fläche).
+            var minY = Double.greatestFiniteMagnitude, maxY = -Double.greatestFiniteMagnitude
+            for ring in rings { for p in ring { minY = min(minY, p.1); maxY = max(maxY, p.1) } }
+            guard minY <= maxY else { continue } // keine Punkte (sonst Absturz bei Int64(∞))
+            let firstRow = max(0, Int64((minY / Double(urbanCell) - 0.5).rounded(.down)))
+            let lastRow = min(perTile - 1, Int64((maxY / Double(urbanCell) - 0.5).rounded(.up)))
+            guard firstRow <= lastRow else { continue }
+            for row in firstRow...lastRow {
                 let y = (Double(row) + 0.5) * Double(urbanCell)
                 var xs: [Double] = []
                 for ring in rings where ring.count >= 3 {
@@ -481,39 +680,49 @@ enum TileRoadBuilder {
     // MARK: - Fehlende Kreuzungen ergänzen
 
     private static func addMissingJunctions(_ runs: inout [Run], features: [Feature]) {
-        // Segmente indizieren (Raster ~24 m).
+        // Segmente indizieren (Raster ~24 m). Endpunkte und Ebene je Segment in flachen Arrays — früher
+        // wurden dafür in den inneren Schleifen Weg- und Feature-Strukturen (samt Tag-Wörterbuch) kopiert.
         var segRun: [Int32] = [], segPos: [Int32] = []
+        var segA: [Int64] = [], segB: [Int64] = [], segLayer: [Int] = []
         var grid: [Int64: [Int32]] = [:]
         for (r, run) in runs.enumerated() where run.nodes.count >= 2 {
+            let lk = features[Int(run.feature)].layerKey
             for i in 0..<(run.nodes.count - 1) {
                 let s = Int32(segRun.count)
                 segRun.append(Int32(r)); segPos.append(Int32(i))
+                segA.append(run.nodes[i]); segB.append(run.nodes[i + 1]); segLayer.append(lk)
                 let (ax, ay) = coords(run.nodes[i]), (bx, by) = coords(run.nodes[i + 1])
                 let cx0 = (min(ax, bx) - 3) / cellSize, cx1 = (max(ax, bx) + 3) / cellSize
                 let cy0 = (min(ay, by) - 3) / cellSize, cy1 = (max(ay, by) + 3) / cellSize
                 for cx in cx0...cx1 { for cy in cy0...cy1 { grid[key(cx, cy), default: []].append(s) } }
             }
         }
-        // Ebenen je Knoten (ein Knoten kann zu mehreren Wegen gehören).
-        var nodeLayers: [Int64: Set<Int>] = [:]
+        // Ebenen je Knoten (ein Knoten kann zu mehreren Wegen gehören) — meist nur eine: ohne eigenes
+        // Set je Knoten (das waren hunderttausende kleine Speicherblöcke).
+        var nodeLayer: [Int64: Int] = [:]
+        nodeLayer.reserveCapacity(segA.count + runs.count)
+        var extraLayers: [Int64: [Int]] = [:]
         for run in runs {
             let lk = features[Int(run.feature)].layerKey
-            for k in run.nodes { nodeLayers[k, default: []].insert(lk) }
+            for k in run.nodes {
+                if let first = nodeLayer[k] {
+                    if first != lk, !(extraLayers[k]?.contains(lk) ?? false) { extraLayers[k, default: []].append(lk) }
+                } else {
+                    nodeLayer[k] = lk
+                }
+            }
         }
+        func hasLayer(_ k: Int64, _ lk: Int) -> Bool { nodeLayer[k] == lk || (extraLayers[k]?.contains(lk) ?? false) }
 
         var splits: [Int32: [(t: Double, k: Int64)]] = [:]
-        func segEnds(_ s: Int32) -> (Int64, Int64) {
-            let run = runs[Int(segRun[Int(s)])], i = Int(segPos[Int(s)])
-            return (run.nodes[i], run.nodes[i + 1])
-        }
+        func segEnds(_ s: Int32) -> (Int64, Int64) { (segA[Int(s)], segB[Int(s)]) }
 
         // (a) Knoten, die auf dem Inneren eines fremden Segments liegen (vereinfachte Einmündung).
-        for (k, layers) in nodeLayers {
+        for k in nodeLayer.keys {
             let (px, py) = coords(k)
             guard let candidates = grid[key(px / cellSize, py / cellSize)] else { continue }
             for s in candidates {
-                let lk = features[Int(runs[Int(segRun[Int(s)])].feature)].layerKey
-                guard layers.contains(lk) else { continue }
+                guard hasLayer(k, segLayer[Int(s)]) else { continue }
                 let (a, b) = segEnds(s)
                 if a == k || b == k { continue }
                 let (ax, ay) = coords(a), (bx, by) = coords(b)
@@ -532,9 +741,7 @@ enum TileRoadBuilder {
             for i in 0..<segs.count {
                 for j in (i + 1)..<segs.count {
                     let s1 = segs[i], s2 = segs[j]
-                    guard segRun[Int(s1)] != segRun[Int(s2)] else { continue }
-                    let f1 = features[Int(runs[Int(segRun[Int(s1)])].feature)], f2 = features[Int(runs[Int(segRun[Int(s2)])].feature)]
-                    guard f1.layerKey == f2.layerKey else { continue }
+                    guard segRun[Int(s1)] != segRun[Int(s2)], segLayer[Int(s1)] == segLayer[Int(s2)] else { continue }
                     let (a, b) = segEnds(s1), (c, d) = segEnds(s2)
                     if a == c || a == d || b == c || b == d { continue }
                     let (ax, ay) = coords(a), (bx, by) = coords(b), (cx, cy) = coords(c), (dx2, dy2) = coords(d)

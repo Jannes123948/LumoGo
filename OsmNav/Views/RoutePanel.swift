@@ -56,6 +56,14 @@ struct RoutePanel: View {
                 }
             }
 
+            if model.lastRoute != nil, let attribution = model.routeAttribution {
+                Text(attribution)
+                    .font(.caption2)
+                    .foregroundStyle(.secondary)
+                    .lineLimit(1)
+                    .minimumScaleFactor(0.7)
+            }
+
             if let tour = model.activeTour {
                 Label("GPX-Tour „\(tour.name)“ · \(FormatUtils.formatDistance(tour.lengthMeters))", systemImage: "point.topleft.down.curvedto.point.bottomright.up")
                     .font(.caption.weight(.semibold))

@@ -19,7 +19,7 @@ enum TilePlacesBuilder {
     /** Mindestabstand zweier Einträge derselben Straße (≈ 750 m). */
     private static let streetSpacing = 2000.0
     private static let cell = 256.0
-    private static let blockTiles = 24
+    private static var blockTiles: Int { VectorTileSource.isLowMemoryDevice ? 16 : 24 }
 
     private static let localityClasses: Set<String> = [
         "city", "town", "village", "hamlet", "suburb", "quarter", "neighbourhood", "isolated_dwelling"
@@ -46,7 +46,7 @@ enum TilePlacesBuilder {
                 progress(0.95 * Double(offset + loaded) / Double(max(total, 1)))
             }
             done += block.xs.count * block.ys.count
-            result += extract(tiles)
+            result += autoreleasepool { extract(tiles) }
         }
         progress(1)
         guard !result.isEmpty else { throw AppError.noResults }
@@ -55,7 +55,7 @@ enum TilePlacesBuilder {
 
     private struct Point { let x: Double; let y: Double }
     private struct NamedPoint { let name: String; let x: Double; let y: Double }
-    private struct Segment { let name: Int; let ax: Double; let ay: Double; let bx: Double; let by: Double }
+    private struct Segment { let name: Int; let ax: Double; let ay: Double; let bx: Double; let by: Double; var own = true }
 
     /**
      * Brauchbarer Name für die Suche: mindestens 2 Buchstaben — oder eine Straßennummer wie „B 6“,
@@ -66,9 +66,16 @@ enum TilePlacesBuilder {
         return name.range(of: #"^[ABKLS] ?\d+[a-z]?$"#, options: .regularExpression) != nil
     }
 
-    /** Suchdaten aus Kacheln; Punkte nur aus der eigenen Kachel (der Kachelpuffer enthält Nachbarteile). */
-    static func extract(_ tiles: [TileData]) -> [OverpassPlace] {
-        var places: [(name: String, cls: String, p: Point)] = []
+    /** Kachel-Schlüssel für [extract]s `only`. */
+    static func tileKey(_ tile: TileData) -> Int64 { Int64(tile.x) << 32 | Int64(tile.y) }
+
+    /**
+     * Suchdaten aus Kacheln; Punkte nur aus der eigenen Kachel (der Kachelpuffer enthält Nachbarteile).
+     * [only]: Einträge nur aus diesen Kacheln (siehe [tileKey]) — die übrigen liefern nur Straßennamen
+     * für die Hausnummern (überlappende Blöcke beim gemeinsamen Laden mit dem Straßennetz).
+     */
+    static func extract(_ tiles: [TileData], only: Set<Int64>? = nil) -> [OverpassPlace] {
+        var places: [(name: String, cls: String, p: Point, own: Bool)] = []
         var pois: [NamedPoint] = []
         var houseNumbers: [NamedPoint] = []
         var streetNames: [String] = []
@@ -76,7 +83,8 @@ enum TilePlacesBuilder {
         var segments: [Segment] = []
 
         for tile in tiles {
-            guard let vt = try? VectorTile(data: tile.data, onlyLayers: ["housenumber", "transportation_name", "place", "poi"]) else { continue }
+            let own = only?.contains(tileKey(tile)) ?? true
+            guard let vt = try? VectorTile(data: tile.data, onlyLayers: own ? ["housenumber", "transportation_name", "place", "poi"] : ["transportation_name", "place"]) else { continue }
             let x0 = Double(tile.x) * tileExtent, y0 = Double(tile.y) * tileExtent
             func ownPoint(_ f: VectorTile.Feature, _ layer: VectorTile.Layer) -> Point? {
                 guard f.type == .point, let p = f.geometry.first?.first else { return nil }
@@ -88,7 +96,7 @@ enum TilePlacesBuilder {
             if let layer = vt.layers["place"] {
                 for f in layer.features {
                     guard let name = f.properties["name"]?.string, !name.isEmpty, let p = ownPoint(f, layer) else { continue }
-                    places.append((name, f.properties["class"]?.string ?? "", p))
+                    places.append((name, f.properties["class"]?.string ?? "", p, own))
                 }
             }
             if let layer = vt.layers["poi"] {
@@ -121,7 +129,8 @@ enum TilePlacesBuilder {
                         for i in 0..<(part.count - 1) {
                             segments.append(Segment(name: index,
                                                     ax: x0 + Double(part[i].x) * s, ay: y0 + Double(part[i].y) * s,
-                                                    bx: x0 + Double(part[i + 1].x) * s, by: y0 + Double(part[i + 1].y) * s))
+                                                    bx: x0 + Double(part[i + 1].x) * s, by: y0 + Double(part[i + 1].y) * s,
+                                                    own: own))
                         }
                     }
                 }
@@ -151,7 +160,7 @@ enum TilePlacesBuilder {
         }
 
         let localities = places.filter { localityClasses.contains($0.cls) }
-        func locality(_ p: Point, excluding name: String? = nil) -> String? {
+        func nearestLocality(_ p: Point, excluding name: String?) -> String? {
             var best: (String, Double)?
             for place in localities where place.name != name {
                 let d = hypot(place.p.x - p.x, place.p.y - p.y)
@@ -159,6 +168,17 @@ enum TilePlacesBuilder {
             }
             // Weiter als ≈ 8 km weg: kein sinnvoller Ortsname.
             return best.flatMap { $0.1 < 21_000 ? $0.0 : nil }
+        }
+        // Hausnummern liegen dicht beieinander: Ergebnis je ≈ 50-m-Zelle merken, statt für jede der
+        // zehntausenden Adressen alle Orte durchzugehen (spürbar schneller auf dem iPhone 6).
+        var localityCache: [Int64: String?] = [:]
+        func locality(_ p: Point, excluding name: String? = nil) -> String? {
+            if name != nil { return nearestLocality(p, excluding: name) }
+            let k = key(Int(p.x / 128), Int(p.y / 128))
+            if let cached = localityCache[k] { return cached }
+            let found = nearestLocality(p, excluding: nil)
+            localityCache[k] = .some(found)
+            return found
         }
         func latLon(_ p: Point) -> (Double, Double) {
             let lon = p.x / worldSize * 360 - 180
@@ -171,7 +191,7 @@ enum TilePlacesBuilder {
         }
 
         var result: [OverpassPlace] = []
-        for p in places {
+        for p in places where p.own {
             result.append(place(p.name, p.p, locality: localityClasses.contains(p.cls) && p.cls != "city" ? locality(p.p, excluding: p.name) : nil))
         }
         for p in pois {
@@ -185,7 +205,7 @@ enum TilePlacesBuilder {
         }
         // Straßen: ein Eintrag je ≈ 750 m Straßenlänge (Mitte eines Segments).
         var streetPoints: [Int: [Point]] = [:]
-        for s in segments {
+        for s in segments where s.own {
             let mid = Point(x: (s.ax + s.bx) / 2, y: (s.ay + s.by) / 2)
             guard mid.x >= 0 else { continue }
             let existing = streetPoints[s.name] ?? []

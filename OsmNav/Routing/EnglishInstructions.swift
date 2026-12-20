@@ -62,6 +62,23 @@ enum EnglishInstructions {
         return text + suffix
     }
 
+    /** Ganz kurze Ansage für „Kurze Ansagen“ („turn left“, „take the exit“). */
+    static func tinyAction(type: String, modifier: String?, exit: Int?) -> String {
+        let direction = directionText(modifier)
+        switch type {
+        case "arrive": return "destination"
+        case "depart": return "go"
+        case "roundabout", "rotary": return "roundabout, \(ordinal(exit ?? 1)) exit"
+        case "off ramp": return "take the exit"
+        case "merge": return "merge"
+        case "fork": return "keep \(direction.isEmpty ? "straight" : direction)"
+        default:
+            if modifier == "uturn" { return "U-turn" }
+            if direction.isEmpty || direction == "straight" { return "straight" }
+            return "turn \(direction)"
+        }
+    }
+
     // MARK: - Ansagen
 
     static func now(_ action: String) -> String { "Now \(action)" }

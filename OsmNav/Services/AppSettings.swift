@@ -256,12 +256,34 @@ final class AppSettings: ObservableObject {
     /** Namensleiste auch ohne Navigation (unter dem Pfeil, solange die Karte folgt). */
     @Published var roadNameFreeMode: Bool { didSet { defaults.set(roadNameFreeMode, forKey: "road_name_free") } }
     @Published var autoReroute: Bool { didSet { defaults.set(autoReroute, forKey: "auto_reroute") } }
+    /** Kehrtwende bei der Neuberechnung erlaubt; aus = die neue Route führt in Fahrtrichtung weiter. */
+    @Published var rerouteUTurn: Bool { didSet { defaults.set(rerouteUTurn, forKey: "reroute_uturn") } }
+    /** Gewohnte Strecken lernen: wer ein Ziel mehrfach gleich fährt, bekommt diese Strecke zuerst. */
+    @Published var learnRoutes: Bool { didSet { defaults.set(learnRoutes, forKey: "learn_routes") } }
+    /** Kürzere Strecke vorziehen, wenn sie kaum länger dauert (nur bei Alternativrouten). */
+    @Published var preferShorterRoute: Bool { didSet { defaults.set(preferShorterRoute, forKey: "prefer_shorter_route") } }
     /** Vor kniffligen Kreuzungen/Ausfahrten heranzoomen + große Fahrstreifen-Pfeile. */
     @Published var junctionView: Bool { didSet { defaults.set(junctionView, forKey: "junction_view") } }
     /** Weißer Abbiegepfeil auf der Karte am nächsten Manöver. */
     @Published var maneuverArrow: Bool { didSet { defaults.set(maneuverArrow, forKey: "maneuver_arrow") } }
     /** Auf der Autobahn: nächste Ausfahrten und Rastanlagen. */
     @Published var motorwayBar: Bool { didSet { defaults.set(motorwayBar, forKey: "motorway_bar") } }
+    /** Auf der Autobahn: nächste Rastanlagen mit Symbolen (Tanken, Essen, WC …) unten rechts. */
+    @Published var restAreaPanel: Bool { didSet { defaults.set(restAreaPanel, forKey: "rest_area_panel") } }
+    /** Head-up-Anzeige gespiegelt (Spiegelung in der Windschutzscheibe). */
+    @Published var headUpMirror: Bool { didSet { defaults.set(headUpMirror, forKey: "head_up_mirror") } }
+    /** Ruhe-Bildschirm (Vollbild-Navi, gedimmt) nach so vielen Sekunden ohne Tippen; 0 = aus. */
+    @Published var restScreenSeconds: Int { didSet { defaults.set(restScreenSeconds, forKey: "rest_screen_seconds") } }
+    /** Ruhe-Bildschirm gleich nach dem Entsperren / Zurückkehren in die App zeigen. */
+    @Published var restScreenOnUnlock: Bool { didSet { defaults.set(restScreenOnUnlock, forKey: "rest_screen_on_unlock") } }
+    /** Musik-Knopf auf der Karte (steuert die Musik-App). */
+    @Published var musicButton: Bool { didSet { defaults.set(musicButton, forKey: "music_button") } }
+    /** Sekunden je Tipp auf Vor-/Zurückspulen. */
+    @Published var musicSkipSeconds: Int { didSet { defaults.set(musicSkipSeconds, forKey: "music_skip_seconds") } }
+    /** Album/Playlist aus LumoGo in zufälliger Reihenfolge starten. */
+    @Published var musicShuffle: Bool { didSet { defaults.set(musicShuffle, forKey: "music_shuffle") } }
+    /** „Als Nächstes“ im Musik-Blatt zeigen. */
+    @Published var musicShowNext: Bool { didSet { defaults.set(musicShowNext, forKey: "music_show_next") } }
     /** Ohne GPS (Tunnel) Position entlang der Route weiterrechnen. */
     @Published var tunnelMode: Bool { didSet { defaults.set(tunnelMode, forKey: "tunnel_mode") } }
     /** Parkplatz bei Ankunft merken, Auto-Symbol auf der Karte. */
@@ -278,6 +300,10 @@ final class AppSettings: ObservableObject {
     @Published var offlineMapsOnly: Bool { didSet { defaults.set(offlineMapsOnly, forKey: NetworkPolicy.offlineMapsKey) } }
     /** Gar keine Internetanfragen (Routing/Suche nur offline). */
     @Published var fullyOffline: Bool { didSet { defaults.set(fullyOffline, forKey: NetworkPolicy.fullyOfflineKey) } }
+    /** Neues Design der Offline-Karten (Beta). */
+    @Published var offlineNewDesign: Bool { didSet { defaults.set(offlineNewDesign, forKey: "offline_new_design") } }
+    /** Beim Bau von Straßennetz/Suchdaten Laden- und Bauen-Zeiten zeigen. */
+    @Published var offlineBuildDetails: Bool { didSet { defaults.set(offlineBuildDetails, forKey: "offline_build_details") } }
 
     // Sprachausgabe
     @Published var voiceEnabled: Bool { didSet { defaults.set(voiceEnabled, forKey: "voice_enabled") } }
@@ -285,6 +311,10 @@ final class AppSettings: ObservableObject {
     @Published var preAnnouncements: Bool { didSet { defaults.set(preAnnouncements, forKey: "pre_announcements") } }
     @Published var chainAnnouncements: Bool { didSet { defaults.set(chainAnnouncements, forKey: "chain_announcements") } }
     @Published var duckMusic: Bool { didSet { defaults.set(duckMusic, forKey: "duck_music") } }
+    /** Mit der eigenen, aufgenommenen Stimme ansagen (Bausteine aus dem App-Ordner). */
+    @Published var customVoice: Bool { didSet { defaults.set(customVoice, forKey: "custom_voice") } }
+    /** Kurze Ansagen: „Jetzt links abbiegen“ statt ganzer Sätze, ohne Straßennamen. */
+    @Published var shortAnnouncements: Bool { didSet { defaults.set(shortAnnouncements, forKey: "short_announcements") } }
 
     /** Navigation auf Sperrbildschirm + Dynamic Island (Live-Aktivität). */
     @Published var liveActivityEnabled: Bool { didSet { defaults.set(liveActivityEnabled, forKey: "live_activity") } }
@@ -299,6 +329,10 @@ final class AppSettings: ObservableObject {
     @Published var avoidTolls: Bool { didSet { defaults.set(avoidTolls, forKey: "avoid_tolls") } }
     @Published var avoidMotorways: Bool { didSet { defaults.set(avoidMotorways, forKey: "avoid_motorways") } }
     @Published var avoidFerries: Bool { didSet { defaults.set(avoidFerries, forKey: "avoid_ferries") } }
+    /** Navigation auf dem Sperrbildschirm: Mitteilung oder wie ein Musik-Player (LockScreenNav). */
+    @Published var lockScreenMode: LockScreenMode { didSet { defaults.set(lockScreenMode.rawValue, forKey: "lock_screen_mode") } }
+    /** Eigener OpenRouteService-Schlüssel für „Meiden“ (siehe RouteAvoid.swift). */
+    @Published var orsKey: String { didSet { defaults.set(orsKey, forKey: OpenRouteServiceClient.keyDefaultsKey) } }
     var avoidOptions: RouteAvoidOptions { RouteAvoidOptions(tolls: avoidTolls, motorways: avoidMotorways, ferries: avoidFerries) }
     /** Wetter entlang der Route im Routen-Panel (Open-Meteo). */
     @Published var routeWeather: Bool { didSet { defaults.set(routeWeather, forKey: "route_weather") } }
@@ -344,6 +378,8 @@ final class AppSettings: ObservableObject {
     }
     /** Scharfe Kurven (aus der Routenlinie) außerorts ansagen. */
     @Published var curveWarnings: Bool { didSet { defaults.set(curveWarnings, forKey: "curve_warnings") } }
+    /** Hinweis + Ansage, wenn tief stehende Sonne von vorn blendet. */
+    @Published var sunGlareWarning: Bool { didSet { defaults.set(sunGlareWarning, forKey: "sun_glare_warning") } }
     /** „Route offline sichern“ im Routen-Panel (Korridor-Paket entlang der Route). */
     @Published var routeOffline: Bool { didSet { defaults.set(routeOffline, forKey: "route_offline") } }
     /** „Ankommen um …“ im Routen-Panel (Losfahrzeit + Erinnerung). */
@@ -358,6 +394,10 @@ final class AppSettings: ObservableObject {
     @Published var fuelConsumption: Double { didSet { defaults.set(fuelConsumption, forKey: "fuel_consumption") } }
     /** Eigener Literpreis (ohne Tankerkönig-Schlüssel bzw. wenn keine Preise kommen). */
     @Published var fuelPriceManual: Double { didSet { defaults.set(fuelPriceManual, forKey: "fuel_price_manual") } }
+
+    /** Bildrate der Karte: 30 (sparsamer) oder 60 (flüssiger). */
+    static let defaultFps = 60
+    @Published var glassFps: Int { didSet { defaults.set(glassFps, forKey: "glass_fps") } }
 
     init() {
         mapEngine = MapEngine(rawValue: defaults.string(forKey: "map_engine") ?? "") ?? .vector
@@ -402,9 +442,22 @@ final class AppSettings: ObservableObject {
         showRoadName = defaults.object(forKey: "show_road_name") as? Bool ?? true
         roadNameFreeMode = defaults.object(forKey: "road_name_free") as? Bool ?? true
         autoReroute = defaults.object(forKey: "auto_reroute") as? Bool ?? true
+        rerouteUTurn = defaults.object(forKey: "reroute_uturn") as? Bool ?? false
+        learnRoutes = defaults.object(forKey: "learn_routes") as? Bool ?? true
+        preferShorterRoute = defaults.object(forKey: "prefer_shorter_route") as? Bool ?? false
+        shortAnnouncements = defaults.object(forKey: "short_announcements") as? Bool ?? false
+        customVoice = defaults.object(forKey: "custom_voice") as? Bool ?? false
         junctionView = defaults.object(forKey: "junction_view") as? Bool ?? true
         maneuverArrow = defaults.object(forKey: "maneuver_arrow") as? Bool ?? true
         motorwayBar = defaults.object(forKey: "motorway_bar") as? Bool ?? true
+        restAreaPanel = defaults.object(forKey: "rest_area_panel") as? Bool ?? true
+        headUpMirror = defaults.object(forKey: "head_up_mirror") as? Bool ?? true
+        restScreenSeconds = defaults.object(forKey: "rest_screen_seconds") as? Int ?? 20
+        restScreenOnUnlock = defaults.object(forKey: "rest_screen_on_unlock") as? Bool ?? true
+        musicButton = defaults.object(forKey: "music_button") as? Bool ?? true
+        musicSkipSeconds = defaults.object(forKey: "music_skip_seconds") as? Int ?? 15
+        musicShuffle = defaults.object(forKey: "music_shuffle") as? Bool ?? false
+        musicShowNext = defaults.object(forKey: "music_show_next") as? Bool ?? true
         tunnelMode = defaults.object(forKey: "tunnel_mode") as? Bool ?? true
         parkingMemory = defaults.object(forKey: "parking_memory") as? Bool ?? true
         sharedPlaces = defaults.object(forKey: "shared_places") as? Bool ?? true
@@ -414,6 +467,8 @@ final class AppSettings: ObservableObject {
         offlineRoadSource = OfflineRoadSource.current
         offlineMapsOnly = defaults.bool(forKey: NetworkPolicy.offlineMapsKey)
         fullyOffline = defaults.bool(forKey: NetworkPolicy.fullyOfflineKey)
+        offlineNewDesign = defaults.bool(forKey: "offline_new_design")
+        offlineBuildDetails = defaults.object(forKey: "offline_build_details") as? Bool ?? true
         voiceEnabled = defaults.object(forKey: "voice_enabled") as? Bool ?? true
         speechVolume = defaults.object(forKey: "speech_volume") as? Float ?? 1
         preAnnouncements = defaults.object(forKey: "pre_announcements") as? Bool ?? true
@@ -430,6 +485,8 @@ final class AppSettings: ObservableObject {
         avoidTolls = defaults.bool(forKey: "avoid_tolls")
         avoidMotorways = defaults.bool(forKey: "avoid_motorways")
         avoidFerries = defaults.bool(forKey: "avoid_ferries")
+        orsKey = defaults.string(forKey: OpenRouteServiceClient.keyDefaultsKey) ?? ""
+        lockScreenMode = LockScreenMode(rawValue: defaults.string(forKey: "lock_screen_mode") ?? "") ?? .off
         routeWeather = defaults.object(forKey: "route_weather") as? Bool ?? true
         weatherButton = defaults.object(forKey: "weather_button") as? Bool ?? true
         showTourTrack = defaults.object(forKey: "show_tour_track") as? Bool ?? true
@@ -450,10 +507,12 @@ final class AppSettings: ObservableObject {
         speedToleranceRural = defaults.object(forKey: "speed_tol_rural") as? Int ?? 5
         speedToleranceMotorway = defaults.object(forKey: "speed_tol_motorway") as? Int ?? 8
         curveWarnings = defaults.object(forKey: "curve_warnings") as? Bool ?? true
+        sunGlareWarning = defaults.object(forKey: "sun_glare_warning") as? Bool ?? true
         calendarTrips = defaults.object(forKey: "calendar_trips") as? Bool ?? true
         departureBuffer = defaults.object(forKey: "departure_buffer") as? Int ?? 10
         fuelConsumption = defaults.object(forKey: "fuel_consumption") as? Double ?? 6.5
         fuelPriceManual = defaults.object(forKey: "fuel_price_manual") as? Double ?? 1.75
+        glassFps = (defaults.object(forKey: "glass_fps") as? Int).map { $0 >= 60 ? 60 : 30 } ?? Self.defaultFps
     }
 
     // MARK: - Farben
@@ -532,9 +591,22 @@ final class AppSettings: ObservableObject {
         showRoadName = true
         roadNameFreeMode = true
         autoReroute = true
+        rerouteUTurn = false
+        learnRoutes = true
+        preferShorterRoute = false
+        shortAnnouncements = false
+        customVoice = false
         junctionView = true
         maneuverArrow = true
         motorwayBar = true
+        restAreaPanel = true
+        headUpMirror = true
+        restScreenSeconds = 20
+        restScreenOnUnlock = true
+        musicButton = true
+        musicSkipSeconds = 15
+        musicShuffle = false
+        musicShowNext = true
         tunnelMode = true
         parkingMemory = true
         sharedPlaces = true
@@ -544,6 +616,8 @@ final class AppSettings: ObservableObject {
         offlineRoadSource = .tiles
         offlineMapsOnly = false
         fullyOffline = false
+        offlineNewDesign = false
+        offlineBuildDetails = true
         voiceEnabled = true
         speechVolume = 1
         preAnnouncements = true
@@ -575,10 +649,12 @@ final class AppSettings: ObservableObject {
         speedToleranceRural = 5
         speedToleranceMotorway = 8
         curveWarnings = true
+        sunGlareWarning = true
         calendarTrips = true
         departureBuffer = 10
         fuelConsumption = 6.5
         fuelPriceManual = 1.75
+        glassFps = Self.defaultFps
         // Der Tankerkönig-Schlüssel bleibt (ist eher ein Zugangsdatum als eine Einstellung).
     }
 }

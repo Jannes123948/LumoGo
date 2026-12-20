@@ -20,7 +20,22 @@ enum OsrmClient {
      * [points] enthält Start, optionale Zwischenziele und das Endziel. [alternatives] wirkt bei
      * OSRM nur bei genau zwei Punkten (Start + Ziel ohne Zwischenstopps).
      */
-    static func getRoutes(_ points: [LatLon], alternatives: Bool, profile: RoutingProfile) async throws -> [OsrmRoute] {
+    static func getRoutes(_ points: [LatLon], alternatives: Bool, profile: RoutingProfile,
+                          startBearing: Double? = nil, keepStraightAtVias: Bool = false) async throws -> [OsrmRoute] {
+        // Mit Fahrtrichtung: die Route beginnt in Fahrtrichtung (keine Kehrtwende am Start). Findet OSRM
+        // so nichts (Sackgasse, GPS-Kurs falsch), noch einmal ohne Vorgabe.
+        if let startBearing {
+            if let routes = try? await request(points, alternatives: alternatives, profile: profile, startBearing: startBearing,
+                                               keepStraightAtVias: keepStraightAtVias), !routes.isEmpty {
+                return routes
+            }
+            try Task.checkCancellation()
+        }
+        return try await request(points, alternatives: alternatives, profile: profile, startBearing: nil, keepStraightAtVias: keepStraightAtVias)
+    }
+
+    private static func request(_ points: [LatLon], alternatives: Bool, profile: RoutingProfile,
+                                startBearing: Double?, keepStraightAtVias: Bool) async throws -> [OsrmRoute] {
         let coordinates = points.map { "\($0.longitude),\($0.latitude)" }.joined(separator: ";")
         var query = [
             ("overview", "full"),
@@ -30,6 +45,12 @@ enum OsrmClient {
         ]
         // OSM-Knoten der Route → Tempolimits (SpeedLimitMap); `maxspeed` kennt der Demo-Server nicht.
         if profile == .car { query.append(("annotations", "nodes")) }
+        if let startBearing, points.count >= 2 {
+            // „Richtung,Spielraum“ nur für den Startpunkt, für die übrigen Punkte leer.
+            let first = "\(Int(startBearing.rounded()) % 360),70"
+            query.append(("bearings", ([first] + Array(repeating: "", count: points.count - 1)).joined(separator: ";")))
+        }
+        if keepStraightAtVias, points.count > 2 { query.append(("continue_straight", "true")) }
         let url = HTTP.url(baseUrl(profile) + coordinates, query)
         let data = try await HTTP.data(session, for: URLRequest(url: url))
         let response: RouteResponse

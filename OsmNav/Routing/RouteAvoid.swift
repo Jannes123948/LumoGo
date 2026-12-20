@@ -109,6 +109,71 @@ enum ValhallaClient {
     }
 }
 
+/**
+ * „Meiden“ über OpenRouteService (eigener, kostenloser Schlüssel, zuverlässiger als der freie
+ * FOSSGIS-Valhalla-Server). Wie bei Valhalla
+ * wird nur der **Streckenverlauf** genutzt; die Route mit allen Hinweisen rechnet danach OSRM.
+ */
+enum OpenRouteServiceClient {
+    static let keyDefaultsKey = "ors_key"
+    /** Anmeldung für einen kostenlosen Schlüssel. */
+    static let signupURL = URL(string: "https://account.heigit.org/signup")!
+    /** api.openrouteservice.org ist seit 24.11.2026 abgeschaltet (410), Nachfolger: api.heigit.org. */
+    private static let url = URL(string: "https://api.heigit.org/openrouteservice/v2/directions/driving-car/geojson")!
+    private static let session = HTTP.session(requestTimeout: 25)
+
+    /** Eingetragener Schlüssel (leer = nicht eingerichtet). */
+    static var key: String {
+        (UserDefaults.standard.string(forKey: keyDefaultsKey) ?? "").trimmingCharacters(in: .whitespacesAndNewlines)
+    }
+
+    static func plan(_ points: [LatLon], avoid: RouteAvoidOptions, key: String) async throws -> AvoidPlan {
+        var features: [String] = []
+        if avoid.tolls { features.append("tollways") }
+        if avoid.motorways { features.append("highways") }
+        if avoid.ferries { features.append("ferries") }
+        let body: [String: Any] = [
+            "coordinates": points.map { [$0.longitude, $0.latitude] },
+            "options": ["avoid_features": features],
+            "extra_info": ["tollways", "waytype"],
+            "instructions": false,
+            // Start/Ziel dürfen weiter als die üblichen 350 m von einer Straße entfernt liegen.
+            "radiuses": points.map { _ in -1 },
+        ]
+        var request = URLRequest(url: url)
+        request.httpMethod = "POST"
+        request.setValue("application/json", forHTTPHeaderField: "Content-Type")
+        request.setValue("application/geo+json, application/json", forHTTPHeaderField: "Accept")
+        request.setValue(key, forHTTPHeaderField: "Authorization")
+        request.httpBody = try JSONSerialization.data(withJSONObject: body)
+        let data = try await HTTP.data(session, for: request)
+        guard let root = try? JSONSerialization.jsonObject(with: data) as? [String: Any],
+              let feature = (root["features"] as? [[String: Any]])?.first,
+              let geometry = feature["geometry"] as? [String: Any],
+              let coordinates = geometry["coordinates"] as? [[Double]],
+              let properties = feature["properties"] as? [String: Any],
+              let wayPoints = properties["way_points"] as? [Int], wayPoints.count == points.count else {
+            throw AppError.parse
+        }
+        let path = coordinates.compactMap { $0.count >= 2 ? LatLon($0[1], $0[0]) : nil }
+        guard path.count == coordinates.count else { throw AppError.parse }
+        var legs: [[LatLon]] = []
+        for i in 0..<(wayPoints.count - 1) {
+            let from = wayPoints[i], to = wayPoints[i + 1]
+            guard from >= 0, to < path.count, from <= to else { throw AppError.parse }
+            let leg = Array(path[from...to])
+            legs.append(leg.count >= 2 ? leg : [leg[0], leg[0]])
+        }
+        // extras: {"tollways": {"values": [[von, bis, wert], …]}} — Maut: wert 1; Wegart 9 = Fähre.
+        let extras = properties["extras"] as? [String: Any]
+        func hasValue(_ name: String, _ value: Int) -> Bool {
+            let values = (extras?[name] as? [String: Any])?["values"] as? [[Int]] ?? []
+            return values.contains { $0.count >= 3 && $0[2] == value }
+        }
+        return AvoidPlan(legs: legs, hasToll: hasValue("tollways", 1), hasFerry: hasValue("waytype", 9))
+    }
+}
+
 extension OsrmRoute {
 
     /**

@@ -157,6 +157,8 @@ final class RoadSnapper {
     private var lastSnappedFor: LatLon?
     private var lastRoadName = ""
     private var fetchInProgress = false
+    /** Neue Straße/Position da (Hauptthread) — im Stand kommt sonst kein Standort-Update mehr, das sie abholt. */
+    var onUpdate: (() -> Void)?
 
     /** Name der Straße, auf der man gerade ist (Namensleiste ohne Navigation); nil = unbekannt/unbenannt. */
     func roadName(near raw: LatLon) -> String? {
@@ -174,6 +176,11 @@ final class RoadSnapper {
      */
     func snap(_ raw: LatLon) -> LatLon {
         maybeRefresh(raw)
+        return snapped(raw)
+    }
+
+    /** Wie [snap], aber ohne neue Abfrage (für [onUpdate] — sonst fragte jede Antwort die nächste an). */
+    func snapped(_ raw: LatLon) -> LatLon {
         guard let snapped = lastSnappedPoint, let base = lastSnappedFor,
               GeoUtils.distanceMeters(raw, base) < 60 else { return raw }
         return LatLon(raw.latitude + snapped.latitude - base.latitude,
@@ -206,8 +213,12 @@ final class RoadSnapper {
                 lastSnappedPoint = road.point
                 lastSnappedFor = raw
                 lastRoadName = road.name
+            } else {
+                fetchInProgress = false
+                return
             }
             fetchInProgress = false
+            onUpdate?()
         }
     }
 }

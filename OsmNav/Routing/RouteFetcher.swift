@@ -5,6 +5,10 @@ struct RouteFetchResult {
     let usedOfflineRouting: Bool
     /** Hinweis zu „Route meiden“ (z.B. Maut nicht vermeidbar); nil = alles wie gewünscht. */
     var avoidNote: String? = nil
+    /** Quellenhinweis unter der Route, wenn der Streckenverlauf von OpenRouteService/Valhalla kommt. */
+    var attribution: String? = nil
+    /** Gesetzt, wenn die erste Route die gelernte Strecke ist (so oft wurde sie gefahren). */
+    var habitCount: Int? = nil
 }
 
 /**
@@ -14,19 +18,19 @@ struct RouteFetchResult {
  */
 enum RouteFetcher {
     static func getRoutes(_ points: [LatLon], alternatives: Bool, profile: RoutingProfile,
-                          avoid: RouteAvoidOptions = .none) async throws -> RouteFetchResult {
+                          avoid: RouteAvoidOptions = .none, startBearing: Double? = nil) async throws -> RouteFetchResult {
         var avoidNote: String?
         if avoid.isActive, profile == .car {
             do {
-                return try await getAvoidingRoute(points, avoid: avoid)
+                return try await getAvoidingRoute(points, avoid: avoid, startBearing: startBearing)
             } catch {
                 if Task.isCancelled { throw error }
-                // Valhalla nicht erreichbar o.ä.: normale Route statt gar keiner — mit Hinweis.
-                avoidNote = String(localized: "Meiden gerade nicht möglich – normale Route berechnet.")
+                // Dienst nicht erreichbar o.ä.: normale Route statt gar keiner — mit Hinweis.
+                avoidNote = avoidFailureNote(error)
             }
         }
         do {
-            let routes = try await OsrmClient.getRoutes(points, alternatives: alternatives, profile: profile)
+            let routes = try await OsrmClient.getRoutes(points, alternatives: alternatives, profile: profile, startBearing: startBearing)
             guard !routes.isEmpty else { throw AppError.noResults }
             return RouteFetchResult(routes: routes, usedOfflineRouting: false, avoidNote: avoidNote)
         } catch {
@@ -46,8 +50,12 @@ enum RouteFetcher {
      * (höchstens ≈ 45 je Route, mind. 3 km Abstand), durch die OSRM die Route mit allen Hinweisen
      * rechnet. Die Zwischenpunkte verschwinden danach wieder (keine „Ziel erreicht“-Ansage dort).
      */
-    private static func getAvoidingRoute(_ points: [LatLon], avoid: RouteAvoidOptions) async throws -> RouteFetchResult {
-        let plan = try await ValhallaClient.plan(points, avoid: avoid)
+    private static func getAvoidingRoute(_ points: [LatLon], avoid: RouteAvoidOptions, startBearing: Double? = nil) async throws -> RouteFetchResult {
+        // Mit eigenem OpenRouteService-Schlüssel immer darüber, sonst Valhalla.
+        let orsKey = OpenRouteServiceClient.key
+        let plan = orsKey.isEmpty
+            ? try await ValhallaClient.plan(points, avoid: avoid)
+            : try await OpenRouteServiceClient.plan(points, avoid: avoid, key: orsKey)
         let total = plan.legs.reduce(0.0) { sum, leg in
             sum + zip(leg, leg.dropFirst()).reduce(0.0) { $0 + GeoUtils.distanceMeters($1.0, $1.1) }
         }
@@ -60,13 +68,30 @@ enum RouteFetcher {
             expanded.append(points[index + 1])
             groups.append(via.count + 1)
         }
-        let routes = try await OsrmClient.getRoutes(expanded, alternatives: false, profile: .car)
+        let routes = try await OsrmClient.getRoutes(expanded, alternatives: false, profile: .car, startBearing: startBearing)
         guard let first = routes.first else { throw AppError.noResults }
         var notes: [String] = []
         if avoid.tolls, plan.hasToll { notes.append(String(localized: "Maut ist auf dieser Strecke nicht vermeidbar.")) }
         if avoid.ferries, plan.hasFerry { notes.append(String(localized: "Fähre ist auf dieser Strecke nicht vermeidbar.")) }
         return RouteFetchResult(routes: [first.mergingLegs(groups: groups)], usedOfflineRouting: false,
-                                avoidNote: notes.isEmpty ? nil : notes.joined(separator: " "))
+                                avoidNote: notes.isEmpty ? nil : notes.joined(separator: " "),
+                                attribution: orsKey.isEmpty ? Self.valhallaAttribution : Self.orsAttribution)
+    }
+
+    /** Pflicht-Hinweis der Dienste (Lizenz-Bedingung von OpenRouteService). */
+    static let orsAttribution = "© openrouteservice.org by HeiGIT | Map data © OpenStreetMap contributors"
+    static let valhallaAttribution = "Valhalla (FOSSGIS) | Map data © OpenStreetMap contributors"
+
+    /** Warum „Meiden“ nicht ging — für den Hinweis bei der Ersatz-Route. */
+    private static func avoidFailureNote(_ error: Error) -> String {
+        let hasKey = !OpenRouteServiceClient.key.isEmpty
+        if hasKey, case AppError.http(let code) = error, code == 401 || code == 403 {
+            return L("OpenRouteService-Schlüssel ungültig – normale Route berechnet.")
+        }
+        if hasKey, case AppError.http(429) = error {
+            return L("OpenRouteService: Tageslimit erreicht – normale Route berechnet.")
+        }
+        return L("Meiden gerade nicht möglich – normale Route berechnet.")
     }
 
     /** Kein Netz, Zeitüberschreitung, Offline-Modus, Server überlastet/kaputt (5xx, 429) oder eine

@@ -1,7 +1,7 @@
 import SwiftUI
 
 enum ActiveSheet: String, Identifiable {
-    case settings, favorites, nearby, trips, offline, alongRoute, weather, parking, arrivalPlanner, markers
+    case settings, favorites, nearby, trips, offline, alongRoute, weather, parking, arrivalPlanner, markers, music
     var id: String { rawValue }
 }
 
@@ -11,7 +11,12 @@ struct ContentView: View {
     @EnvironmentObject private var settings: AppSettings
     @Environment(\.colorScheme) private var colorScheme
     @Environment(\.scenePhase) private var scenePhase
+    @Environment(\.verticalSizeClass) private var verticalSizeClass
     @State private var sheet: ActiveSheet?
+    @State private var weatherPillShown = false
+    @State private var miniPlayerShown = false
+    @State private var headUp: HeadUpView.Style?
+    @State private var wasInBackground = false
 
     /** Pfeil steht fest unten im Bild → Namensleiste direkt darunter; sonst über der Ankunftsleiste. */
     private var roadNameUnderPuck: Bool { settings.navPuckLow && model.followEnabled }
@@ -23,7 +28,43 @@ struct ContentView: View {
         return model.freeRoadName
     }
 
+    /** Querformat (iPhone quer): Navi-Anzeige und untere Leiste links, Karte rechts (wie Apple Karten). */
+    private var landscape: Bool { verticalSizeClass == .compact }
+
+    /** Breite der linken Spalte im Querformat während der Navigation. */
+    private func navColumnWidth(_ total: CGFloat) -> CGFloat { min(400, max(300, total * 0.42)) }
+
+    /** Navi-Teile im Querformat in die linke Spalte, sonst volle Breite. */
+    private func navColumn<V: View>(_ view: V, width: CGFloat) -> some View {
+        view
+            .frame(maxWidth: landscape && model.navigationActive ? navColumnWidth(width) : .infinity)
+            .frame(maxWidth: .infinity, alignment: .leading)
+    }
+
     var body: some View {
+        GeometryReader { screen in
+            mainStack(width: screen.size.width)
+                .onAppear { updateLandscapeInset(screen.size.width) }
+                .onChange(of: screen.size.width) { updateLandscapeInset($0) }
+                .onChange(of: landscape) { _ in updateLandscapeInset(screen.size.width) }
+                .onChange(of: model.navigationActive) { _ in updateLandscapeInset(screen.size.width) }
+        }
+        .ignoresSafeArea(.keyboard)
+    }
+
+    /** Pfeil im Querformat in die Mitte des freien Bereichs rechts der Navi-Spalte. */
+    private func updateLandscapeInset(_ width: CGFloat) {
+        model.map.setLeftInset(landscape && model.navigationActive ? navColumnWidth(width) + 12 : 0)
+    }
+
+    /** Waagerechte Mitte des freien Kartenbereichs (für den Straßennamen unter dem Pfeil). */
+    private func puckX(_ width: CGFloat) -> CGFloat {
+        let inset = model.map.leftInset
+        return inset + (width - inset) / 2
+    }
+
+    @ViewBuilder
+    private func mainStack(width: CGFloat) -> some View {
         ZStack {
             MapViewRepresentable(
                 controller: model.map,
@@ -42,9 +83,25 @@ struct ContentView: View {
 
             VStack(spacing: 8) {
                 if model.navigationActive {
-                    NavHudView()
+                    navColumn(NavHudView(), width: width)
+                }
+                if miniPlayerShown, settings.musicButton {
+                    MiniPlayer(onOpen: { sheet = .music })
+                        .frame(maxWidth: .infinity)
+                        .transition(.move(edge: .top).combined(with: .opacity))
+                }
+                if weatherPillShown, settings.weatherButton {
+                    WeatherPill(onOpen: { sheet = .weather })
+                        .frame(maxWidth: .infinity)
+                        .transition(.move(edge: .top).combined(with: .opacity))
+                }
+                if model.navigationActive {
                     if let hazard = model.hazardAhead {
                         HazardPill(hazard: hazard)
+                            .transition(.opacity)
+                    }
+                    if model.sunGlare {
+                        SunGlarePill()
                             .transition(.opacity)
                     }
                     if let reckoning = model.deadReckoning {
@@ -64,13 +121,13 @@ struct ContentView: View {
                             .font(.caption.weight(.semibold))
                             .padding(.horizontal, 12)
                             .padding(.vertical, 6)
-                            .glassSurface(Capsule(), fallback: .thinMaterial, shadowRadius: 0)
+                            .glassSurface(Capsule(), fallback: Color(.secondarySystemBackground), shadowRadius: 0)
                     }
                     if model.pickingFavoriteLocation {
                         Label("Lange auf die Karte drücken, um den Favoriten zu setzen", systemImage: "hand.tap")
                             .font(.footnote)
                             .padding(10)
-                            .glassSurface(Capsule(), fallback: .thinMaterial, shadowRadius: 0)
+                            .glassSurface(Capsule(), fallback: Color(.secondarySystemBackground), shadowRadius: 0)
                     }
                 }
                 Spacer(minLength: 0)
@@ -86,10 +143,13 @@ struct ContentView: View {
                         SpeedIndicator()
                     }
                     Spacer()
-                    rightButtons
+                    if !landscapeNav {
+                        restStopPanel
+                        rightButtons
+                    }
                 }
                 if model.navigationActive, let newEta = model.etaShiftedTo {
-                    EtaShiftBanner(newEta: newEta)
+                    navColumn(EtaShiftBanner(newEta: newEta), width: width)
                         .transition(.move(edge: .bottom).combined(with: .opacity))
                 }
                 if model.navigationActive, !roadNameUnderPuck, let road = model.hud.roadName {
@@ -98,13 +158,26 @@ struct ContentView: View {
                         .transition(.opacity)
                 }
                 if model.navigationActive {
-                    NavBottomBar()
+                    navColumn(NavBottomBar(), width: width)
                 } else if !model.waypoints.isEmpty {
                     RoutePanel()
                 }
             }
             .padding(.horizontal, 12)
             .padding(.vertical, 8)
+
+            // Querformat in der Navigation: Knöpfe und Rastanlagen rechts neben der Navi-Spalte.
+            if landscapeNav {
+                VStack(alignment: .trailing, spacing: 10) {
+                    Spacer(minLength: 0)
+                    restStopPanel
+                    rightButtons
+                }
+                .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .bottomTrailing)
+                .padding(.leading, navColumnWidth(width) + 24)
+                .padding(.trailing, 12)
+                .padding(.vertical, 8)
+            }
 
             // Straßenname direkt unter dem Pfeil (wie Google Maps) — die Kamera hält den Pfeil beim
             // Folgen fest an derselben Bildschirmstelle (MapController.setPuckLow).
@@ -113,7 +186,7 @@ struct ContentView: View {
                     RoadNamePill(name: road)
                         .frame(maxWidth: geo.size.width - 120)
                         .fixedSize(horizontal: false, vertical: true)
-                        .position(x: geo.size.width / 2,
+                        .position(x: puckX(geo.size.width),
                                   y: geo.size.height * MapController.puckLowScreenFraction + MapController.puckLabelOffset + 18)
                 }
                 .ignoresSafeArea()
@@ -158,13 +231,38 @@ struct ContentView: View {
         .animation(.easeInOut(duration: 0.2), value: model.hazardAhead?.id)
         .animation(.easeInOut(duration: 0.2), value: model.parkedCar == nil)
         .animation(.easeInOut(duration: 0.2), value: freeRoadName)
+        .animation(.easeInOut(duration: 0.25), value: miniPlayerShown)
+        .animation(.easeInOut(duration: 0.25), value: weatherPillShown)
+        .animation(.easeInOut(duration: 0.2), value: model.sunGlare)
+        .animation(.easeInOut(duration: 0.25), value: model.restStopsAhead.map(\.id))
         .onAppear {
             model.start()
             model.checkSharedInbox()
+            model.map.framesPerSecond = settings.glassFps
+            TouchWatcher.install()
         }
         // Ort aus einer anderen App geteilt, während LumoGo im Hintergrund war.
         .onChange(of: scenePhase) { phase in
-            if phase == .active { model.checkSharedInbox() }
+            if phase == .active {
+                model.checkSharedInbox()
+                TouchWatcher.install()
+                // Nach dem Entsperren während der Navigation gleich die Vollbild-Navi (wie Apple Karten).
+                if wasInBackground, settings.restScreenOnUnlock { showRestScreen() }
+                wasInBackground = false
+                TouchWatcher.lastTouch = Date()
+            } else if phase == .background {
+                wasInBackground = true
+            }
+        }
+        .onChange(of: settings.glassFps) { model.map.framesPerSecond = $0 }
+        .onChange(of: model.navigationActive) { active in
+            if !active { headUp = nil }
+        }
+        // Ruhe-Bildschirm nach einigen Sekunden ohne Tippen während der Navigation.
+        .onReceive(Timer.publish(every: 2, on: .main, in: .common).autoconnect()) { _ in checkRestScreen() }
+        .fullScreenCover(item: Binding(get: { headUp.map(HeadUpCover.init) }, set: { headUp = $0?.style })) { cover in
+            HeadUpView(style: cover.style)
+                .onDisappear { TouchWatcher.lastTouch = Date() }
         }
         .onChange(of: settings.parkingMemory) { _ in model.parkingSettingChanged() }
         .onChange(of: settings.favoritesOnMap) { _ in model.refreshFavoriteMarkers() }
@@ -181,12 +279,13 @@ struct ContentView: View {
             case .favorites: FavoritesView()
             case .nearby: NearbyView()
             case .trips: TripHistoryView()
-            case .offline: OfflineMapsView()
+            case .offline: OfflineMapsScreen()
             case .alongRoute: AlongRouteSheet()
             case .weather: WeatherSheet()
             case .parking: ParkingSheet()
             case .arrivalPlanner: ArrivalPlannerSheet()
             case .markers: MarkersSheet()
+            case .music: MusicSheet()
             }
         }
         .sheet(item: $model.poiSelection) { _ in
@@ -229,21 +328,62 @@ struct ContentView: View {
         }
     }
 
+    /** Nach [restScreenSeconds] ohne Tippen während der Navigation auf den Ruhe-Bildschirm wechseln. */
+    private func checkRestScreen() {
+        let seconds = settings.restScreenSeconds
+        guard seconds > 0, scenePhase == .active,
+              Date().timeIntervalSince(TouchWatcher.lastTouch) >= Double(seconds) else { return }
+        showRestScreen()
+    }
+
+    private func showRestScreen() {
+        guard model.navigationActive, headUp == nil, sheet == nil, model.poiSelection == nil else { return }
+        headUp = .rest
+    }
+
     /** Kompass nur in der drehbaren Vektorkarte: frei bei gedrehter Karte, in der Navigation immer. */
     private var showCompass: Bool {
         settings.showCompassButton && model.mapRotatable &&
             (model.navigationActive || abs(model.mapDirection) >= 1 && abs(model.mapDirection - 360) >= 1)
     }
 
+    private var landscapeNav: Bool { landscape && model.navigationActive }
+
+    @ViewBuilder
+    private var restStopPanel: some View {
+        if model.navigationActive, settings.restAreaPanel, !model.restStopsAhead.isEmpty {
+            RestStopPanel(stops: Array(model.restStopsAhead.prefix(landscape ? 2 : 3)))
+                .transition(.opacity)
+        }
+    }
+
+    /** Übereinander, wenn genug Höhe da ist (Hochformat) — sonst nebeneinander (Querformat). */
     private var rightButtons: some View {
         GlassGroup {
-        VStack(spacing: 10) {
+            ViewThatFits(in: .vertical) {
+                VStack(spacing: 10) { rightButtonItems }
+                HStack(spacing: 10) { rightButtonItems }
+            }
+        }
+    }
+
+    @ViewBuilder
+    private var rightButtonItems: some View {
             if showCompass {
                 CompassButton(direction: model.mapDirection, northUp: model.northUpNavigation) { model.compassTapped() }
                     .transition(.scale.combined(with: .opacity))
             }
+            if model.navigationActive {
+                MapButton(text: "HUD") { headUp = .headUp }
+                    .accessibilityLabel("Head-up-Anzeige")
+            }
+            if settings.musicButton {
+                MapButton(symbol: "music.note") { miniPlayerShown.toggle() }
+                    .accessibilityLabel("Musik")
+            }
             if settings.weatherButton {
-                MapButton(symbol: "cloud.sun.fill") { sheet = .weather }
+                // Wetter-Pille unter der Navigationsleiste ein-/ausblenden (Route bleibt sichtbar).
+                MapButton(symbol: "cloud.sun.fill") { weatherPillShown.toggle() }
                     .accessibilityLabel("Wetter")
             }
             if settings.mapEngine.supports3D {
@@ -252,8 +392,6 @@ struct ContentView: View {
             if !model.followEnabled {
                 MapButton(symbol: "location.fill") { model.recenter() }
             }
-        }
-        }
     }
 }
 
@@ -306,4 +444,10 @@ struct MapButton: View {
 extension View {
     /** Abgerundete "Karte" als Hintergrund für Panels über der Karte — Liquid Glass ab iOS 26. */
     func card() -> some View { glassCard() }
+}
+
+/** Hülle für `.fullScreenCover(item:)`. */
+private struct HeadUpCover: Identifiable {
+    let style: HeadUpView.Style
+    var id: String { style == .rest ? "rest" : "hud" }
 }

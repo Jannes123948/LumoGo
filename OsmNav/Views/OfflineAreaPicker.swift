@@ -131,7 +131,7 @@ struct OfflineAreaPickerView: View {
             Spacer()
             Text("Bereich wählen").font(.headline)
                 .padding(.horizontal, 14).padding(.vertical, 8)
-                .glassSurface(Capsule(), fallback: .regularMaterial)
+                .glassSurface(Capsule(), fallback: Color(.secondarySystemBackground))
             Spacer()
             // Platzhalter gleicher Breite, damit der Titel mittig bleibt.
             Button("Abbrechen") {}.adaptiveButtonStyle(prominent: false).hidden()

@@ -97,6 +97,22 @@
         }
       }
     },
+    "%@ / %@ Kacheln": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ / %@ Kacheln"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ / %@ tiles"
+          }
+        }
+      }
+    },
     "%@ / %@ · %@": {
       "localizations": {
         "de": {
@@ -125,6 +141,38 @@
           "stringUnit": {
             "state": "translated",
             "value": "%@ as the crow flies · approx. %lld min on foot"
+          }
+        }
+      }
+    },
+    "%@ Orte & Adressen offline suchbar": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ Orte & Adressen offline suchbar"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ places & addresses searchable offline"
+          }
+        }
+      }
+    },
+    "%@ frei auf dem iPhone": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ frei auf dem iPhone"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ free on the iPhone"
           }
         }
       }
@@ -221,6 +269,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "%@ · %lld %%"
+          }
+        }
+      }
+    },
+    "%@ · Zoom %lld–%lld · %@": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ · Zoom %lld–%lld · %@"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ · zoom %lld–%lld · %@"
           }
         }
       }
@@ -353,6 +417,38 @@
         }
       }
     },
+    "%lld Kacheln vom iPhone, %lld aus dem Internet": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld Kacheln vom iPhone, %lld aus dem Internet"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld tiles from the iPhone, %lld from the internet"
+          }
+        }
+      }
+    },
+    "%lld Lieder": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld Lieder"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld songs"
+          }
+        }
+      }
+    },
     "%lld Markierungen": {
       "localizations": {
         "de": {
@@ -385,6 +481,22 @@
         }
       }
     },
+    "%lld Pakete": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld Pakete"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld packs"
+          }
+        }
+      }
+    },
     "%lld Routen": {
       "localizations": {
         "de": {
@@ -397,6 +509,54 @@
           "stringUnit": {
             "state": "translated",
             "value": "%lld routes"
+          }
+        }
+      }
+    },
+    "%lld Sekunden": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld Sekunden"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld seconds"
+          }
+        }
+      }
+    },
+    "%lld Sekunden vor": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld Sekunden vor"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Forward %lld seconds"
+          }
+        }
+      }
+    },
+    "%lld Sekunden zurück": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld Sekunden zurück"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Back %lld seconds"
           }
         }
       }
@@ -529,6 +689,54 @@
         }
       }
     },
+    "%lld s": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld s"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld s"
+          }
+        }
+      }
+    },
+    "%lld von %lld Bausteinen aufgenommen. Eine Ansage wird nur mit deiner Stimme gesprochen, wenn alle Bausteine dafür vorhanden sind (z. B. „In 500 Metern“ + „links abbiegen“); sonst spricht die normale Stimme. Straßennamen sagt immer die normale Stimme — deshalb nur kurze Ansagen. Die Aufnahmen liegen nur in der App.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld von %lld Bausteinen aufgenommen. Eine Ansage wird nur mit deiner Stimme gesprochen, wenn alle Bausteine dafür vorhanden sind (z. B. „In 500 Metern“ + „links abbiegen“); sonst spricht die normale Stimme. Straßennamen sagt immer die normale Stimme — deshalb nur kurze Ansagen. Die Aufnahmen liegen nur in der App."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld of %lld clips recorded. An announcement is only spoken in your voice if all its clips exist (e.g. “In 500 meters” + “turn left”); otherwise the normal voice speaks. Street names are always spoken by the normal voice – so only short announcements. The recordings stay in the app only."
+          }
+        }
+      }
+    },
+    "%lld warten": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld warten"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld waiting"
+          }
+        }
+      }
+    },
     "%lld%%": {
       "localizations": {
         "de": {
@@ -541,6 +749,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "%lld%%"
+          }
+        }
+      }
+    },
+    "%lld:%@ min": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld:%@ min"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld:%@ min"
           }
         }
       }
@@ -577,6 +801,22 @@
         }
       }
     },
+    "1 Paket": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1 Paket"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1 pack"
+          }
+        }
+      }
+    },
     "1 Ziel": {
       "localizations": {
         "de": {
@@ -609,6 +849,22 @@
         }
       }
     },
+    "1. iPhone-Einstellungen öffnen\n2. Bedienungshilfen → Gesprochene Inhalte → Stimmen\n3. Deutsch wählen und eine Stimme laden, z. B. „Anna (Premium)“ oder „Helena (Premium)“\n4. Zurück zu LumoGo: Die Stimme steht dann unter „Stimme“.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1. iPhone-Einstellungen öffnen\n2. Bedienungshilfen → Gesprochene Inhalte → Stimmen\n3. Deutsch wählen und eine Stimme laden, z. B. „Anna (Premium)“ oder „Helena (Premium)“\n4. Zurück zu LumoGo: Die Stimme steht dann unter „Stimme“."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1. Open iPhone Settings\n2. Accessibility → Spoken Content → Voices\n3. Choose your language and download a voice, e.g. “Ava (Premium)” or “Zoe (Premium)”\n4. Back in LumoGo: the voice then appears under “Voice”."
+          }
+        }
+      }
+    },
     "24 Stunden": {
       "localizations": {
         "de": {
@@ -637,6 +893,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "open 24 h"
+          }
+        }
+      }
+    },
+    "30 fps (sparsam)": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "30 fps (sparsam)"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "30 fps (battery saver)"
           }
         }
       }
@@ -705,6 +977,38 @@
         }
       }
     },
+    "60 fps": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "60 fps"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "60 fps"
+          }
+        }
+      }
+    },
+    "60 fps bewegt die Karte flüssiger, 30 fps schont den Akku.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "60 fps bewegt die Karte flüssiger, 30 fps schont den Akku."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "60 fps moves the map more smoothly, 30 fps saves battery."
+          }
+        }
+      }
+    },
     "A": {
       "localizations": {
         "de": {
@@ -733,6 +1037,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "API key (free)"
+          }
+        }
+      }
+    },
+    "Abbiegen": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Abbiegen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Turns"
           }
         }
       }
@@ -785,6 +1105,22 @@
         }
       }
     },
+    "Abspielen": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Abspielen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Play"
+          }
+        }
+      }
+    },
     "Abzweig": {
       "localizations": {
         "de": {
@@ -813,6 +1149,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Caution, speed limit %lld."
+          }
+        }
+      }
+    },
+    "Achtung, tief stehende Sonne von vorn.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Achtung, tief stehende Sonne von vorn."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Caution, low sun ahead."
           }
         }
       }
@@ -913,6 +1265,102 @@
         }
       }
     },
+    "Aktueller Ausschnitt": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aktueller Ausschnitt"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Current view"
+          }
+        }
+      }
+    },
+    "Alben": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alben"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Albums"
+          }
+        }
+      }
+    },
+    "Alben/Playlists zufällig abspielen": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alben/Playlists zufällig abspielen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Shuffle albums/playlists"
+          }
+        }
+      }
+    },
+    "Album oder Playlist abspielen": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Album oder Playlist abspielen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Play an album or playlist"
+          }
+        }
+      }
+    },
+    "Alle Aufnahmen löschen": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alle Aufnahmen löschen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Delete all recordings"
+          }
+        }
+      }
+    },
+    "Alle Aufnahmen löschen?": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alle Aufnahmen löschen?"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Delete all recordings?"
+          }
+        }
+      }
+    },
     "Alle Einstellungen auf Standard zurücksetzen?": {
       "localizations": {
         "de": {
@@ -989,6 +1437,38 @@
           "stringUnit": {
             "state": "translated",
             "value": "Export as CSV (Excel, Numbers)"
+          }
+        }
+      }
+    },
+    "Als Nächstes laden": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Als Nächstes laden"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Load next"
+          }
+        }
+      }
+    },
+    "Als Nächstes: %@": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Als Nächstes: %@"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Up next: %@"
           }
         }
       }
@@ -1089,6 +1569,22 @@
         }
       }
     },
+    "Am Ziel %lld° · %@": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Am Ziel %lld° · %@"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "At destination %lld° · %@"
+          }
+        }
+      }
+    },
     "An": {
       "localizations": {
         "de": {
@@ -1101,6 +1597,38 @@
           "stringUnit": {
             "state": "translated",
             "value": "On"
+          }
+        }
+      }
+    },
+    "Angekommen": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Angekommen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Arrived"
+          }
+        }
+      }
+    },
+    "Anhören": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Anhören"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Listen"
           }
         }
       }
@@ -1457,6 +1985,22 @@
         }
       }
     },
+    "Apple erlaubt Apps nicht, Stimmen selbst zu installieren — aber jede Stimme, die du in den iPhone-Einstellungen lädst, erscheint hier in der Liste „Stimme“.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apple erlaubt Apps nicht, Stimmen selbst zu installieren — aber jede Stimme, die du in den iPhone-Einstellungen lädst, erscheint hier in der Liste „Stimme“."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apple does not allow apps to install voices themselves – but every voice you download in iPhone Settings appears here in the “Voice” list."
+          }
+        }
+      }
+    },
     "Art": {
       "localizations": {
         "de": {
@@ -1501,6 +2045,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Also without navigation"
+          }
+        }
+      }
+    },
+    "Auf der Autobahn stehen unten rechts die nächsten Rastanlagen und Parkplätze mit Entfernung und Symbolen für Tankstelle, Ladesäule, Restaurant, Café und WC (OpenStreetMap, nur online berechnete Auto-Routen). Die Autobahn-Leiste oben zeigt dann nur Ausfahrten und Kreuze.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Auf der Autobahn stehen unten rechts die nächsten Rastanlagen und Parkplätze mit Entfernung und Symbolen für Tankstelle, Ladesäule, Restaurant, Café und WC (OpenStreetMap, nur online berechnete Auto-Routen). Die Autobahn-Leiste oben zeigt dann nur Ausfahrten und Kreuze."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "On the motorway, the next service areas and rest stops appear at the bottom right with distance and symbols for fuel, charging, restaurant, café and toilets (OpenStreetMap, car routes calculated online only). The motorway bar at the top then shows only exits and interchanges."
           }
         }
       }
@@ -1601,6 +2161,54 @@
         }
       }
     },
+    "Aufnahme läuft …": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aufnahme läuft …"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Recording …"
+          }
+        }
+      }
+    },
+    "Aufnahme nicht möglich": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aufnahme nicht möglich"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Recording not possible"
+          }
+        }
+      }
+    },
+    "Aufnehmen": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aufnehmen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Record"
+          }
+        }
+      }
+    },
     "Aus": {
       "localizations": {
         "de": {
@@ -1613,6 +2221,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Off"
+          }
+        }
+      }
+    },
+    "Aus Warteschlange nehmen": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aus Warteschlange nehmen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Remove from queue"
           }
         }
       }
@@ -1709,6 +2333,38 @@
           "stringUnit": {
             "state": "translated",
             "value": "Viewpoint"
+          }
+        }
+      }
+    },
+    "Auswahl": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Auswahl"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Selection"
+          }
+        }
+      }
+    },
+    "Auswahl entfernen": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Auswahl entfernen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Remove selection"
           }
         }
       }
@@ -2001,6 +2657,22 @@
         }
       }
     },
+    "Bau-Details anzeigen": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bau-Details anzeigen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Show build details"
+          }
+        }
+      }
+    },
     "Baumarkt": {
       "localizations": {
         "de": {
@@ -2129,6 +2801,22 @@
         }
       }
     },
+    "Bereich anpassen": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bereich anpassen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Adjust area"
+          }
+        }
+      }
+    },
     "Bereich auf der Karte anpassen": {
       "localizations": {
         "de": {
@@ -2209,6 +2897,22 @@
         }
       }
     },
+    "Bildrate": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bildrate"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Frame rate"
+          }
+        }
+      }
+    },
     "Bitte zuerst ein Ziel wählen.": {
       "localizations": {
         "de": {
@@ -2253,6 +2957,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Blue"
+          }
+        }
+      }
+    },
+    "Blendung durch tiefe Sonne": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Blendung durch tiefe Sonne"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Glare from low sun"
           }
         }
       }
@@ -2369,6 +3089,38 @@
         }
       }
     },
+    "Bremst gerade: Bauen (iPhone rechnet)": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bremst gerade: Bauen (iPhone rechnet)"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Currently slowed by: building (iPhone computing)"
+          }
+        }
+      }
+    },
+    "Bremst gerade: Kacheln laden (Internet/Speicher)": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bremst gerade: Kacheln laden (Internet/Speicher)"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Currently slowed by: loading tiles (internet/storage)"
+          }
+        }
+      }
+    },
     "Buchhandlung": {
       "localizations": {
         "de": {
@@ -2449,6 +3201,22 @@
         }
       }
     },
+    "Danach werden Suchdaten und Straßennetz automatisch geladen. Mehrere Pakete laden nacheinander. Die App muss offen bleiben — sonst pausiert iOS den Download.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Danach werden Suchdaten und Straßennetz automatisch geladen. Mehrere Pakete laden nacheinander. Die App muss offen bleiben — sonst pausiert iOS den Download."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Search data and road network are loaded automatically afterwards. Several packs load one after another. Keep the app open — otherwise iOS pauses the download."
+          }
+        }
+      }
+    },
     "Danach werden Suchdaten und das Straßennetz fürs Offline-Routing geladen. Die App muss währenddessen geöffnet bleiben — sonst pausiert iOS den Download.": {
       "localizations": {
         "de": {
@@ -2477,6 +3245,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Display"
+          }
+        }
+      }
+    },
+    "Das Player-Feld ließ sich nicht starten – die Navigation steht als Mitteilung auf dem Sperrbildschirm.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Das Player-Feld ließ sich nicht starten – die Navigation steht als Mitteilung auf dem Sperrbildschirm."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The player could not be started – navigation appears on the lock screen as a notification."
           }
         }
       }
@@ -2545,6 +3329,22 @@
         }
       }
     },
+    "Daten aller Pakete neu laden": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Daten aller Pakete neu laden"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reload data of all packs"
+          }
+        }
+      }
+    },
     "Datensicherung": {
       "localizations": {
         "de": {
@@ -2605,6 +3405,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Duration"
+          }
+        }
+      }
+    },
+    "Dauer %@ — Laden %@, Bauen %@ (%lld Kacheln vom iPhone, %lld aus dem Internet).": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dauer %@ — Laden %@, Bauen %@ (%lld Kacheln vom iPhone, %lld aus dem Internet)."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Took %@ — loading %@, building %@ (%lld tiles from the iPhone, %lld from the internet)."
           }
         }
       }
@@ -2689,6 +3505,54 @@
         }
       }
     },
+    "Deine Pakete": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deine Pakete"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your packs"
+          }
+        }
+      }
+    },
+    "Deine eingesprochenen Bausteine werden vom Gerät gelöscht.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deine eingesprochenen Bausteine werden vom Gerät gelöscht."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your recorded clips will be deleted from this device."
+          }
+        }
+      }
+    },
+    "Deine übliche Strecke (%lld-mal gefahren) – andere Routen darunter.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deine übliche Strecke (%lld-mal gefahren) – andere Routen darunter."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your usual route (driven %lld times) – other routes below."
+          }
+        }
+      }
+    },
     "Demo-Schlüssel: Tankstellen echt, Preise nicht.": {
       "localizations": {
         "de": {
@@ -2721,6 +3585,22 @@
         }
       }
     },
+    "Der Knopf rechts auf der Karte blendet den Mini-Player unter der Navigationsleiste ein: Cover, Titel, Play/Pause, Lied vor/zurück und Spulen; Tippen auf Cover oder Titel öffnet den großen Player. Gesteuert wird die Musik-App von Apple (Apple Music und Lieder auf dem iPhone) — Spotify & Co. lassen sich unter iOS von anderen Apps aus nicht steuern. „Als Nächstes“ kennt LumoGo nur bei Alben/Playlists, die im großen Player gestartet wurden.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Der Knopf rechts auf der Karte blendet den Mini-Player unter der Navigationsleiste ein: Cover, Titel, Play/Pause, Lied vor/zurück und Spulen; Tippen auf Cover oder Titel öffnet den großen Player. Gesteuert wird die Musik-App von Apple (Apple Music und Lieder auf dem iPhone) — Spotify & Co. lassen sich unter iOS von anderen Apps aus nicht steuern. „Als Nächstes“ kennt LumoGo nur bei Alben/Playlists, die im großen Player gestartet wurden."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The button on the right of the map shows the mini player below the navigation bar: cover, title, play/pause, next/previous song and skipping; tapping the cover or title opens the large player. It controls Apple's Music app (Apple Music and songs on the iPhone) — Spotify & co. can't be controlled by other apps on iOS. LumoGo only knows “Up Next” for albums/playlists started in the large player."
+          }
+        }
+      }
+    },
     "Der Parkplatz wird automatisch gemerkt, wenn du mit dem Auto am Ziel ankommst (oder die Navigation kurz davor beendest). Fährst du am Auto los, wird er wieder vergessen.": {
       "localizations": {
         "de": {
@@ -2733,6 +3613,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "The parking spot is saved automatically when you arrive at your destination by car (or end navigation just before). It is forgotten again when you drive off from your car."
+          }
+        }
+      }
+    },
+    "Der Zugriff auf Musik ist aus. In den iPhone-Einstellungen unter LumoGo → „Medien & Apple Music“ erlauben.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Der Zugriff auf Musik ist aus. In den iPhone-Einstellungen unter LumoGo → „Medien & Apple Music“ erlauben."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Access to music is off. Allow it in the iPhone settings under LumoGo → “Media & Apple Music”."
           }
         }
       }
@@ -2753,6 +3649,38 @@
         }
       }
     },
+    "Detail": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Detail"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Detail"
+          }
+        }
+      }
+    },
+    "Detail-Stufe": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Detail-Stufe"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Detail level"
+          }
+        }
+      }
+    },
     "Di": {
       "localizations": {
         "de": {
@@ -2765,6 +3693,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Tue"
+          }
+        }
+      }
+    },
+    "Die OSM-Karte gibt es nicht offline — mit „Komplett offline“ bliebe sie leer. Zur OSM-Karte wechseln und „Komplett offline“ ausschalten? Routing, Suche und Karte nutzen dann wieder das Internet.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Die OSM-Karte gibt es nicht offline — mit „Komplett offline“ bliebe sie leer. Zur OSM-Karte wechseln und „Komplett offline“ ausschalten? Routing, Suche und Karte nutzen dann wieder das Internet."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The OSM map isn't available offline — with “Fully offline” it would stay empty. Switch to the OSM map and turn off “Fully offline”? Routing, search and the map will use the internet again."
           }
         }
       }
@@ -2977,6 +3921,22 @@
         }
       }
     },
+    "Downloads laufen — es lädt immer nur ein Paket gleichzeitig, weitere warten in der Reihe.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Downloads laufen — es lädt immer nur ein Paket gleichzeitig, weitere warten in der Reihe."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Downloads running — only one pack loads at a time, others wait in line."
+          }
+        }
+      }
+    },
     "Drehbar: mit zwei Fingern drehen, in der Navigation zeigt die Karte in Fahrtrichtung. Aus = immer Norden oben. Beschriftungen drehen sich bei dieser Karte mit.": {
       "localizations": {
         "de": {
@@ -3121,6 +4081,54 @@
         }
       }
     },
+    "Eigene Stimme": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eigene Stimme"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Own voice"
+          }
+        }
+      }
+    },
+    "Eigene Stimme aufnehmen": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eigene Stimme aufnehmen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Record own voice"
+          }
+        }
+      }
+    },
+    "Eigene Stimme verwenden": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eigene Stimme verwenden"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Use own voice"
+          }
+        }
+      }
+    },
     "Eigenen Bereich auf der Karte wählen": {
       "localizations": {
         "de": {
@@ -3233,6 +4241,22 @@
         }
       }
     },
+    "Einstellungen öffnen": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Einstellungen öffnen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Open Settings"
+          }
+        }
+      }
+    },
     "Eisdiele": {
       "localizations": {
         "de": {
@@ -3297,6 +4321,38 @@
         }
       }
     },
+    "Ende der Liste": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ende der Liste"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "End of list"
+          }
+        }
+      }
+    },
+    "Entfernungen": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Entfernungen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Distances"
+          }
+        }
+      }
+    },
     "Erinnern, wenn sich die geteilte Ankunft verschiebt": {
       "localizations": {
         "de": {
@@ -3341,6 +4397,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Reminder set for %@."
+          }
+        }
+      }
+    },
+    "Erlaube LumoGo in den iPhone-Einstellungen den Zugriff auf das Mikrofon.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Erlaube LumoGo in den iPhone-Einstellungen den Zugriff auf das Mikrofon."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Allow LumoGo to use the microphone in iPhone Settings."
           }
         }
       }
@@ -3421,6 +4493,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "No parking spot is saved."
+          }
+        }
+      }
+    },
+    "Es war nichts zu hören. Bitte noch einmal, etwas lauter.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Es war nichts zu hören. Bitte noch einmal, etwas lauter."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nothing could be heard. Please try again, a bit louder."
           }
         }
       }
@@ -3773,6 +4861,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Back up favorites"
+          }
+        }
+      }
+    },
+    "Favoriten, Suchverlauf, Fahrtenbuch und Offline-Karten bleiben erhalten.\n\nKartendaten © OpenStreetMap-Mitwirkende · Kacheln: OpenFreeMap · Routing: OSRM · Meiden: © openrouteservice.org by HeiGIT, Valhalla (FOSSGIS) · Suche: Photon, Nominatim, Overpass · Wetter: Open-Meteo": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Favoriten, Suchverlauf, Fahrtenbuch und Offline-Karten bleiben erhalten.\n\nKartendaten © OpenStreetMap-Mitwirkende · Kacheln: OpenFreeMap · Routing: OSRM · Meiden: © openrouteservice.org by HeiGIT, Valhalla (FOSSGIS) · Suche: Photon, Nominatim, Overpass · Wetter: Open-Meteo"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Favourites, search history, trip log and offline maps are kept.\n\nMap data © OpenStreetMap contributors · Tiles: OpenFreeMap · Routing: OSRM · Avoiding: © openrouteservice.org by HeiGIT, Valhalla (FOSSGIS) · Search: Photon, Nominatim, Overpass · Weather: Open-Meteo"
           }
         }
       }
@@ -4161,6 +5265,22 @@
         }
       }
     },
+    "Gebiet ca. %@ × %@ km": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gebiet ca. %@ × %@ km"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Area approx. %@ × %@ km"
+          }
+        }
+      }
+    },
     "Gebiet wählen": {
       "localizations": {
         "de": {
@@ -4321,6 +5441,22 @@
         }
       }
     },
+    "Gelernte Strecken löschen": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gelernte Strecken löschen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Delete learned routes"
+          }
+        }
+      }
+    },
     "Geparkt %@ · %@": {
       "localizations": {
         "de": {
@@ -4433,6 +5569,22 @@
         }
       }
     },
+    "Geschätzte Kosten je Route (Profil Auto) und im Fahrtenbuch: Strecke × Verbrauch × Literpreis. Mit Tankerkönig-Schlüssel (unten bei „Spritpreise“) wird der aktuelle Durchschnittspreis der Tankstellen in der Nähe genommen, sonst der eigene Literpreis.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Geschätzte Kosten je Route (Profil Auto) und im Fahrtenbuch: Strecke × Verbrauch × Literpreis. Mit Tankerkönig-Schlüssel (unten bei „Spritpreise“) wird der aktuelle Durchschnittspreis der Tankstellen in der Nähe genommen, sonst der eigene Literpreis."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Estimated cost per route (car profile) and in the trip log: distance × consumption × price per liter. With a Tankerkönig key (see “Fuel prices” below) the current average price of nearby fuel stations is used, otherwise your own price per liter."
+          }
+        }
+      }
+    },
     "Geschätzte Spritkosten in Euro": {
       "localizations": {
         "de": {
@@ -4461,6 +5613,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Saved routes & tours"
+          }
+        }
+      }
+    },
+    "Gespiegelt": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gespiegelt"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mirrored"
           }
         }
       }
@@ -4513,6 +5681,22 @@
         }
       }
     },
+    "Gewohnte Strecken": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gewohnte Strecken"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Usual routes"
+          }
+        }
+      }
+    },
     "Geöffnet · bis %@": {
       "localizations": {
         "de": {
@@ -4525,6 +5709,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Open · until %@"
+          }
+        }
+      }
+    },
+    "Gilt für Offline-Routing UND Offline-Suche. Kartenkacheln: in Sekunden fertig, auch für große Gebiete, Suche mit Adressen und Straßen; Routing ohne Abbiegeverbote und echte Tempolimits (Tempo nach Straßenart, innerorts 50). Overpass: genauere Routing-Daten, Suche nur mit benannten Orten (keine Adressen), aber der Server ist oft überlastet — klappt eine Quelle nicht, wird automatisch die andere versucht. Rad- und Fußwege aus: nur Straßen, kleiner und schneller, reicht fürs Auto; an: auch Feld-, Rad- und Fußwege fürs Fahrrad oder zu Fuß. Gilt für neu geladene Daten — bestehende Pakete mit „Daten aller Pakete neu laden“ aktualisieren. Bau-Details: beim Paket stehen die Zeit fürs Laden der Kacheln (Internet bzw. Speicher) und fürs Bauen (iPhone) und was gerade bremst.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gilt für Offline-Routing UND Offline-Suche. Kartenkacheln: in Sekunden fertig, auch für große Gebiete, Suche mit Adressen und Straßen; Routing ohne Abbiegeverbote und echte Tempolimits (Tempo nach Straßenart, innerorts 50). Overpass: genauere Routing-Daten, Suche nur mit benannten Orten (keine Adressen), aber der Server ist oft überlastet — klappt eine Quelle nicht, wird automatisch die andere versucht. Rad- und Fußwege aus: nur Straßen, kleiner und schneller, reicht fürs Auto; an: auch Feld-, Rad- und Fußwege fürs Fahrrad oder zu Fuß. Gilt für neu geladene Daten — bestehende Pakete mit „Daten aller Pakete neu laden“ aktualisieren. Bau-Details: beim Paket stehen die Zeit fürs Laden der Kacheln (Internet bzw. Speicher) und fürs Bauen (iPhone) und was gerade bremst."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Applies to offline routing AND offline search. Map tiles: done in seconds, even for large areas, search with addresses and streets; routing without turn restrictions and real speed limits (speed by road type, 50 in towns). Overpass: more accurate routing data, search only with named places (no addresses), but the server is often overloaded — if one source fails, the other is tried automatically. Bike and foot paths off: roads only, smaller and faster, enough for driving; on: also field, bike and foot paths for cycling or walking. Applies to newly loaded data — update existing packs with “Reload data of all packs”. Build details: each pack shows the time spent loading tiles (internet or storage) and building (iPhone), and what is currently slowing it down."
           }
         }
       }
@@ -4626,6 +5826,22 @@
         }
       }
     },
+    "Grobe Übersicht, sehr klein — beim Hineinzoomen wird die Karte unscharf.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Grobe Übersicht, sehr klein — beim Hineinzoomen wird die Karte unscharf."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rough overview, very small — the map gets blurry when zooming in."
+          }
+        }
+      }
+    },
     "Große Schrift": {
       "localizations": {
         "de": {
@@ -4638,6 +5854,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Large text"
+          }
+        }
+      }
+    },
+    "Großer Player": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Großer Player"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Full player"
           }
         }
       }
@@ -4674,6 +5906,22 @@
         }
       }
     },
+    "Größte Detailtiefe zum Navigieren; deutlich größer.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Größte Detailtiefe zum Navigieren; deutlich größer."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Maximum detail for navigating; much larger."
+          }
+        }
+      }
+    },
     "Grün": {
       "localizations": {
         "de": {
@@ -4686,6 +5934,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Green"
+          }
+        }
+      }
+    },
+    "Gut für Orte und Straßen — die meisten Pakete.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gut für Orte und Straßen — die meisten Pakete."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Good for places and streets — most packs."
           }
         }
       }
@@ -4734,6 +5998,38 @@
           "stringUnit": {
             "state": "translated",
             "value": "Phone shop"
+          }
+        }
+      }
+    },
+    "Head-up-Anzeige": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Head-up-Anzeige"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Head-up display"
+          }
+        }
+      }
+    },
+    "Head-up-Anzeige spiegeln": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Head-up-Anzeige spiegeln"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mirror head-up display"
           }
         }
       }
@@ -5090,6 +6386,22 @@
         }
       }
     },
+    "In 1 Std. %lld° · %@": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "In 1 Std. %lld° · %@"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "In 1 h %lld° · %@"
+          }
+        }
+      }
+    },
     "In 1 Stunde": {
       "localizations": {
         "de": {
@@ -5154,6 +6466,22 @@
         }
       }
     },
+    "In der Nähe": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "In der Nähe"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nearby"
+          }
+        }
+      }
+    },
     "In der Nähe suchen": {
       "localizations": {
         "de": {
@@ -5214,6 +6542,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Loading info …"
+          }
+        }
+      }
+    },
+    "Ja": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ja"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yes"
           }
         }
       }
@@ -5346,6 +6690,38 @@
         }
       }
     },
+    "Karte, Suchdaten und Straßennetz dieses Pakets werden entfernt.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Karte, Suchdaten und Straßennetz dieses Pakets werden entfernt."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Map, search data and road network of this pack will be removed."
+          }
+        }
+      }
+    },
+    "Kartenausschnitt %@": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kartenausschnitt %@"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Map view %@"
+          }
+        }
+      }
+    },
     "Kartenkacheln (schnell)": {
       "localizations": {
         "de": {
@@ -5422,6 +6798,38 @@
           "stringUnit": {
             "state": "translated",
             "value": "Department store"
+          }
+        }
+      }
+    },
+    "Kehrtwende erlauben": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kehrtwende erlauben"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Allow U-turn"
+          }
+        }
+      }
+    },
+    "Kehrtwende erlauben: Aus = nach dem Abweichen führt die neue Route in Fahrtrichtung weiter, ohne gleich zu wenden. Das gilt nur bei verlässlichem GPS-Kurs; ist wirklich nur ein Wenden möglich, wird trotzdem gewendet.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kehrtwende erlauben: Aus = nach dem Abweichen führt die neue Route in Fahrtrichtung weiter, ohne gleich zu wenden. Das gilt nur bei verlässlichem GPS-Kurs; ist wirklich nur ein Wenden möglich, wird trotzdem gewendet."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Allow U-turn: off = after leaving the route, the new route continues in your direction of travel without turning around right away. This only applies with a reliable GPS heading; if a U-turn is the only option, it is still used."
           }
         }
       }
@@ -5506,6 +6914,38 @@
         }
       }
     },
+    "Keine": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Keine"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "None"
+          }
+        }
+      }
+    },
+    "Keine Alben in der Mediathek.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Keine Alben in der Mediathek."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No albums in the library."
+          }
+        }
+      }
+    },
     "Keine Anweisungen vorhanden.": {
       "localizations": {
         "de": {
@@ -5582,6 +7022,38 @@
           "stringUnit": {
             "state": "translated",
             "value": "No internet connection – and offline didn't work either:\n%@"
+          }
+        }
+      }
+    },
+    "Keine Musik": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Keine Musik"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No music"
+          }
+        }
+      }
+    },
+    "Keine Playlists in der Mediathek.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Keine Playlists in der Mediathek."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No playlists in the library."
           }
         }
       }
@@ -5922,6 +7394,22 @@
         }
       }
     },
+    "Komplett offline ausschalten?": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Komplett offline ausschalten?"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Turn off Fully Offline?"
+          }
+        }
+      }
+    },
     "Kosten": {
       "localizations": {
         "de": {
@@ -5970,6 +7458,22 @@
         }
       }
     },
+    "Kreisverkehr": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kreisverkehr"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Roundabout"
+          }
+        }
+      }
+    },
     "Kreuzungsansicht": {
       "localizations": {
         "de": {
@@ -5986,6 +7490,54 @@
         }
       }
     },
+    "Kurze Ansagen": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kurze Ansagen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Short announcements"
+          }
+        }
+      }
+    },
+    "Kurze Ansagen: „Jetzt links abbiegen“ statt ganzer Sätze mit Straßennamen. Vorankündigungen: in 1 km, 500 m und 200 m (auf der Autobahn 2 km, 1 km, 500 m). Lautstärke nach Tempo: in der Stadt etwas leiser, ab 100 km/h volle eingestellte Lautstärke — lauter als die iPhone-Lautstärke geht nicht.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kurze Ansagen: „Jetzt links abbiegen“ statt ganzer Sätze mit Straßennamen. Vorankündigungen: in 1 km, 500 m und 200 m (auf der Autobahn 2 km, 1 km, 500 m). Lautstärke nach Tempo: in der Stadt etwas leiser, ab 100 km/h volle eingestellte Lautstärke — lauter als die iPhone-Lautstärke geht nicht."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Short announcements: “Now turn left” instead of full sentences with street names. Advance announcements: at 1 km, 500 m and 200 m (on the motorway 2 km, 1 km, 500 m). Speed-based volume: a bit quieter in town, full set volume from 100 km/h – louder than the iPhone volume is not possible."
+          }
+        }
+      }
+    },
+    "Kürzere Strecke bevorzugen": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kürzere Strecke bevorzugen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Prefer shorter route"
+          }
+        }
+      }
+    },
     "Laden": {
       "localizations": {
         "de": {
@@ -5998,6 +7550,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Charging"
+          }
+        }
+      }
+    },
+    "Laden %@ · Bauen %@ · gesamt %@": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Laden %@ · Bauen %@ · gesamt %@"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Loading %@ · building %@ · total %@"
           }
         }
       }
@@ -6098,6 +7666,38 @@
         }
       }
     },
+    "Lernen: Fährst du von ungefähr demselben Start zum selben Ziel mindestens zweimal gleich (und öfter als anders), schlägt LumoGo diese Strecke zuerst vor — auch wenn die Berechnung eine andere für besser hält. Gelernt wird nur bei Ankunft, mit dem Auto und bei einem Ziel ohne Zwischenstopp; alles bleibt auf dem Gerät. Kürzere Strecke: bei Alternativrouten die kürzeste wählen, wenn sie höchstens etwa 12 % länger dauert.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lernen: Fährst du von ungefähr demselben Start zum selben Ziel mindestens zweimal gleich (und öfter als anders), schlägt LumoGo diese Strecke zuerst vor — auch wenn die Berechnung eine andere für besser hält. Gelernt wird nur bei Ankunft, mit dem Auto und bei einem Ziel ohne Zwischenstopp; alles bleibt auf dem Gerät. Kürzere Strecke: bei Alternativrouten die kürzeste wählen, wenn sie höchstens etwa 12 % länger dauert."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Learning: if you drive from roughly the same start to the same destination at least twice in the same way (and more often than any other way), LumoGo suggests that route first – even if the calculation thinks another one is better. Routes are only learned on arrival, by car and for a single destination without stops; everything stays on the device. Shorter route: with alternative routes, pick the shortest one if it takes at most about 12 % longer."
+          }
+        }
+      }
+    },
+    "Lied in der Musik-App starten oder unten ein Album wählen": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lied in der Musik-App starten oder unten ein Album wählen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Start a song in the Music app or pick an album below"
+          }
+        }
+      }
+    },
     "Lila": {
       "localizations": {
         "de": {
@@ -6142,6 +7742,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Price per liter"
+          }
+        }
+      }
+    },
+    "Los geht's.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Los geht's."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Let's go."
           }
         }
       }
@@ -6194,6 +7810,22 @@
         }
       }
     },
+    "LumoGo steuert die Musik-App von Apple (Apple Music und Lieder auf dem iPhone). Dafür braucht es Zugriff auf deine Mediathek.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "LumoGo steuert die Musik-App von Apple (Apple Music und Lieder auf dem iPhone). Dafür braucht es Zugriff auf deine Mediathek."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "LumoGo controls Apple’s Music app (Apple Music and songs on the iPhone). This needs access to your media library."
+          }
+        }
+      }
+    },
     "Lupe in der Navi-Leiste bzw. „Auf der Route“ vor dem Start: Tankstellen, Rastplätze, Supermärkte, Toiletten, Essen, Parken, Ladesäulen entlang der Strecke — mit Umweg in Minuten; Antippen fügt einen Zwischenstopp ein. Größere Bereiche dauern länger.": {
       "localizations": {
         "de": {
@@ -6206,6 +7838,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Magnifier in the navigation bar or “Along the route” before starting: fuel stations, rest areas, supermarkets, toilets, food, parking, charging stations along the way — with the detour in minutes; tapping adds a stop. Larger areas take longer."
+          }
+        }
+      }
+    },
+    "Lädt „%@“ · %lld %%": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lädt „%@“ · %lld %%"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Loading “%@” · %lld %%"
           }
         }
       }
@@ -6514,6 +8162,38 @@
         }
       }
     },
+    "Meine Strecken lernen": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Meine Strecken lernen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Learn my routes"
+          }
+        }
+      }
+    },
+    "Meldungen": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Meldungen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Messages"
+          }
+        }
+      }
+    },
     "Metzgerei": {
       "localizations": {
         "de": {
@@ -6578,6 +8258,22 @@
         }
       }
     },
+    "Mit Hausnummern und kleinen Wegen; Suche und Routing müssen danach kaum noch etwas laden.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mit Hausnummern und kleinen Wegen; Suche und Routing müssen danach kaum noch etwas laden."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "With house numbers and small paths; search and routing barely need to download anything afterwards."
+          }
+        }
+      }
+    },
     "Mit Warnung": {
       "localizations": {
         "de": {
@@ -6611,6 +8307,38 @@
         }
       }
     },
+    "Mitteilung": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mitteilung"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Notification"
+          }
+        }
+      }
+    },
+    "Mitteilung: kommt nur, wenn eine Abbiegung bevorsteht (ab 1 km), und wird bei jedem neuen Hinweis ersetzt; auf langen Geraden kommt nichts. Der Bildschirm geht dabei kurz an. Wie Musik-Player: Pfeil und Entfernung im Player-Feld, weckt den Bildschirm nicht — läuft beim Losfahren schon Musik, kommt stattdessen die Mitteilung (sonst würde die Musik angehalten).": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mitteilung: kommt nur, wenn eine Abbiegung bevorsteht (ab 1 km), und wird bei jedem neuen Hinweis ersetzt; auf langen Geraden kommt nichts. Der Bildschirm geht dabei kurz an. Wie Musik-Player: Pfeil und Entfernung im Player-Feld, weckt den Bildschirm nicht — läuft beim Losfahren schon Musik, kommt stattdessen die Mitteilung (sonst würde die Musik angehalten)."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Notification: only appears when a turn is coming up (from 1 km) and is replaced with every new hint; nothing appears on long straight stretches. The screen turns on briefly. Like a music player: arrow and distance in the player area, doesn't wake the screen — if music is already playing when you set off, the notification is used instead (otherwise the music would stop)."
+          }
+        }
+      }
+    },
     "Mitteilungen sind für LumoGo aus — in den iPhone-Einstellungen erlauben.": {
       "localizations": {
         "de": {
@@ -6639,6 +8367,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Mon"
+          }
+        }
+      }
+    },
+    "Modus": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Modus"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mode"
           }
         }
       }
@@ -6691,6 +8435,38 @@
         }
       }
     },
+    "Musik": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Musik"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Music"
+          }
+        }
+      }
+    },
+    "Musik läuft – die Navigation steht auf dem Sperrbildschirm als Mitteilung, die Musik bleibt im Player.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Musik läuft – die Navigation steht auf dem Sperrbildschirm als Mitteilung, die Musik bleibt im Player."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Music is playing – navigation appears on the lock screen as a notification, the music stays in the player."
+          }
+        }
+      }
+    },
     "Musik während Ansagen leiser": {
       "localizations": {
         "de": {
@@ -6703,6 +8479,54 @@
           "stringUnit": {
             "state": "translated",
             "value": "Lower music during announcements"
+          }
+        }
+      }
+    },
+    "Musik-Einstellungen": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Musik-Einstellungen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Music settings"
+          }
+        }
+      }
+    },
+    "Musik-Knopf": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Musik-Knopf"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Music button"
+          }
+        }
+      }
+    },
+    "Musik-Knopf auf der Karte": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Musik-Knopf auf der Karte"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Music button on the map"
           }
         }
       }
@@ -6771,6 +8595,22 @@
         }
       }
     },
+    "Nach dem Entsperren zeigen": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nach dem Entsperren zeigen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Show after unlocking"
+          }
+        }
+      }
+    },
     "Nach der eingestellten reinen Fahrzeit kommt eine Ansage mit der nächsten Rastmöglichkeit auf der Autobahn (falls bekannt). Steht das Auto länger als 15 Minuten, beginnt die Zählung neu.": {
       "localizations": {
         "de": {
@@ -6799,6 +8639,38 @@
           "stringUnit": {
             "state": "translated",
             "value": "Name"
+          }
+        }
+      }
+    },
+    "Navi": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Navi"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Navigation"
+          }
+        }
+      }
+    },
+    "Navi hat Vorrang": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Navi hat Vorrang"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Navigation comes first"
           }
         }
       }
@@ -6963,6 +8835,38 @@
         }
       }
     },
+    "Nein": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nein"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No"
+          }
+        }
+      }
+    },
+    "Neu aufnehmen": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Neu aufnehmen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Record again"
+          }
+        }
+      }
+    },
     "Neu berechnen: Weicht man mehr als 50 m von der Route ab, wird automatisch eine neue Route gesucht. Kreuzungsansicht: vor Ausfahrten, Gabelungen, Kreisverkehren und Stellen mit Fahrstreifen-Wahl zoomt die Karte heran, die Fahrstreifen werden groß gezeigt, ein Balken zählt bis zum Abbiegen herunter. Tunnel-Modus: Fällt das GPS aus (Tunnel), läuft der Pfeil mit dem letzten Tempo auf der Route weiter, bis wieder Empfang da ist.": {
       "localizations": {
         "de": {
@@ -6975,6 +8879,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Recalculate: if you leave the route by more than 50 m, a new route is searched automatically. Junction view: before exits, forks, roundabouts and places with a lane choice, the map zooms in, lanes are shown large and a bar counts down to the turn. Tunnel mode: if GPS drops out (tunnel), the arrow keeps moving along the route at the last speed until reception returns."
+          }
+        }
+      }
+    },
+    "Neu laden": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Neu laden"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reload"
           }
         }
       }
@@ -6995,6 +8915,22 @@
         }
       }
     },
+    "Neuberechnung": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Neuberechnung"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rerouting"
+          }
+        }
+      }
+    },
     "Neuberechnung fehlgeschlagen.": {
       "localizations": {
         "de": {
@@ -7011,6 +8947,22 @@
         }
       }
     },
+    "Neue Route berechnet.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Neue Route berechnet."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "New route calculated."
+          }
+        }
+      }
+    },
     "Neuen Favoriten speichern": {
       "localizations": {
         "de": {
@@ -7023,6 +8975,54 @@
           "stringUnit": {
             "state": "translated",
             "value": "Save new favorite"
+          }
+        }
+      }
+    },
+    "Neues Design (Beta)": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Neues Design (Beta)"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "New design (beta)"
+          }
+        }
+      }
+    },
+    "Neues Design: Speicherübersicht, Paket-Karten mit Restzeit und Tempo, Gebietswahl mit Größenschätzung. Noch in Arbeit — bei Problemen einfach ausschalten.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Neues Design: Speicherübersicht, Paket-Karten mit Restzeit und Tempo, Gebietswahl mit Größenschätzung. Noch in Arbeit — bei Problemen einfach ausschalten."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "New design: storage overview, pack cards with remaining time and speed, area selection with size estimate. Still in progress — just turn it off if anything goes wrong."
+          }
+        }
+      }
+    },
+    "Neues Gebiet": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Neues Gebiet"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "New area"
           }
         }
       }
@@ -7056,6 +9056,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Nothing new – everything was already there."
+          }
+        }
+      }
+    },
+    "Nichts aufgenommen": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nichts aufgenommen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nothing recorded"
           }
         }
       }
@@ -7188,6 +9204,22 @@
         }
       }
     },
+    "Noch keine Offline-Karten. Oben ein Gebiet suchen oder auf der Karte wählen — danach gehen Karte, Suche und Routing auch ohne Internet.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Noch keine Offline-Karten. Oben ein Gebiet suchen oder auf der Karte wählen — danach gehen Karte, Suche und Routing auch ohne Internet."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No offline maps yet. Search for an area above or pick one on the map — afterwards map, search and routing work without internet."
+          }
+        }
+      }
+    },
     "Noch keine Routen gespeichert.": {
       "localizations": {
         "de": {
@@ -7216,6 +9248,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "North up"
+          }
+        }
+      }
+    },
+    "Normal": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Normal"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Normal"
           }
         }
       }
@@ -7300,6 +9348,22 @@
         }
       }
     },
+    "Nur Profil Auto und nur online. Den Streckenverlauf liefert OpenRouteService (mit eigenem, kostenlosem Schlüssel, bis 2000 Routen am Tag) oder ohne Schlüssel der Valhalla-Server (FOSSGIS); die Abbiegehinweise berechnet wie gewohnt OSRM. Lässt sich Maut oder eine Fähre nicht umgehen, sagt die App es. Ohne Internet (Offline-Routing) wird „Meiden“ nicht berücksichtigt. Auf langen Strecken kann die Route stellenweise vom Idealverlauf abweichen. GPX-Touren sind ausgenommen. Auch im Routen-Panel unter dem Profil umschaltbar.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nur Profil Auto und nur online. Den Streckenverlauf liefert OpenRouteService (mit eigenem, kostenlosem Schlüssel, bis 2000 Routen am Tag) oder ohne Schlüssel der Valhalla-Server (FOSSGIS); die Abbiegehinweise berechnet wie gewohnt OSRM. Lässt sich Maut oder eine Fähre nicht umgehen, sagt die App es. Ohne Internet (Offline-Routing) wird „Meiden“ nicht berücksichtigt. Auf langen Strecken kann die Route stellenweise vom Idealverlauf abweichen. GPX-Touren sind ausgenommen. Auch im Routen-Panel unter dem Profil umschaltbar."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Car profile and online only. The route shape comes from OpenRouteService (with your own free key, up to 2000 routes a day) or, without a key, from the Valhalla server (FOSSGIS); OSRM calculates the turn instructions as usual. If tolls or a ferry can't be avoided, the app tells you. Without internet (offline routing) “Avoid” is ignored. On long routes the route may deviate from the ideal in places. GPX tours are excluded. Can also be switched in the route panel below the profile."
+          }
+        }
+      }
+    },
     "Nur Profil Auto und nur online. Der Streckenverlauf kommt vom Valhalla-Server (FOSSGIS), die Abbiegehinweise berechnet wie gewohnt OSRM. Lässt sich Maut oder eine Fähre nicht umgehen, sagt die App es. Ohne Internet (Offline-Routing) wird „Meiden“ nicht berücksichtigt. Auf langen Strecken kann die Route stellenweise vom Idealverlauf abweichen. GPX-Touren sind ausgenommen. Auch im Routen-Panel unter dem Profil umschaltbar.": {
       "localizations": {
         "de": {
@@ -7328,6 +9392,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Next rest option: %@ in %@."
+          }
+        }
+      }
+    },
+    "Nächstes Lied": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nächstes Lied"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Next song"
           }
         }
       }
@@ -7460,6 +9540,22 @@
         }
       }
     },
+    "Offline-Daten für „%@“ sind bereit: %@ Orte und Adressen, Straßennetz %@.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Offline-Daten für „%@“ sind bereit: %@ Orte und Adressen, Straßennetz %@."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Offline data for “%@” is ready: %@ places and addresses, road network %@."
+          }
+        }
+      }
+    },
     "Offline-Karten": {
       "localizations": {
         "de": {
@@ -7472,6 +9568,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Offline maps"
+          }
+        }
+      }
+    },
+    "Offline-Karten verwalten": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Offline-Karten verwalten"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Manage offline maps"
           }
         }
       }
@@ -7600,6 +9712,70 @@
           "stringUnit": {
             "state": "translated",
             "value": "No group"
+          }
+        }
+      }
+    },
+    "OpenRouteService": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "OpenRouteService"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "OpenRouteService"
+          }
+        }
+      }
+    },
+    "OpenRouteService-Schlüssel (kostenlos)": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "OpenRouteService-Schlüssel (kostenlos)"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "OpenRouteService key (free)"
+          }
+        }
+      }
+    },
+    "OpenRouteService-Schlüssel ungültig – normale Route berechnet.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "OpenRouteService-Schlüssel ungültig – normale Route berechnet."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "OpenRouteService key invalid – normal route calculated."
+          }
+        }
+      }
+    },
+    "OpenRouteService: Tageslimit erreicht – normale Route berechnet.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "OpenRouteService: Tageslimit erreicht – normale Route berechnet."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "OpenRouteService: daily limit reached – normal route calculated."
           }
         }
       }
@@ -7988,6 +10164,22 @@
         }
       }
     },
+    "Pause": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pause"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pause"
+          }
+        }
+      }
+    },
     "Pause empfehlen nach": {
       "localizations": {
         "de": {
@@ -8128,6 +10320,38 @@
           "stringUnit": {
             "state": "translated",
             "value": "Planning"
+          }
+        }
+      }
+    },
+    "Playlist": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Playlist"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Playlist"
+          }
+        }
+      }
+    },
+    "Playlists": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Playlists"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Playlists"
           }
         }
       }
@@ -8340,6 +10564,38 @@
         }
       }
     },
+    "Rastanlagen": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rastanlagen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rest areas"
+          }
+        }
+      }
+    },
+    "Rastanlagen unten rechts": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rastanlagen unten rechts"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rest areas at bottom right"
+          }
+        }
+      }
+    },
     "Rastplatz": {
       "localizations": {
         "de": {
@@ -8416,6 +10672,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Rain %lld %%"
+          }
+        }
+      }
+    },
+    "Regen ab %@ (km %lld)": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Regen ab %@ (km %lld)"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rain from %@ (km %lld)"
           }
         }
       }
@@ -8752,6 +11024,38 @@
           "stringUnit": {
             "state": "translated",
             "value": "Load routing data"
+          }
+        }
+      }
+    },
+    "Ruhe-Bildschirm": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ruhe-Bildschirm"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rest screen"
+          }
+        }
+      }
+    },
+    "Ruhe-Bildschirm nach": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ruhe-Bildschirm nach"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rest screen after"
           }
         }
       }
@@ -9140,6 +11444,22 @@
         }
       }
     },
+    "Sehr großes Paket — der kostenlose Kachelserver kann dabei hängen bleiben. Bereich verkleinern oder eine kleinere Detail-Stufe wählen.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sehr großes Paket — der kostenlose Kachelserver kann dabei hängen bleiben. Bereich verkleinern oder eine kleinere Detail-Stufe wählen."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Very large pack — the free tile server may get stuck. Make the area smaller or choose a lower detail level."
+          }
+        }
+      }
+    },
     "Sehr großes Paket — der kostenlose Kachelserver kann dabei hängen bleiben. Für Bundesländer besser max. Zoom 14 wählen.": {
       "localizations": {
         "de": {
@@ -9300,6 +11620,22 @@
         }
       }
     },
+    "Sonne": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sonne"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sun"
+          }
+        }
+      }
+    },
     "Sonnig": {
       "localizations": {
         "de": {
@@ -9328,6 +11664,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Fuel type"
+          }
+        }
+      }
+    },
+    "Speicher": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Speicher"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Storage"
           }
         }
       }
@@ -9540,6 +11892,38 @@
         }
       }
     },
+    "Sprich die Ansagen selbst ein. Die Aufnahmen bleiben nur in der App gespeichert.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sprich die Ansagen selbst ein. Die Aufnahmen bleiben nur in der App gespeichert."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Record the announcements yourself. The recordings are stored in the app only."
+          }
+        }
+      }
+    },
+    "Sprich jetzt: „%@“": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sprich jetzt: „%@“"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Speak now: “%@”"
+          }
+        }
+      }
+    },
     "Spritkosten": {
       "localizations": {
         "de": {
@@ -9632,6 +12016,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Fuel prices unavailable — showing fuel stations without prices."
+          }
+        }
+      }
+    },
+    "Spulen um": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Spulen um"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Skip by"
           }
         }
       }
@@ -9892,6 +12292,22 @@
         }
       }
     },
+    "Steht die Sonne tief (unter 15°) in Fahrtrichtung, erscheint ein Hinweis, und eine Ansage warnt (höchstens alle 20 Minuten). Berechnet aus Uhrzeit, Ort und Routenverlauf, geht auch offline; meldet das Routen-Wetter bedeckten Himmel oder Regen, kommt keine Warnung.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Steht die Sonne tief (unter 15°) in Fahrtrichtung, erscheint ein Hinweis, und eine Ansage warnt (höchstens alle 20 Minuten). Berechnet aus Uhrzeit, Ort und Routenverlauf, geht auch offline; meldet das Routen-Wetter bedeckten Himmel oder Regen, kommt keine Warnung."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "When the sun is low (below 15°) in your direction of travel, a notice appears and a voice warning plays (at most every 20 minutes). Calculated from time, location and route, works offline too; no warning when the route weather reports overcast skies or rain."
+          }
+        }
+      }
+    },
     "Steinschlag": {
       "localizations": {
         "de": {
@@ -10020,6 +12436,22 @@
         }
       }
     },
+    "Straßennetz zuletzt in %@ gebaut (Laden %@, Bauen %@; %lld Kacheln vom iPhone, %lld aus dem Internet)": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Straßennetz zuletzt in %@ gebaut (Laden %@, Bauen %@; %lld Kacheln vom iPhone, %lld aus dem Internet)"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Road network last built in %@ (loading %@, building %@; %lld tiles from the iPhone, %lld from the internet)"
+          }
+        }
+      }
+    },
     "Strecke als GPX teilen": {
       "localizations": {
         "de": {
@@ -10068,6 +12500,22 @@
         }
       }
     },
+    "Streckenverlauf beim Meiden: © openrouteservice.org by HeiGIT bzw. Valhalla (FOSSGIS) · Kartendaten © OpenStreetMap-Mitwirkende": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Streckenverlauf beim Meiden: © openrouteservice.org by HeiGIT bzw. Valhalla (FOSSGIS) · Kartendaten © OpenStreetMap-Mitwirkende"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Route shape when avoiding: © openrouteservice.org by HeiGIT or Valhalla (FOSSGIS) · Map data © OpenStreetMap contributors"
+          }
+        }
+      }
+    },
     "Suchdaten aktualisieren": {
       "localizations": {
         "de": {
@@ -10100,6 +12548,22 @@
         }
       }
     },
+    "Suchdaten und Straßennetz aller Pakete mit den aktuellen Einstellungen neu laden? Die Pakete werden nacheinander bearbeitet.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Suchdaten und Straßennetz aller Pakete mit den aktuellen Einstellungen neu laden? Die Pakete werden nacheinander bearbeitet."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reload search data and road network of all packs with the current settings? The packs are processed one after another."
+          }
+        }
+      }
+    },
     "Suche": {
       "localizations": {
         "de": {
@@ -10128,6 +12592,70 @@
           "stringUnit": {
             "state": "translated",
             "value": "Search & places"
+          }
+        }
+      }
+    },
+    "Suche & Routing aktualisieren": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Suche & Routing aktualisieren"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Update search & routing"
+          }
+        }
+      }
+    },
+    "Suche & Routing für „%@“ werden gebaut …": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Suche & Routing für „%@“ werden gebaut …"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Building search & routing for “%@” …"
+          }
+        }
+      }
+    },
+    "Suche & Routing offline": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Suche & Routing offline"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Offline search & routing"
+          }
+        }
+      }
+    },
+    "Suche & Routing: wartet, bis das vorige Paket fertig ist": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Suche & Routing: wartet, bis das vorige Paket fertig ist"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Search & routing: waiting for the previous pack to finish"
           }
         }
       }
@@ -10612,6 +13140,38 @@
         }
       }
     },
+    "Tief stehende Sonne": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tief stehende Sonne"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Low sun"
+          }
+        }
+      }
+    },
+    "Tief stehende Sonne – Blendgefahr": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tief stehende Sonne – Blendgefahr"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Low sun – risk of glare"
+          }
+        }
+      }
+    },
     "Tipp: Premium-Stimmen klingen am natürlichsten.": {
       "localizations": {
         "de": {
@@ -10644,6 +13204,22 @@
         }
       }
     },
+    "Tippe auf „Aufnehmen“ und sprich den Satz ruhig und deutlich. Stille am Anfang und Ende wird abgeschnitten.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tippe auf „Aufnehmen“ und sprich den Satz ruhig und deutlich. Stille am Anfang und Ende wird abgeschnitten."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tap “Record” and speak the phrase calmly and clearly. Silence at the start and end is trimmed."
+          }
+        }
+      }
+    },
     "Tippen auf die Mitteilung startet direkt die Navigation.": {
       "localizations": {
         "de": {
@@ -10656,6 +13232,38 @@
           "stringUnit": {
             "state": "translated",
             "value": "Tapping the notification starts navigation right away."
+          }
+        }
+      }
+    },
+    "Tippen für Alben und Playlists": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tippen für Alben und Playlists"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tap for albums and playlists"
+          }
+        }
+      }
+    },
+    "Tippen für Details": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tippen für Details"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tap for details"
           }
         }
       }
@@ -10836,6 +13444,38 @@
         }
       }
     },
+    "Unbekannter Titel": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Unbekannter Titel"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Unknown title"
+          }
+        }
+      }
+    },
+    "Unbekanntes Album": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Unbekanntes Album"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Unknown album"
+          }
+        }
+      }
+    },
     "Universität": {
       "localizations": {
         "de": {
@@ -10996,6 +13636,38 @@
         }
       }
     },
+    "Vollbild-Navi wie bei Apple Karten: schwarzer Bildschirm mit großem Pfeil, Entfernung, Straße und Tempo, gedimmt; kurz vor dem Abbiegen wird er hell. Erscheint, wenn du während der Navigation eine Weile nichts antippst, und nach dem Entsperren. Antippen bringt die Karte zurück.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vollbild-Navi wie bei Apple Karten: schwarzer Bildschirm mit großem Pfeil, Entfernung, Straße und Tempo, gedimmt; kurz vor dem Abbiegen wird er hell. Erscheint, wenn du während der Navigation eine Weile nichts antippst, und nach dem Entsperren. Antippen bringt die Karte zurück."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Full-screen navigation like Apple Maps: black screen with a large arrow, distance, street and speed, dimmed; it brightens shortly before a turn. Appears when you don't tap anything for a while during navigation, and after unlocking. Tap to return to the map."
+          }
+        }
+      }
+    },
+    "Von hier gestartet, zeigt LumoGo auch das nächste Lied. Gespielt wird in der Musik-App, auch bei gesperrtem iPhone.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Von hier gestartet, zeigt LumoGo auch das nächste Lied. Gespielt wird in der Musik-App, auch bei gesperrtem iPhone."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "When started from here, LumoGo also shows the next song. It plays in the Music app, even when the iPhone is locked."
+          }
+        }
+      }
+    },
     "Vor deiner Ausfahrt sagt die App einmal etwa 1,5 km vorher und einmal kurz davor, auf welche Seite du dich einordnen sollst („Bald Ausfahrt 78 – bitte rechts einordnen“). Nur mit online berechneten Auto-Routen.": {
       "localizations": {
         "de": {
@@ -11060,6 +13732,22 @@
         }
       }
     },
+    "Voriges Lied": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Voriges Lied"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Previous song"
+          }
+        }
+      }
+    },
     "Vorschau": {
       "localizations": {
         "de": {
@@ -11072,6 +13760,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Preview"
+          }
+        }
+      }
+    },
+    "WC": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "WC"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Toilets"
           }
         }
       }
@@ -11136,6 +13840,38 @@
           "stringUnit": {
             "state": "translated",
             "value": "Waiting for location …"
+          }
+        }
+      }
+    },
+    "Weitere Stimmen": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Weitere Stimmen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "More voices"
+          }
+        }
+      }
+    },
+    "Weitere Stimmen hinzufügen": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Weitere Stimmen hinzufügen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Add more voices"
           }
         }
       }
@@ -11220,6 +13956,38 @@
         }
       }
     },
+    "Wetter nicht verfügbar": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wetter nicht verfügbar"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Weather unavailable"
+          }
+        }
+      }
+    },
+    "Wetter wird geladen …": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wetter wird geladen …"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Loading weather …"
+          }
+        }
+      }
+    },
     "Wetter-Knopf auf der Karte": {
       "localizations": {
         "de": {
@@ -11232,6 +14000,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Weather button on the map"
+          }
+        }
+      }
+    },
+    "Wie Musik-Player": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wie Musik-Player"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Like a music player"
           }
         }
       }
@@ -11392,6 +14176,38 @@
           "stringUnit": {
             "state": "translated",
             "value": "During navigation"
+          }
+        }
+      }
+    },
+    "Während der Navigation öffnet der Knopf rechts eine schwarze Anzeige mit Pfeil, Entfernung und Tempo. Nachts das iPhone flach aufs Armaturenbrett legen (Oberkante zur Scheibe): Gespiegelt ist die Spiegelung in der Windschutzscheibe richtig herum lesbar. Antippen zeigt die Knöpfe.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Während der Navigation öffnet der Knopf rechts eine schwarze Anzeige mit Pfeil, Entfernung und Tempo. Nachts das iPhone flach aufs Armaturenbrett legen (Oberkante zur Scheibe): Gespiegelt ist die Spiegelung in der Windschutzscheibe richtig herum lesbar. Antippen zeigt die Knöpfe."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "During navigation, the HUD button on the right opens a black display with arrow, distance and speed. At night, lay the iPhone flat on the dashboard (top edge towards the windscreen): when mirrored, the reflection in the windscreen reads the right way round. Tap to show the buttons."
+          }
+        }
+      }
+    },
+    "Während einer Ansage wird die Musik leiser und danach wieder laut.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Während einer Ansage wird die Musik leiser und danach wieder laut."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Music gets quieter during an announcement and louder again afterwards."
           }
         }
       }
@@ -11668,6 +14484,38 @@
         }
       }
     },
+    "Zufällige Reihenfolge": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zufällige Reihenfolge"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Shuffle"
+          }
+        }
+      }
+    },
+    "Zugriff auf Musik erlauben": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zugriff auf Musik erlauben"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Allow access to music"
+          }
+        }
+      }
+    },
     "Zum Ausprobieren: Demo-Schlüssel": {
       "localizations": {
         "de": {
@@ -11712,6 +14560,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Navigate to my car"
+          }
+        }
+      }
+    },
+    "Zur Karte": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zur Karte"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Back to map"
           }
         }
       }
@@ -11776,6 +14640,38 @@
           "stringUnit": {
             "state": "translated",
             "value": "at km %@"
+          }
+        }
+      }
+    },
+    "ca. %@": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ca. %@"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "approx. %@"
+          }
+        }
+      }
+    },
+    "fehlt": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "fehlt"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "missing"
           }
         }
       }
@@ -11857,6 +14753,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "iCloud"
+          }
+        }
+      }
+    },
+    "iPhone-Einstellungen öffnen": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iPhone-Einstellungen öffnen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Open iPhone settings"
           }
         }
       }
@@ -11957,6 +14869,22 @@
         }
       }
     },
+    "lädt …": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "lädt …"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "loading …"
+          }
+        }
+      }
+    },
     "morgen um %@": {
       "localizations": {
         "de": {
@@ -11969,6 +14897,70 @@
           "stringUnit": {
             "state": "translated",
             "value": "tomorrow at %@"
+          }
+        }
+      }
+    },
+    "noch < 1 min": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "noch < 1 min"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "< 1 min left"
+          }
+        }
+      }
+    },
+    "noch ca. %lld h %lld min": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "noch ca. %lld h %lld min"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "about %lld h %lld min left"
+          }
+        }
+      }
+    },
+    "noch ca. %lld min": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "noch ca. %lld min"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "about %lld min left"
+          }
+        }
+      }
+    },
+    "pausiert": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "pausiert"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "paused"
           }
         }
       }
@@ -12117,6 +15109,38 @@
         }
       }
     },
+    "wartet in der Reihe": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "wartet in der Reihe"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "waiting in line"
+          }
+        }
+      }
+    },
+    "wartet …": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "wartet …"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "waiting …"
+          }
+        }
+      }
+    },
     "wird gebaut …": {
       "localizations": {
         "de": {
@@ -12261,6 +15285,22 @@
         }
       }
     },
+    "Übersicht": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Übersicht"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Overview"
+          }
+        }
+      }
+    },
     "Übersicht (6–10)": {
       "localizations": {
         "de": {
@@ -12309,6 +15349,22 @@
         }
       }
     },
+    "„%@“ löschen?": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "„%@“ löschen?"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Delete “%@”?"
+          }
+        }
+      }
+    },
     "„%@“ wird nach der Navigation übernommen.": {
       "localizations": {
         "de": {
@@ -12321,6 +15377,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "“%@” will be used after navigation."
+          }
+        }
+      }
+    },
+    "„Als Nächstes“ anzeigen": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "„Als Nächstes“ anzeigen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Show “Up next”"
           }
         }
       }
@@ -12545,6 +15617,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "≈ %@ tiles"
+          }
+        }
+      }
+    },
+    "≈ %@ Kacheln · Zoom %lld–%lld": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "≈ %@ Kacheln · Zoom %lld–%lld"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "≈ %@ tiles · zoom %lld–%lld"
           }
         }
       }

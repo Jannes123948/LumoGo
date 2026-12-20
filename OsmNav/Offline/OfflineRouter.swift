@@ -1,4 +1,5 @@
 import Foundation
+import UIKit
 
 enum OfflineRoutingError: LocalizedError {
     case noData
@@ -25,7 +26,20 @@ actor OfflineRouter {
     static let shared = OfflineRouter()
 
     private var graph: RoadGraph?
-    private var loadedIds: [String] = []
+    private var loadedIds: Set<String> = []
+
+    private init() {
+        // Knapper Speicher: geladenes Straßennetz freigeben — es wird bei der nächsten
+        // Route neu geladen (der Actor wartet, bis eine laufende Berechnung fertig ist).
+        NotificationCenter.default.addObserver(forName: UIApplication.didReceiveMemoryWarningNotification, object: nil, queue: nil) { [weak self] _ in
+            Task { await self?.releaseGraph() }
+        }
+    }
+
+    private func releaseGraph() {
+        graph = nil
+        loadedIds = []
+    }
 
     func invalidate() {
         graph = nil
@@ -34,23 +48,33 @@ actor OfflineRouter {
 
     var hasAnyData: Bool { !RoadDataStore.list().isEmpty }
 
-    /** Lädt nur die Pakete, die das Gebiet der Anfrage berühren (spart Speicher). */
+    /**
+     * Lädt nur die Blöcke, die das Gebiet der Anfrage berühren (spart Speicher). Ist alles Nötige
+     * schon geladen, bleibt der Graph — früher lud z. B. das Einrasten auf die Straße (ein Punkt, ein
+     * Block) den Graph der Route (mehrere Blöcke) jedes Mal neu, und die nächste Neuberechnung wieder
+     * zurück: auf dem iPhone 6 jeweils mehrere Sekunden. Geladen wird mit etwas Rand, damit
+     * Neuberechnungen unterwegs den Graph weiter nutzen.
+     */
     private func graph(covering points: [LatLon]) throws -> RoadGraph {
-        let margin = 0.05
-        let south = points.map(\.latitude).min()! - margin
-        let north = points.map(\.latitude).max()! + margin
-        let west = points.map(\.longitude).min()! - margin
-        let east = points.map(\.longitude).max()! + margin
-        let ids = RoadDataStore.list().filter { info in
-            let b = info.boundingBox
-            return b.south <= north && b.north >= south && b.west <= east && b.east >= west
-        }.map(\.id).sorted()
-        guard !ids.isEmpty else { throw OfflineRoutingError.noData }
-        if ids == loadedIds, let graph { return graph }
+        let all = RoadDataStore.list()
+        func ids(margin: Double) -> Set<String> {
+            let south = points.map(\.latitude).min()! - margin
+            let north = points.map(\.latitude).max()! + margin
+            let west = points.map(\.longitude).min()! - margin
+            let east = points.map(\.longitude).max()! + margin
+            return Set(all.filter { info in
+                let b = info.boundingBox
+                return b.south <= north && b.north >= south && b.west <= east && b.east >= west
+            }.map(\.id))
+        }
+        let needed = ids(margin: 0.05)
+        guard !needed.isEmpty else { throw OfflineRoutingError.noData }
+        if let graph, needed.isSubset(of: loadedIds) { return graph }
+        let wanted = needed.union(ids(margin: 0.12))
         graph = nil // alten Graph vor dem Laden freigeben
-        let loaded = try RoadGraph(files: ids.map(RoadDataStore.file))
+        let loaded = try RoadGraph(files: wanted.sorted().map(RoadDataStore.file))
         graph = loaded
-        loadedIds = ids
+        loadedIds = wanted
         return loaded
     }
 
@@ -149,7 +173,8 @@ actor OfflineRouter {
     private func routeLeg(_ g: RoadGraph, from start: LatLon, to target: LatLon, profile: RoutingProfile) throws -> Leg {
         // Kandidaten auf abgeschlossenen „Inseln“ (< 300 erreichbare Knoten) nach hinten.
         func connectedFirst(_ snaps: [Snap]) -> [Snap] {
-            snaps.filter { !isIsland(g, $0.edge, profile) } + snaps.filter { isIsland(g, $0.edge, profile) }
+            let islands = snaps.map { isIsland(g, $0.edge, profile) }
+            return zip(snaps, islands).filter { !$0.1 }.map(\.0) + zip(snaps, islands).filter { $0.1 }.map(\.0)
         }
         let starts = connectedFirst(nearestEdges(g, start, profile))
         let targets = connectedFirst(nearestEdges(g, target, profile))
@@ -251,7 +276,21 @@ actor OfflineRouter {
     private func routeLeg(_ g: RoadGraph, s: Snap, t: Snap, target: LatLon, profile: RoutingProfile) throws -> Leg {
         let n = g.nodeCount
         let maxSpeed: Double = profile == .car ? 130 / 3.6 : (profile == .bike ? 17 / 3.6 : 5 / 3.6)
-        func h(_ node: Int) -> Double { GeoUtils.distanceMeters(g.point(node), target) / maxSpeed }
+        // Schätzung zum Ziel: flache Näherung statt Haversine (wird für jeden besuchten Knoten
+        // gerechnet). Der Breitenkreis-Faktor wird für die äquatorfernste Breite (+1°) genommen und
+        // leicht abgerundet — so unterschätzt sie nie, und A* bleibt exakt.
+        let tLat = target.latitude, tLon = target.longitude
+        let farLat = min(max(abs(s.point.latitude), abs(tLat)) + 1, 89) * .pi / 180
+        let metersPerDegree = 111_195 * 0.995
+        let lonFactor = cos(farLat)
+        let lats = g.lat, lons = g.lon
+        func h(_ node: Int) -> Double {
+            let dy = lats[node] - tLat
+            let dx = (lons[node] - tLon) * lonFactor
+            return (dx * dx + dy * dy).squareRoot() * metersPerDegree / maxSpeed
+        }
+        let edgeCost = g.costs(profile)
+        let localCos = cos(tLat * .pi / 180)
 
         var gScore = [Double](repeating: .infinity, count: n)
         var prevEdge = [Int32](repeating: -1, count: n)
@@ -296,9 +335,9 @@ actor OfflineRouter {
                 // Abbiegungen, kann aber in seltenen Fällen eine erlaubte Umfahrung übersehen.
                 if profile == .car, incoming >= 0, !g.turnAllowed(at: u, from: incoming, to: e) { continue }
                 let v = g.other(e, u)
-                var candidate = gScore[u] + g.cost(e, profile)
+                var candidate = gScore[u] + Double(edgeCost[e])
                 if profile == .car, incoming >= 0 {
-                    candidate += turnPenalty(g, from: g.other(incoming, u), via: u, to: v)
+                    candidate += turnPenalty(g, from: g.other(incoming, u), via: u, to: v, cosLat: localCos)
                 }
                 if candidate < gScore[v] {
                     gScore[v] = candidate
@@ -450,14 +489,18 @@ actor OfflineRouter {
      * Zeitaufschlag fürs Abbiegen (wie OSRM): ohne ihn wählt der Router gern Zickzack-Wege durch
      * Nebenstraßen, die rechnerisch ein paar Sekunden schneller sind als die Hauptstraße.
      */
-    private func turnPenalty(_ g: RoadGraph, from a: Int, via b: Int, to c: Int) -> Double {
+    private func turnPenalty(_ g: RoadGraph, from a: Int, via b: Int, to c: Int, cosLat: Double) -> Double {
         guard g.degree(b) > 2 else { return 0 }
-        let inBearing = Self.bearing(g.point(a), g.point(b))
-        let outBearing = Self.bearing(g.point(b), g.point(c))
-        let angle = abs((outBearing - inBearing + 540).truncatingRemainder(dividingBy: 360) - 180)
-        if angle >= 160 { return 60 } // Wenden
-        if angle >= 45 { return 7 }
-        if angle >= 20 { return 2 }
+        // Winkel über das Skalarprodukt in flachen Koordinaten — ohne Winkelfunktionen (läuft für
+        // jede Kante an jeder Kreuzung). Schwellen als Kosinus: 160° ≈ −0,94, 45° ≈ 0,71, 20° ≈ 0,94.
+        let ix = (g.lon[b] - g.lon[a]) * cosLat, iy = g.lat[b] - g.lat[a]
+        let ox = (g.lon[c] - g.lon[b]) * cosLat, oy = g.lat[c] - g.lat[b]
+        let norm = ((ix * ix + iy * iy) * (ox * ox + oy * oy)).squareRoot()
+        guard norm > 0 else { return 1 }
+        let cosAngle = (ix * ox + iy * oy) / norm
+        if cosAngle <= -0.9397 { return 60 } // Wenden
+        if cosAngle <= 0.7071 { return 7 }
+        if cosAngle <= 0.9397 { return 2 }
         return 1 // Kreuzung geradeaus überqueren (Ampeln, Vorfahrt)
     }
 

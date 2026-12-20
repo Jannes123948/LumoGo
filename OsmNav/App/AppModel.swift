@@ -12,6 +12,8 @@ struct NavHudState {
     var lanes: [OsrmLane] = []
     /** Aktuelle Straße für die Namensleiste unten; nil = ausblenden. */
     var roadName: String?
+    /** Entfernung zum nächsten Manöver in Metern (Ruhe-Bildschirm wird davor hell). */
+    var distanceMeters: Double = .infinity
 }
 
 /**
@@ -64,6 +66,8 @@ final class AppModel: ObservableObject {
     // Ziele & Route
     @Published private(set) var waypoints: [Waypoint] = []
     @Published private(set) var routeOptions: [OsrmRoute] = []
+    /** Quellenhinweis der aktuellen Route (OpenRouteService/Valhalla beim Meiden), sonst nil. */
+    @Published private(set) var routeAttribution: String?
     @Published private(set) var selectedRouteIndex = 0
     @Published private(set) var lastRoute: OsrmRoute?
     @Published private(set) var instructions: [PreviewInstruction] = []
@@ -140,6 +144,16 @@ final class AppModel: ObservableObject {
     private var motorwayPois: [MotorwayPoi] = []
     private var restAreaPlaces: [MotorwayInfo.RestAreaPlace] = []
     private var restAreaTask: Task<Void, Never>?
+    /** Rastanlagen voraus (Symbole unten rechts). */
+    @Published private(set) var restStopsAhead: [RestStopAhead] = []
+    /** Abgefragtes Angebot je Rastanlage (POI-ID → Tanken, Essen, WC …). */
+    private var restAmenities: [String: Set<RestAmenity>] = [:]
+    private var restAmenityTask: Task<Void, Never>?
+
+    // Blendwarnung (tief stehende Sonne von vorn)
+    @Published private(set) var sunGlare = false
+    private var sunGlareCheckedAt = Date.distantPast
+    private var sunGlareAnnouncedAt = Date.distantPast
     private var routeCumulative: (routeId: UUID, distances: [Double])?
 
     // Tunnel-Modus
@@ -202,6 +216,8 @@ final class AppModel: ObservableObject {
             if self.showSearchResults || self.searchFocused { self.dismissSearch() }
             if self.followEnabled { self.followEnabled = false }
         }
+        roadSnapper.onUpdate = { [weak self] in self?.roadSnapperUpdated() }
+        LockScreenNav.shared.onNotice = { [weak self] text in self?.showToast(text) }
         location.onLocation = { [weak self] loc in
             Task { @MainActor in self?.onLocationUpdate(loc) }
         }
@@ -211,6 +227,13 @@ final class AppModel: ObservableObject {
         map.onFavoriteTap = { [weak self] id in self?.onFavoriteTap(id) }
         NotificationCenter.default.addObserver(forName: FavoritesStore.changed, object: nil, queue: .main) { [weak self] _ in
             Task { @MainActor in self?.refreshFavoriteMarkers() }
+        }
+        // Nach „Sicherung wiederherstellen“: Markierungen und Parkplatz sofort zeigen, nicht erst nach Neustart.
+        NotificationCenter.default.addObserver(forName: CloudSync.changed, object: nil, queue: .main) { [weak self] _ in
+            guard let self = self else { return }
+            self.refreshFavoriteMarkers()
+            self.parkedCar = ParkingStore.load()
+            self.refreshParkedCarMarker()
         }
         refreshFavoriteMarkers()
         parkedCar = ParkingStore.load()
@@ -298,7 +321,8 @@ final class AppModel: ObservableObject {
         searching = true
         defer { if !Task.isCancelled { searching = false } }
         do {
-            let result = try await SearchFetcher.search(query, near: currentPosition) { [weak self] partial in
+            // Ohne GPS-Position die Kartenmitte — sonst fehlt der Suche jede Nähe.
+            let result = try await SearchFetcher.search(query, near: currentPosition ?? map.centerPoint) { [weak self] partial in
                 // Nominatim-Treffer sofort zeigen, die Marken-/POI-Suche kommt danach dazu.
                 guard let self, !partial.isEmpty, self.isStillSearching(query, explicit: showErrors) else { return }
                 self.searchResults = partial
@@ -582,6 +606,7 @@ final class AppModel: ObservableObject {
         routeWeather = nil
         waypointOffset = 0
         routeOptions = []
+        routeAttribution = nil
         selectedRouteIndex = 0
         instructions = []
         showInstructions = false
@@ -606,13 +631,41 @@ final class AppModel: ObservableObject {
         // OSRM liefert Alternativrouten nur bei genau Start + Ziel (kein Zwischenstopp, keine Tour).
         let alternatives = request.points.count == 2 && activeTour == nil && settings.alternativeRoutes
         routeLoading = true
+        let profile = settings.routingProfile
+        let avoid = activeTour == nil ? settings.avoidOptions : .none
+        // Gewohnte Strecke (gelernt): nur Auto, ein Ziel ohne Zwischenstopp, ohne „Meiden“.
+        let habit: RouteHabit? = settings.learnRoutes && profile == .car && request.points.count == 2 && activeTour == nil && !avoid.isActive
+            ? RouteHabitStore.best(start: request.points[0], destination: request.points[1]) : nil
         Task {
+            let outcome: Result<RouteFetchResult, Error>
+            do {
+                var result = try await RouteFetcher.getRoutes(request.points, alternatives: alternatives, profile: profile, avoid: avoid)
+                if let habit {
+                    result = await RouteHabitStore.apply(habit, to: result, start: request.points[0], destination: request.points[1], startBearing: nil)
+                }
+                outcome = .success(result)
+            } catch {
+                outcome = .failure(error)
+            }
+            applyRouteResult(outcome, request: request, startNavigationAfter: startNavigationAfter, afterSuccess: afterSuccess)
+        }
+    }
+
+    private func applyRouteResult(_ outcome: Result<RouteFetchResult, Error>, request: (points: [LatLon], finish: (OsrmRoute) -> OsrmRoute),
+                                  startNavigationAfter: Bool, afterSuccess: (() -> Void)?) {
+        do {
             defer { routeLoading = false }
             do {
-                let result = try await RouteFetcher.getRoutes(request.points, alternatives: alternatives, profile: settings.routingProfile, avoid: activeTour == nil ? settings.avoidOptions : .none)
+                let result = try outcome.get()
+                routeAttribution = result.attribution
                 routeOptions = result.routes.map(request.finish)
-                selectRoute(0)
-                fitRouteInView(routeOptions[0])
+                // Gelernte Strecke steht vorn; sonst auf Wunsch die kürzere, wenn sie kaum länger dauert.
+                let chosen = result.habitCount != nil ? 0 : shorterRouteIndex(routeOptions)
+                selectRoute(chosen)
+                fitRouteInView(routeOptions[chosen])
+                if let times = result.habitCount, chosen == 0 {
+                    showToast(L("Deine übliche Strecke (%lld-mal gefahren) – andere Routen darunter.", times))
+                }
                 if result.usedOfflineRouting { showToast(String(localized: "Offline-Route berechnet.")) }
                 if let note = result.avoidNote { showToast(note) }
                 if startNavigationAfter { startNavigation() }
@@ -627,6 +680,13 @@ final class AppModel: ObservableObject {
                     : String(localized: "Keine Route gefunden. Ist das Ziel mit „\(settings.routingProfile.label)“ erreichbar?")
             }
         }
+    }
+
+    /** Index der kürzesten Route, die höchstens 12 % (und 2 min) länger dauert als die schnellste; sonst 0. */
+    private func shorterRouteIndex(_ routes: [OsrmRoute]) -> Int {
+        guard settings.preferShorterRoute, routes.count > 1, let fastest = routes.map(\.duration).min() else { return 0 }
+        let allowed = routes.indices.filter { routes[$0].duration <= fastest * 1.12 + 120 }
+        return allowed.min(by: { routes[$0].distance < routes[$1].distance }) ?? 0
     }
 
     func selectRoute(_ index: Int) {
@@ -767,14 +827,8 @@ final class AppModel: ObservableObject {
     }
 
     private func fitRouteInView(_ route: OsrmRoute) {
-        guard let mapView = map.mapView, !route.geometry.isEmpty else { return }
-        var coords = route.geometry.map(\.coordinate)
-        let camera = mapView.cameraThatFitsShape(
-            MLNPolyline(coordinates: &coords, count: UInt(coords.count)),
-            direction: 0,
-            edgePadding: UIEdgeInsets(top: 160, left: 50, bottom: 320, right: 50)
-        )
-        mapView.setCamera(camera, animated: true)
+        // Platz für Suchleiste (oben) und Routen-Panel (unten); schrumpft bei wenig Platz (siehe fit).
+        map.fit(route.geometry, top: 160, bottom: 320, side: 50)
     }
 
     /** Grobes Höhenprofil (Open-Elevation) — eine verspätete Antwort für eine bereits
@@ -823,7 +877,7 @@ final class AppModel: ObservableObject {
         }
 
         announcer.reset()
-        say(newTracker.currentInstruction(), interrupt: true)
+        say(settings.shortAnnouncements ? L("Los geht's.") : newTracker.currentInstruction(), interrupt: true, clips: ["msg.start"])
         loadSpeedLimits(route)
         if let loc = lastLocation {
             var current = LatLon(loc.coordinate)
@@ -908,6 +962,7 @@ final class AppModel: ObservableObject {
                 rememberParking(at: pos, announce: true)
             }
         }
+        if wasNavigating { LockScreenNav.shared.stop(arrived: arrived) }
         tunnelTimer?.invalidate()
         tunnelTimer = nil
         deadReckoning = nil
@@ -915,6 +970,8 @@ final class AppModel: ObservableObject {
         resetGuidanceExtras()
         restAreaTask?.cancel()
         restAreaTask = nil
+        restAmenityTask?.cancel()
+        restAmenityTask = nil
         liveActivity.end(arrived: arrived)
         navWidget.clear()
         navigationActive = false
@@ -960,6 +1017,12 @@ final class AppModel: ObservableObject {
         }
         trip.fuelCost = fuelCost(meters: trip.drivenMeters ?? route.distance)
         TripHistoryStore.add(trip)
+        // Strecke merken (nur ein Ziel, Auto, keine Tour): beim nächsten Mal gleich als erste Route.
+        if settings.learnRoutes, settings.routingProfile == .car, activeTour == nil, waypoints.count == 1,
+           let destination = waypoints.last?.point, trackPoints.count >= 8 {
+            let track = trackPoints.map(\.point)
+            Task.detached(priority: .utility) { RouteHabitStore.record(track: track, destination: destination) }
+        }
     }
 
     /** Tour: erreichte Durchgangspunkte abhaken; Halt erreicht (zweite Etappe begonnen) → vergessen. */
@@ -976,7 +1039,7 @@ final class AppModel: ObservableObject {
 
     /** Streckenpunkt für das Fahrtenbuch: nur genaue Fixes, frühestens alle 10 m. */
     private func recordTrackPoint(_ loc: CLLocation) {
-        guard settings.recordTracks, loc.horizontalAccuracy >= 0, loc.horizontalAccuracy < 50 else { return }
+        guard settings.recordTracks || settings.learnRoutes, loc.horizontalAccuracy >= 0, loc.horizontalAccuracy < 50 else { return }
         let kmh = loc.speed >= 0 ? loc.speed * 3.6 : nil
         // Höchstgeschwindigkeit nur aus gemessener Geschwindigkeit (GPS-Sprünge würden sonst Spitzen erzeugen).
         if let kmh, loc.speedAccuracy >= 0, loc.speedAccuracy < 3 { trackMaxKmh = max(trackMaxKmh, kmh) }
@@ -1053,8 +1116,9 @@ final class AppModel: ObservableObject {
         if !synthetic { recordTrackPoint(loc) }
         updateTourProgress(display, tracker)
         announcer.chainEnabled = settings.chainAnnouncements
+        announcer.shortMode = settings.shortAnnouncements
         if tracker.advanceIfNeeded(display) {
-            if let text = announcer.maneuverReached(tracker) { say(text) }
+            if let text = announcer.maneuverReached(tracker) { say(text, clips: announcer.clips) }
         }
         updateHud(display, tracker)
         updateSpeed(display, loc)
@@ -1067,11 +1131,12 @@ final class AppModel: ObservableObject {
         }
         if !reroutingInProgress, settings.preAnnouncements,
            let text = announcer.preAnnouncement(tracker, distanceToNext: tracker.distanceToNextManeuver(display), speedMps: max(loc.speed, 0)) {
-            say(text)
+            say(text, clips: announcer.clips)
         }
 
         if tracker.isFinished && tracker.distanceToNextManeuver(display) < 15 {
-            say(profileBeforeWalk != nil ? String(localized: "Sie sind an Ihrem Auto.") : String(localized: "Sie haben Ihr Ziel erreicht."))
+            say(profileBeforeWalk != nil ? String(localized: "Sie sind an Ihrem Auto.") : String(localized: "Sie haben Ihr Ziel erreicht."),
+                clips: profileBeforeWalk != nil ? nil : ["msg.arrived"])
             if profileBeforeWalk == nil { logCompletedTrip() }
             stopNavigation(arrived: true)
             return
@@ -1083,6 +1148,19 @@ final class AppModel: ObservableObject {
 
         if followEnabled {
             map.followPuck(zoom: navZoom(loc.speed), pitch: currentTilt(), heading: cameraHeading())
+        }
+    }
+
+    /** Antwort des Einrastens da: Straßenname und eingerasteten Pfeil sofort zeigen (auch im Stand). */
+    private func roadSnapperUpdated() {
+        guard !navigationActive, let loc = lastLocation else { return }
+        let raw = LatLon(loc.coordinate)
+        let name = settings.roadNameFreeMode ? roadSnapper.roadName(near: raw) : nil
+        if name != freeRoadName { freeRoadName = name }
+        if settings.snapToRoad {
+            let display = roadSnapper.snapped(raw)
+            lastDisplayPosition = display
+            map.updatePuck(display, heading: navBearing)
         }
     }
 
@@ -1103,6 +1181,9 @@ final class AppModel: ObservableObject {
         speedLimitTask?.cancel()
         restAreaTask?.cancel()
         restAreaTask = nil
+        restAmenityTask?.cancel()
+        restAmenityTask = nil
+        restAmenities = [:]
         speedLimits.replace([])
         speedLimit = nil
         motorwayPois = []
@@ -1137,15 +1218,30 @@ final class AppModel: ObservableObject {
         guard let tracker, lastRoute?.id == route.id else { return }
         let cumulative = cumulativeDistances(route)
         let junctions = MotorwayInfo.junctionPois(speedLimits.junctions, tracker: tracker, line: route.geometry, cumulative: cumulative)
-        motorwayPois = MotorwayInfo.mergeRestAreas(restAreaPlaces, into: junctions, line: route.geometry, cumulative: cumulative) { [speedLimits] point in
+        var pois = MotorwayInfo.mergeRestAreas(restAreaPlaces, into: junctions, line: route.geometry, cumulative: cumulative) { [speedLimits] point in
             speedLimits.peekSegment(at: point, maxDistanceMeters: 40)?.motorway ?? false
         }
-        guard restAreaTask == nil, settings.motorwayBar, speedLimits.segments.contains(where: \.motorway) else { return }
-        restAreaTask = Task {
-            guard let places = try? await MotorwayInfo.fetchRestAreas(line: route.geometry, cumulative: cumulative),
-                  !Task.isCancelled, navigationActive, lastRoute?.id == route.id else { return }
-            restAreaPlaces = places
-            updateMotorwayPois(route)
+        for i in pois.indices {
+            if let known = restAmenities[pois[i].id] { pois[i].amenities = (pois[i].amenities ?? []).union(known) }
+        }
+        motorwayPois = pois
+        if restAreaTask == nil, settings.motorwayBar || settings.restAreaPanel, speedLimits.segments.contains(where: \.motorway) {
+            restAreaTask = Task {
+                guard let places = try? await MotorwayInfo.fetchRestAreas(line: route.geometry, cumulative: cumulative),
+                      !Task.isCancelled, navigationActive, lastRoute?.id == route.id else { return }
+                restAreaPlaces = places
+                updateMotorwayPois(route)
+            }
+        }
+        // Angebot der Rastanlagen (Tanken, Essen, WC …) — erst wenn die Anlagen bekannt sind, einmal je Route.
+        let open = pois.filter { $0.areaPoint != nil && restAmenities[$0.id] == nil }
+        if restAmenityTask == nil, settings.restAreaPanel, !restAreaPlaces.isEmpty, !open.isEmpty {
+            restAmenityTask = Task {
+                guard let found = try? await MotorwayInfo.fetchAmenities(open),
+                      !Task.isCancelled, navigationActive, lastRoute?.id == route.id else { return }
+                restAmenities.merge(found) { $0.union($1) }
+                updateMotorwayPois(route)
+            }
         }
     }
 
@@ -1204,6 +1300,9 @@ final class AppModel: ObservableObject {
         arrowManeuverIndex = nil
         map.setManeuverArrow([])
         if !motorwayAhead.isEmpty { motorwayAhead = [] }
+        if !restStopsAhead.isEmpty { restStopsAhead = [] }
+        if sunGlare { sunGlare = false }
+        sunGlareCheckedAt = .distantPast
     }
 
     /** Kreuzungsansicht, Abbiegepfeil und Autobahn-Leiste für die aktuelle Position. */
@@ -1226,11 +1325,59 @@ final class AppModel: ObservableObject {
         updateHazards(current, tracker, speedMps: speedMps)
 
         var ahead: [MotorwayAheadItem] = []
-        if settings.motorwayBar, speedLimits.peekSegment(at: current)?.motorway == true {
-            ahead = MotorwayInfo.upcoming(motorwayPois, traveled: tracker.traveled(current))
+        var restStops: [RestStopAhead] = []
+        if speedLimits.peekSegment(at: current)?.motorway == true {
+            let traveled = tracker.traveled(current)
+            if settings.restAreaPanel {
+                restStops = MotorwayInfo.upcomingRestStops(motorwayPois, traveled: traveled)
+            }
+            if settings.motorwayBar {
+                // Rastanlagen stehen dann unten rechts — oben nur Ausfahrten und Kreuze.
+                let pois = settings.restAreaPanel ? motorwayPois.filter { $0.kind == .exit || $0.kind == .interchange } : motorwayPois
+                ahead = MotorwayInfo.upcoming(pois, traveled: traveled)
+            }
+            updateExitHint(current, tracker)
         }
         if ahead != motorwayAhead { motorwayAhead = ahead }
-        if !ahead.isEmpty { updateExitHint(current, tracker) }
+        if restStops != restStopsAhead { restStopsAhead = restStops }
+        updateSunGlare(current, tracker, speedMps: speedMps)
+    }
+
+    /**
+     * Blendwarnung: Steht die Sonne tief (0,5°–15° über dem Horizont) und höchstens ≈ 25° neben der
+     * Fahrtrichtung, kommt ein Hinweis (und höchstens alle 20 Minuten eine Ansage). Fahrtrichtung =
+     * Richtung der Route auf den nächsten 150 m. Bei bedecktem Himmel/Regen laut Routen-Wetter nicht.
+     */
+    private func updateSunGlare(_ current: LatLon, _ tracker: RouteProgressTracker, speedMps: Double) {
+        guard settings.sunGlareWarning else {
+            if sunGlare { sunGlare = false }
+            return
+        }
+        let now = Date()
+        guard now.timeIntervalSince(sunGlareCheckedAt) >= 3 else { return }
+        sunGlareCheckedAt = now
+        let sun = SunPosition.at(now, current)
+        var glare = false
+        if sun.elevation > 0.5, sun.elevation < (sunGlare ? 17 : 15),
+           let route = lastRoute, route.geometry.count >= 2 {
+            let cumulative = cumulativeDistances(route)
+            let traveled = tracker.traveled(current)
+            let ahead = AlongRouteSearch.point(at: min(traveled + 150, cumulative.last ?? 0), on: route.geometry, cumulative: cumulative)
+            if GeoUtils.distanceMeters(current, ahead) > 30 {
+                let heading = GeoUtils.bearing(current, ahead)
+                glare = Self.angleDifference(heading, sun.azimuth) <= (sunGlare ? 32 : 25)
+            }
+            if glare, let weather = routeWeather,
+               let nearest = weather.points.min(by: { abs($0.alongMeters - traveled) < abs($1.alongMeters - traveled) }),
+               nearest.weatherCode >= 3 {
+                glare = false // bedeckt, Nebel, Regen, Schnee
+            }
+        }
+        if glare != sunGlare { sunGlare = glare }
+        if glare, speedMps > 5, now.timeIntervalSince(sunGlareAnnouncedAt) > 20 * 60 {
+            sunGlareAnnouncedAt = now
+            say(L("Achtung, tief stehende Sonne von vorn."))
+        }
     }
 
     /** Vor der eigenen Ausfahrt: einmal ≈ 1,5 km vorher und einmal kurz davor die Spur ansagen. */
@@ -1401,11 +1548,16 @@ final class AppModel: ObservableObject {
         let request = routeRequest(from: current)
         guard request.points.count >= 2 else { return }
         reroutingInProgress = true
-        if announce { say(String(localized: "Route wird neu berechnet."), interrupt: true) }
+        if announce { say(String(localized: "Route wird neu berechnet."), interrupt: true, clips: ["msg.reroute"]) }
+        let profile = settings.routingProfile
+        let avoid = activeTour == nil ? settings.avoidOptions : .none
+        // Ohne erlaubte Kehrtwende: die neue Route beginnt in Fahrtrichtung (nur bei verlässlichem GPS-Kurs
+        // und echter Fahrt — im Stand/bei einem Halt-Einfügen gilt keine Richtung).
+        let bearing: Double? = !settings.rerouteUTurn && announce ? lastLocation.flatMap { BearingFilter.isReliable($0) ? $0.course : nil } : nil
         Task {
             defer { reroutingInProgress = false }
             do {
-                let result = try await RouteFetcher.getRoutes(request.points, alternatives: false, profile: settings.routingProfile, avoid: activeTour == nil ? settings.avoidOptions : .none)
+                let result = try await RouteFetcher.getRoutes(request.points, alternatives: false, profile: profile, avoid: avoid, startBearing: bearing)
                 guard navigationActive, let raw = result.routes.first else { return }
                 let route = request.finish(raw)
                 lastRoute = route
@@ -1418,7 +1570,8 @@ final class AppModel: ObservableObject {
                 lastGoodFix = nil
                 instructions = RouteProgressTracker.previewInstructions(route)
                 announcer.reset()
-                say(newTracker.currentInstruction())
+                // Kein „Los geht's auf …“ mitten auf der Fahrt: die nächste Vorankündigung kommt von selbst.
+                say(L("Neue Route berechnet."), clips: ["msg.newroute"])
                 loadSpeedLimits(route)
             } catch {
                 showToast(String(localized: "Neuberechnung fehlgeschlagen."))
@@ -1445,8 +1598,10 @@ final class AppModel: ObservableObject {
             summaryText: "\(FormatUtils.formatDistance(remainingDistance)) · \(FormatUtils.formatDuration(remainingDuration))",
             // Spurempfehlung erst kurz vor der Abzweigung (wie Google Maps).
             lanes: settings.laneGuidance && distanceToNext <= 400 ? (next.lanes ?? []) : [],
-            roadName: settings.showRoadName ? tracker.currentRoadName(current) : nil
+            roadName: settings.showRoadName ? tracker.currentRoadName(current) : nil,
+            distanceMeters: distanceToNext
         )
+        LockScreenNav.shared.update(mode: settings.lockScreenMode, hud: hud, arrival: arrival)
         if navigationActive {
             liveActivity.update(liveActivityState())
             if settings.navWidgetEnabled { navWidget.publish(navWidgetState(current, tracker, displayed: next)) }
@@ -1485,10 +1640,16 @@ final class AppModel: ObservableObject {
 
     // MARK: - Sprachausgabe
 
-    private func say(_ text: String, interrupt: Bool = false, force: Bool = false) {
+    /** [clips] = dieselbe Ansage aus aufgenommenen Bausteinen (eigene Stimme); fehlt einer, spricht die normale Stimme. */
+    private func say(_ text: String, interrupt: Bool = false, force: Bool = false, clips: [String]? = nil) {
         guard settings.voiceEnabled || force else { return }
+        if settings.customVoice, let clips, let urls = CustomVoiceStore.urls(clips) {
+            speech.speakClips(urls, volume: settings.speechVolume * (force ? 1 : speedVolumeFactor),
+                              duckOthers: settings.duckMusic, interrupt: interrupt)
+            return
+        }
         speech.speak(
-            text,
+            SpeechService.polished(text),
             voiceIdentifier: settings.voiceIdentifier.isEmpty ? nil : settings.voiceIdentifier,
             rate: settings.speechRate,
             volume: settings.speechVolume * (force ? 1 : speedVolumeFactor),
@@ -1571,8 +1732,13 @@ final class AppModel: ObservableObject {
 
     private func currentTilt() -> Double {
         if !is3DEnabled || !settings.mapEngine.supports3D { return 0 }
+        // Kurz vor dem Abbiegen flach (2D) — so ist die Kreuzung besser zu überblicken; danach wieder 3D.
+        if navigationActive, hud.distanceMeters <= Self.flatBeforeTurnMeters { return 0 }
         return navigationActive ? Self.navTilt : Self.idle3DTilt
     }
+
+    /** Ab dieser Entfernung zum nächsten Manöver zeigt die Navigation die Karte in 2D. */
+    private static let flatBeforeTurnMeters = 500.0
 
     // MARK: - Favoriten
 

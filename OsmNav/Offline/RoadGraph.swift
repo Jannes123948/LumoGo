@@ -64,6 +64,9 @@ final class RoadGraph {
                 }
 
                 let nodeTotal = Int(try reader.read(UInt32.self))
+                nodeIndex.reserveCapacity(nodeIndex.count + nodeTotal)
+                lat.reserveCapacity(lat.count + nodeTotal)
+                lon.reserveCapacity(lon.count + nodeTotal)
                 var localToGlobal = [Int32](repeating: 0, count: nodeTotal)
                 var localOsmIds = [Int64](repeating: 0, count: nodeTotal)
                 for i in 0..<nodeTotal {
@@ -83,6 +86,10 @@ final class RoadGraph {
                 }
 
                 let edgeTotal = Int(try reader.read(UInt32.self))
+                edgeA.reserveCapacity(edgeA.count + edgeTotal)
+                edgeB.reserveCapacity(edgeB.count + edgeTotal)
+                edgeWay.reserveCapacity(edgeWay.count + edgeTotal)
+                edgeLength.reserveCapacity(edgeLength.count + edgeTotal)
                 for _ in 0..<edgeTotal {
                     let a = Int(try reader.read(UInt32.self))
                     let b = Int(try reader.read(UInt32.self))
@@ -97,23 +104,40 @@ final class RoadGraph {
                     edgeA.append(ga)
                     edgeB.append(gb)
                     edgeWay.append(wayOffset + Int32(w))
-                    edgeLength.append(Float(GeoUtils.distanceMeters(point(Int(ga)), point(Int(gb)))))
+                    edgeLength.append(Float(Self.shortDistance(Int(ga), Int(gb), lat, lon)))
                 }
 
                 let restrictionCount = Int(try reader.read(UInt32.self))
-                var seenRestrictions = Set<String>()
+                var seenRestrictions = Set<RestrictionKey>()
                 for _ in 0..<restrictionCount {
                     let from = try reader.read(Int64.self)
                     let via = try reader.read(Int64.self)
                     let to = try reader.read(Int64.self)
                     let only = try reader.read(UInt8.self) == 1
-                    guard let node = nodeIndex[via], seenRestrictions.insert("\(from)-\(via)-\(to)").inserted else { continue }
+                    guard let node = nodeIndex[via], seenRestrictions.insert(RestrictionKey(from: from, via: via, to: to)).inserted else { continue }
                     restrictions[node, default: []].append((from, to, only))
                 }
             }
         }
         buildAdjacency()
         buildGrid()
+    }
+
+    private struct RestrictionKey: Hashable {
+        let from: Int64
+        let via: Int64
+        let to: Int64
+    }
+
+    /**
+     * Länge einer Kante: flache Näherung statt Haversine (Kanten sind kurz, Fehler < 0,1 %) — beim
+     * Laden großer Gebiete (Hunderttausende Kanten) spürbar schneller.
+     */
+    private static func shortDistance(_ a: Int, _ b: Int, _ lat: [Double], _ lon: [Double]) -> Double {
+        let midLat = (lat[a] + lat[b]) * 0.5 * .pi / 180
+        let dy = (lat[b] - lat[a]) * 111_195
+        let dx = (lon[b] - lon[a]) * 111_195 * cos(midLat)
+        return (dx * dx + dy * dy).squareRoot()
     }
 
     private struct EdgeKey: Hashable {
@@ -190,6 +214,16 @@ final class RoadGraph {
         case .bike: return wayHighway[way].bikeSpeed / 3.6
         case .foot: return wayHighway[way].footSpeed / 3.6
         }
+    }
+
+    /** Fahrzeiten aller Kanten je Profil, beim ersten Routing einmal berechnet (A* fragt sie millionenfach ab). */
+    private var costCache: [RoutingProfile: [Float]] = [:]
+
+    func costs(_ profile: RoutingProfile) -> [Float] {
+        if let cached = costCache[profile] { return cached }
+        let values = (0..<edgeA.count).map { Float(cost($0, profile)) }
+        costCache[profile] = values
+        return values
     }
 
     /** Fahrzeit in Sekunden für die ganze Kante. */

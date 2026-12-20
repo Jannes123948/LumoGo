@@ -181,6 +181,9 @@ private struct PackRow: View {
                     if !pack.isComplete {
                         if pack.isActive {
                             Button("Pausieren") { manager.pause(pack) }
+                        } else if manager.isQueued(pack.id) {
+                            Button("Als Nächstes laden") { manager.prioritize(pack) }
+                            Button("Aus Warteschlange nehmen") { manager.pause(pack) }
                         } else {
                             Button("Fortsetzen") { manager.resume(pack) }
                         }
@@ -195,10 +198,16 @@ private struct PackRow: View {
             Text("Zoom \(pack.context.minZoom)–\(pack.context.maxZoom) · \(ByteCountFormatter.string(fromByteCount: Int64(pack.bytes), countStyle: .file)) · \(pack.placesCount.formatted()) Orte & Adressen offline suchbar")
                 .font(.caption).foregroundStyle(.secondary)
             // Laden UND Aktualisieren der Suchdaten — vorher gab es dafür keine Anzeige (Nutzermeldung).
-            if let fraction = manager.searchFraction[pack.id] {
+            if manager.waitingData.contains(pack.id) {
+                Label("Suche & Routing: wartet, bis das vorige Paket fertig ist", systemImage: "clock")
+                    .font(.caption2)
+                    .foregroundStyle(.secondary)
+            } else if let fraction = manager.searchFraction[pack.id] {
                 DataProgressRow(fraction: fraction, text: String(localized: "Adressen & Orte werden geladen"))
             }
-            if let progress = manager.routingProgress[pack.id] {
+            if manager.waitingData.contains(pack.id) {
+                // oben schon „wartet“
+            } else if let progress = manager.routingProgress[pack.id] {
                 DataProgressRow(fraction: manager.routingFraction[pack.id] ?? 0, text: String(localized: "Straßennetz fürs Offline-Routing: \(progress)"))
             } else if pack.isComplete {
                 Label(pack.hasRouting ? "Offline-Routing verfügbar" : "Kein Offline-Routing (Menü → Routing-Daten laden)",
@@ -206,9 +215,14 @@ private struct PackRow: View {
                     .font(.caption2)
                     .foregroundStyle(pack.hasRouting ? Color.green : Color.secondary)
             }
+            ForEach(manager.buildDetailLines(pack.id), id: \.self) { line in
+                Label(line, systemImage: "stopwatch")
+                    .font(.caption2)
+                    .foregroundStyle(.secondary)
+            }
             if !pack.isComplete {
                 ProgressView(value: pack.fraction) {
-                    Text("\(pack.completed.formatted()) / \(pack.expected.formatted()) · \(pack.isActive ? "lädt …" : "pausiert")")
+                    Text("\(pack.completed.formatted()) / \(pack.expected.formatted()) · \(pack.isActive ? L("lädt …") : (manager.isQueued(pack.id) ? L("wartet …") : L("pausiert")))")
                         .font(.caption2)
                 }
             }

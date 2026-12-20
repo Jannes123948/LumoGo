@@ -52,15 +52,19 @@ struct VectorTile {
 
     let layers: [String: Layer]
 
-    /** [onlyLayers] = nur diese Layer dekodieren (spart Zeit bei großen Kacheln). */
-    init(data: Data, onlyLayers: Set<String>? = nil) throws {
+    /**
+     * [onlyLayers] = nur diese Layer dekodieren (spart Zeit bei großen Kacheln).
+     * [geometryOnly] = Layer, von denen nur Typ und Geometrie gebraucht werden (z. B. `building` für
+     * die Gebäudefläche) — ohne Eigenschaften spart das tausende kleine Wörterbücher je Kachel.
+     */
+    init(data: Data, onlyLayers: Set<String>? = nil, geometryOnly: Set<String> = []) throws {
         let bytes = [UInt8](data)
         var reader = ProtoReader(bytes, 0, bytes.count)
         var layers: [String: Layer] = [:]
         while let (field, wire) = try reader.nextField() {
             if field == 3 && wire == 2 {
                 let (start, end) = try reader.lengthDelimited()
-                if let layer = try Self.decodeLayer(bytes, start, end, onlyLayers: onlyLayers) {
+                if let layer = try Self.decodeLayer(bytes, start, end, onlyLayers: onlyLayers, geometryOnly: geometryOnly) {
                     layers[layer.name] = layer
                 }
             } else {
@@ -70,7 +74,7 @@ struct VectorTile {
         self.layers = layers
     }
 
-    private static func decodeLayer(_ bytes: [UInt8], _ start: Int, _ end: Int, onlyLayers: Set<String>?) throws -> Layer? {
+    private static func decodeLayer(_ bytes: [UInt8], _ start: Int, _ end: Int, onlyLayers: Set<String>?, geometryOnly: Set<String>) throws -> Layer? {
         var reader = ProtoReader(bytes, start, end)
         var name = ""
         var extent = 4096
@@ -79,18 +83,24 @@ struct VectorTile {
         var featureRanges: [(Int, Int)] = []
         while let (field, wire) = try reader.nextField() {
             switch (field, wire) {
-            case (1, 2): name = try reader.string()
+            case (1, 2):
+                name = try reader.string()
+                // Der Name steht vorn: ungewollte Layer sofort verlassen, statt erst alle ihre
+                // Schlüssel und Werte (tausende Texte bei `poi`/`housenumber`) zu lesen.
+                if let onlyLayers, !onlyLayers.contains(name) { return nil }
             case (2, 2): featureRanges.append(try reader.lengthDelimited())
             case (3, 2): keys.append(try reader.string())
             case (4, 2):
                 let (vs, ve) = try reader.lengthDelimited()
+                if geometryOnly.contains(name) { continue }
                 values.append(try decodeValue(bytes, vs, ve))
             case (5, 0): extent = Int(try reader.varint())
             default: try reader.skip(wire)
             }
         }
         if let onlyLayers, !onlyLayers.contains(name) { return nil }
-        let features = try featureRanges.map { try decodeFeature(bytes, $0.0, $0.1, keys: keys, values: values) }
+        let withProperties = !geometryOnly.contains(name)
+        let features = try featureRanges.map { try decodeFeature(bytes, $0.0, $0.1, keys: keys, values: values, properties: withProperties) }
         return Layer(name: name, extent: extent, features: features)
     }
 
@@ -112,7 +122,7 @@ struct VectorTile {
         return value
     }
 
-    private static func decodeFeature(_ bytes: [UInt8], _ start: Int, _ end: Int, keys: [String], values: [Value]) throws -> Feature {
+    private static func decodeFeature(_ bytes: [UInt8], _ start: Int, _ end: Int, keys: [String], values: [Value], properties withProperties: Bool) throws -> Feature {
         var reader = ProtoReader(bytes, start, end)
         var id: UInt64?
         var type = GeometryType.unknown
@@ -121,13 +131,15 @@ struct VectorTile {
         while let (field, wire) = try reader.nextField() {
             switch (field, wire) {
             case (1, 0): id = try reader.varint()
-            case (2, 2): tags = try reader.packedUInt32()
+            case (2, 2):
+                if withProperties { tags = try reader.packedUInt32() } else { try reader.skip(wire) }
             case (3, 0): type = GeometryType(rawValue: Int(try reader.varint())) ?? .unknown
             case (4, 2): commands = try reader.packedUInt32()
             default: try reader.skip(wire)
             }
         }
         var properties: [String: Value] = [:]
+        if !tags.isEmpty { properties.reserveCapacity(tags.count / 2) }
         var i = 0
         while i + 1 < tags.count {
             let k = Int(tags[i]), v = Int(tags[i + 1])
