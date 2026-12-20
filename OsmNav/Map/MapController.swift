@@ -260,14 +260,6 @@ final class MapController: NSObject, MLNMapViewDelegate, UIGestureRecognizerDele
         }
     }
 
-    func mapView(_ mapView: MLNMapView, regionWillChangeWith reason: MLNCameraChangeReason, animated: Bool) {
-        let gestures: MLNCameraChangeReason = [.gesturePan, .gesturePinch, .gestureRotate, .gestureZoomIn, .gestureZoomOut, .gestureOneFingerZoom, .gestureTilt]
-        if !reason.intersection(gestures).isEmpty {
-            puckAnimation?.camera = nil
-            onUserGesture?()
-        }
-    }
-
     func mapViewRegionIsChanging(_ mapView: MLNMapView) {
         onDirectionChange?(mapView.direction)
     }
