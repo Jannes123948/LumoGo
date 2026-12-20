@@ -181,9 +181,11 @@ struct RoutePanel: View {
 }
 
 /** „Meiden“-Menü im Routen-Panel: Änderung berechnet die Route sofort neu. */
-private struct AvoidMenu: View {
+struct AvoidMenu: View {
     @EnvironmentObject private var model: AppModel
     @EnvironmentObject private var settings: AppSettings
+    /** Als Kapsel (neues Design). */
+    var chip = false
 
     private func binding(_ keyPath: ReferenceWritableKeyPath<AppSettings, Bool>) -> Binding<Bool> {
         Binding(get: { settings[keyPath: keyPath] }, set: { value in
@@ -206,9 +208,14 @@ private struct AvoidMenu: View {
             Toggle(isOn: binding(\.avoidMotorways)) { Label("Autobahn meiden", systemImage: "road.lanes") }
             Toggle(isOn: binding(\.avoidFerries)) { Label("Fähren meiden", systemImage: "ferry") }
         } label: {
-            Label(summary, systemImage: "arrow.triangle.branch")
-                .font(.caption.weight(.semibold))
-                .foregroundStyle(settings.avoidOptions.isActive ? settings.accent : Color.secondary)
+            if chip {
+                InfoChip(symbol: "arrow.triangle.branch", text: summary,
+                         tint: settings.avoidOptions.isActive ? settings.accent : nil)
+            } else {
+                Label(summary, systemImage: "arrow.triangle.branch")
+                    .font(.caption.weight(.semibold))
+                    .foregroundStyle(settings.avoidOptions.isActive ? settings.accent : Color.secondary)
+            }
         }
     }
 }

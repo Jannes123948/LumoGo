@@ -529,6 +529,22 @@
         }
       }
     },
+    "%lld Meldungen": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld Meldungen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld reports"
+          }
+        }
+      }
+    },
     "%lld Min.": {
       "localizations": {
         "de": {
@@ -893,6 +909,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "+%lld min"
+          }
+        }
+      }
+    },
+    "+%lld min Stau": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "+%lld min Stau"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "+%lld min jams"
           }
         }
       }
@@ -2637,6 +2669,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Motorways"
+          }
+        }
+      }
+    },
+    "Autobahn frei": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Autobahn frei"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Motorway clear"
           }
         }
       }
@@ -6754,6 +6802,38 @@
         }
       }
     },
+    "Höhenprofil": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Höhenprofil"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Elevation profile"
+          }
+        }
+      }
+    },
+    "Höhenprofil ausblenden": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Höhenprofil ausblenden"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hide elevation profile"
+          }
+        }
+      }
+    },
     "Ich bin voraussichtlich um %@ in %@%@.\n%@": {
       "localizations": {
         "de": {
@@ -9059,6 +9139,22 @@
         }
       }
     },
+    "Musik ausblenden": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Musik ausblenden"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hide music"
+          }
+        }
+      }
+    },
     "Musik läuft – die Navigation steht auf dem Sperrbildschirm als Mitteilung, die Musik bleibt im Player.": {
       "localizations": {
         "de": {
@@ -9507,6 +9603,22 @@
         }
       }
     },
+    "Neu berechnen": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Neu berechnen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Recalculate"
+          }
+        }
+      }
+    },
     "Neu berechnen: Weicht man mehr als 50 m von der Route ab, wird automatisch eine neue Route gesucht. Kreuzungsansicht: vor Ausfahrten, Gabelungen, Kreisverkehren und Stellen mit Fahrstreifen-Wahl zoomt die Karte heran, die Fahrstreifen werden groß gezeigt, ein Balken zählt bis zum Abbiegen herunter. Tunnel-Modus: Fällt das GPS aus (Tunnel), läuft der Pfeil mit dem letzten Tempo auf der Route weiter, bis wieder Empfang da ist.": {
       "localizations": {
         "de": {
@@ -9647,6 +9759,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "New design: storage overview, pack cards with remaining time and speed, area selection with size estimate. Still in progress — just turn it off if anything goes wrong."
+          }
+        }
+      }
+    },
+    "Neues Design: aufgeräumter Startbildschirm mit einem „Mehr“-Knopf statt zwei Knopfspalten und einem kompakten Routen-Panel. Die Navigation bleibt gleich.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Neues Design: aufgeräumter Startbildschirm mit einem „Mehr“-Knopf statt zwei Knopfspalten und einem kompakten Routen-Panel. Die Navigation bleibt gleich."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "New design: a tidier start screen with one “More” button instead of two button columns and a compact route panel. Navigation stays the same."
           }
         }
       }
@@ -11396,6 +11524,22 @@
         }
       }
     },
+    "Regen ab km %lld": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Regen ab km %lld"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rain from km %lld"
+          }
+        }
+      }
+    },
     "Regen schon beim Start%@": {
       "localizations": {
         "de": {
@@ -11604,6 +11748,22 @@
         }
       }
     },
+    "Route planen": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Route planen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Plan route"
+          }
+        }
+      }
+    },
     "Route speichern": {
       "localizations": {
         "de": {
@@ -11632,6 +11792,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Route calculated around the closure."
+          }
+        }
+      }
+    },
+    "Route wird berechnet …": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Route wird berechnet …"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Calculating route …"
           }
         }
       }
@@ -14820,6 +14996,22 @@
         }
       }
     },
+    "Vollsperrung": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vollsperrung"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Full closure"
+          }
+        }
+      }
+    },
     "Vollsperrung auf der Route": {
       "localizations": {
         "de": {
@@ -15044,6 +15236,22 @@
         }
       }
     },
+    "Weitere Aktionen": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Weitere Aktionen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "More actions"
+          }
+        }
+      }
+    },
     "Weitere Stimmen": {
       "localizations": {
         "de": {
@@ -15136,6 +15344,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Weather along the route could not be loaded."
+          }
+        }
+      }
+    },
+    "Wetter ausblenden": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wetter ausblenden"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hide weather"
           }
         }
       }

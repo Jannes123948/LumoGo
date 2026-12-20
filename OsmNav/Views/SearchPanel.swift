@@ -3,6 +3,7 @@ import SwiftUI
 /** Suchleiste mit Live-Vorschlägen/Suchverlauf und der Liste der gesetzten Ziele. */
 struct SearchPanel: View {
     @EnvironmentObject private var model: AppModel
+    @EnvironmentObject private var settings: AppSettings
     @ObservedObject private var offline = OfflineMapsManager.shared
     @FocusState private var focused: Bool
     /** Tipp auf die Prozentanzeige öffnet die Offline-Karten. */
@@ -59,7 +60,11 @@ struct SearchPanel: View {
                 .frame(maxHeight: 280)
                 .card()
             } else if !model.waypoints.isEmpty {
-                WaypointsCard()
+                if settings.newDesign {
+                    CompactWaypointsCard()
+                } else {
+                    WaypointsCard()
+                }
             } else if !model.searchFocused, let start = model.returnTripOffer {
                 ReturnTripChip(start: start)
             }

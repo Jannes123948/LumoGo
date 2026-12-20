@@ -31,6 +31,7 @@ struct SettingsView: View {
                             ColorDots(hexes: [settings.accentHex, settings.resolvedHudBackgroundHex, settings.routeHex])
                         }
                     }
+                    SettingToggle("Neues Design (Beta)", symbol: "sparkles", color: .purple, isOn: $settings.newDesign)
                     Picker(selection: $language) {
                         Text("Wie iPhone").tag(AppLanguage.system)
                         Text(verbatim: "Deutsch").tag(AppLanguage.de)
@@ -44,6 +45,8 @@ struct SettingsView: View {
                     }
                 } header: {
                     Text("Aussehen")
+                } footer: {
+                    Text("Neues Design: aufgeräumter Startbildschirm mit einem „Mehr“-Knopf statt zwei Knopfspalten und einem kompakten Routen-Panel. Die Navigation bleibt gleich.")
                 }
                 Section {
                     NavigationLink { NavigationSettingsPage() } label: {

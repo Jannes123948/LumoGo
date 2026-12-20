@@ -242,6 +242,8 @@ final class AppSettings: ObservableObject {
     @Published var largeHud: Bool { didSet { defaults.set(largeHud, forKey: "large_hud") } }
     /** Nur wirksam ab iOS 26 (und mit Xcode 26 gebaut), siehe `LiquidGlass`. */
     @Published var liquidGlass: Bool { didSet { defaults.set(liquidGlass, forKey: LiquidGlass.settingsKey) } }
+    /** „Neues Design (Beta)“: aufgeräumter Hauptbildschirm (`Views/NewDesign.swift`). */
+    @Published var newDesign: Bool { didSet { defaults.set(newDesign, forKey: "new_design") } }
 
     // Navigation
     @Published var keepScreenOn: Bool { didSet { defaults.set(keepScreenOn, forKey: "keep_screen_on") } }
@@ -477,6 +479,7 @@ final class AppSettings: ObservableObject {
         hudOpacity = defaults.object(forKey: "hud_opacity") as? Double ?? 0.88
         largeHud = defaults.object(forKey: "large_hud") as? Bool ?? false
         liquidGlass = defaults.object(forKey: LiquidGlass.settingsKey) as? Bool ?? true
+        newDesign = defaults.object(forKey: "new_design") as? Bool ?? false
         keepScreenOn = defaults.object(forKey: "keep_screen_on") as? Bool ?? true
         autoZoom = defaults.object(forKey: "auto_zoom") as? Bool ?? true
         laneGuidance = defaults.object(forKey: "lane_guidance") as? Bool ?? true
@@ -642,6 +645,7 @@ final class AppSettings: ObservableObject {
         hudOpacity = 0.88
         largeHud = false
         liquidGlass = true
+        newDesign = false
         keepScreenOn = true
         autoZoom = true
         laneGuidance = true

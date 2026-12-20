@@ -1305,6 +1305,7 @@ final class AppModel: ObservableObject {
             reroute(from: raw, legIndex: tracker.currentLegIndex())
         }
 
+        updateNavFlat(display, tracker, speedMps: max(loc.speed, 0))
         if followEnabled {
             map.followPuck(zoom: navZoom(loc.speed), pitch: currentTilt(), heading: cameraHeading())
         }
@@ -2183,12 +2184,32 @@ final class AppModel: ObservableObject {
     private func currentTilt() -> Double {
         if !is3DEnabled || !settings.mapEngine.supports3D { return 0 }
         // Kurz vor dem Abbiegen flach (2D) — so ist die Kreuzung besser zu überblicken; danach wieder 3D.
-        if navigationActive, hud.distanceMeters <= Self.flatBeforeTurnMeters { return 0 }
+        if navigationActive, navFlat { return 0 }
         return navigationActive ? Self.navTilt : Self.idle3DTilt
     }
 
-    /** Ab dieser Entfernung zum nächsten Manöver zeigt die Navigation die Karte in 2D. */
+    /** Höchstens ab dieser Entfernung zum nächsten Manöver zeigt die Navigation die Karte in 2D. */
     private static let flatBeforeTurnMeters = 500.0
+    /** Gerade flach (2D) wegen eines nahen Manövers — siehe `updateNavFlat`. */
+    private var navFlat = false
+
+    /**
+     * Kurz vor einem Manöver flach (≈ 15 s vorher, 150–500 m), sobald es durchfahren ist wieder 3D —
+     * früher blieb die Karte nach der Kreuzung flach, weil das nächste Manöver oft unter 500 m entfernt
+     * war (Nutzermeldung). Nach einer Kreuzung erst 60 m in 3D, bevor die nächste wieder flach macht.
+     * Gilt nur für die Vektorkarte; die OSM-Karte ist ohnehin immer flach.
+     */
+    private func updateNavFlat(_ current: LatLon, _ tracker: RouteProgressTracker, speedMps: Double) {
+        guard let index = tracker.junctionManeuverIndex(current, passedMeters: 10), index > 0 else {
+            navFlat = false
+            return
+        }
+        let traveled = tracker.traveled(current)
+        let toGo = tracker.maneuverAlong(index) - traveled
+        let window = min(max(speedMps * 15, 150), Self.flatBeforeTurnMeters)
+        let sincePrevious = traveled - tracker.maneuverAlong(index - 1)
+        navFlat = toGo <= window && sincePrevious >= 60
+    }
 
     // MARK: - Favoriten
 

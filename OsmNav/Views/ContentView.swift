@@ -149,7 +149,8 @@ struct ContentView: View {
                             if settings.showCurrentSpeed && settings.speedInFreeMode && model.speedKmh != nil {
                                 SpeedIndicator()
                             }
-                            leftButtons
+                            // Neues Design: alles Seltene steckt im „Mehr“-Knopf rechts.
+                            if !settings.newDesign { leftButtons }
                         }
                     } else if settings.showSpeedLimit || settings.showCurrentSpeed {
                         SpeedIndicator()
@@ -174,7 +175,9 @@ struct ContentView: View {
                 } else if !model.waypoints.isEmpty {
                     // Höchstens gut die Hälfte des Bildschirms, damit die Route sichtbar bleibt; das
                     // Panel bekommt seinen Platz vor den Kartenknöpfen (die weichen, siehe leftButtons).
-                    CappedHeight(cap: height * 0.55) { RoutePanel() }
+                    CappedHeight(cap: height * 0.55) {
+                        if settings.newDesign { CompactRoutePanel() } else { RoutePanel() }
+                    }
                         .layoutPriority(1)
                         .background(GeometryReader { geo in
                             Color.clear
@@ -404,6 +407,25 @@ struct ContentView: View {
 
     @ViewBuilder
     private var rightButtonItems: some View {
+        if settings.newDesign && !model.navigationActive {
+            if showCompass {
+                CompassButton(direction: model.mapDirection, northUp: model.northUpNavigation) { model.compassTapped() }
+                    .transition(.scale.combined(with: .opacity))
+            }
+            MoreMapMenu(open: { sheet = $0 }, miniPlayerShown: $miniPlayerShown, weatherPillShown: $weatherPillShown)
+            if settings.mapEngine.supports3D {
+                MapButton(text: model.is3DEnabled ? "2D" : "3D") { model.toggle3D() }
+            }
+            if !model.followEnabled {
+                MapButton(symbol: "location.fill") { model.recenter() }
+            }
+        } else {
+            classicRightButtonItems
+        }
+    }
+
+    @ViewBuilder
+    private var classicRightButtonItems: some View {
             if showCompass {
                 CompassButton(direction: model.mapDirection, northUp: model.northUpNavigation) { model.compassTapped() }
                     .transition(.scale.combined(with: .opacity))
