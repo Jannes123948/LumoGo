@@ -209,7 +209,7 @@ final class OfflineMapsManager: ObservableObject {
     }
 
     /** „42 s“ bzw. „1:23 min“. */
-    static func clock(_ seconds: Double) -> String {
+    nonisolated static func clock(_ seconds: Double) -> String {
         let s = Int(seconds.rounded())
         return s < 60 ? L("%lld s", s) : L("%lld:%@ min", s / 60, String(format: "%02d", s % 60))
     }
