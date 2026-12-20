@@ -49,8 +49,11 @@ struct ContentView: View {
                 .onChange(of: landscape) { _ in updateLandscapeInset(screen.size.width) }
                 .onChange(of: model.navigationActive) { _ in updateLandscapeInset(screen.size.width) }
         }
-        .ignoresSafeArea(.keyboard)
     }
+
+    /** Einmal angelegt: ein `Timer.publish` direkt in `body` würde bei jedem Neuzeichnen (in der
+     *  Navigation ≈ jede Sekunde) neu starten und nie auslösen. */
+    private static let restTimer = Timer.publish(every: 2, on: .main, in: .common).autoconnect()
 
     /** Pfeil im Querformat in die Mitte des freien Bereichs rechts der Navi-Spalte. */
     private func updateLandscapeInset(_ width: CGFloat) {
@@ -259,7 +262,7 @@ struct ContentView: View {
             if !active { headUp = nil }
         }
         // Ruhe-Bildschirm nach einigen Sekunden ohne Tippen während der Navigation.
-        .onReceive(Timer.publish(every: 2, on: .main, in: .common).autoconnect()) { _ in checkRestScreen() }
+        .onReceive(Self.restTimer) { _ in checkRestScreen() }
         .fullScreenCover(item: Binding(get: { headUp.map(HeadUpCover.init) }, set: { headUp = $0?.style })) { cover in
             HeadUpView(style: cover.style)
                 .onDisappear { TouchWatcher.lastTouch = Date() }

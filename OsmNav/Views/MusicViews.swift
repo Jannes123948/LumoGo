@@ -178,6 +178,7 @@ private struct MusicNowPlayingView: View {
     @EnvironmentObject private var settings: AppSettings
     @ObservedObject private var music = MusicControl.shared
     @State private var elapsed = 0.0
+    private static let tick = Timer.publish(every: 1, on: .main, in: .common).autoconnect()
 
     private static func clock(_ seconds: Double) -> String {
         let total = Int(seconds.isFinite ? max(seconds, 0) : 0)
@@ -229,7 +230,7 @@ private struct MusicNowPlayingView: View {
         }
         .padding(.vertical, 6)
         .onAppear { elapsed = music.currentTime }
-        .onReceive(Timer.publish(every: 1, on: .main, in: .common).autoconnect()) { _ in elapsed = music.currentTime }
+        .onReceive(Self.tick) { _ in elapsed = music.currentTime }
     }
 
     private func button(_ symbol: String, size: CGFloat, label: String? = nil, action: @escaping () -> Void) -> some View {

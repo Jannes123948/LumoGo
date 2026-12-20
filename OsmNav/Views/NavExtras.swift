@@ -72,6 +72,7 @@ struct WeatherPill: View {
     @EnvironmentObject private var model: AppModel
     @StateObject private var loader = WeatherPillLoader()
     let onOpen: () -> Void
+    private static let minute = Timer.publish(every: 60, on: .main, in: .common).autoconnect()
 
     private var detail: String? {
         let route = model.routeWeather
@@ -118,7 +119,7 @@ struct WeatherPill: View {
         }
         .buttonStyle(.plain)
         .onAppear { loader.load(model.currentPosition) }
-        .onReceive(Timer.publish(every: 60, on: .main, in: .common).autoconnect()) { _ in loader.load(model.currentPosition) }
+        .onReceive(Self.minute) { _ in loader.load(model.currentPosition) }
     }
 }
 
