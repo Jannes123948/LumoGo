@@ -90,7 +90,7 @@ struct SettingsView: View {
                             .foregroundStyle(.red)
                     }
                 } footer: {
-                    Text("Favoriten, Suchverlauf, Fahrtenbuch und Offline-Karten bleiben erhalten.\n\nKartendaten © OpenStreetMap-Mitwirkende · Kacheln: OpenFreeMap · Routing: OSRM · Meiden: © openrouteservice.org by HeiGIT, Valhalla (FOSSGIS) · Suche: Photon, Nominatim, Overpass · Wetter: Open-Meteo")
+                    Text("Favoriten, Suchverlauf, Fahrtenbuch und Offline-Karten bleiben erhalten.\n\nKartendaten © OpenStreetMap-Mitwirkende · Kacheln: OpenFreeMap · Routing: OSRM · Meiden: © openrouteservice.org by HeiGIT, Valhalla (FOSSGIS) · Suche: Photon, Nominatim, Overpass · Wetter: Open-Meteo · Verkehr: Autobahn GmbH des Bundes")
                 }
             }
             .navigationTitle("Einstellungen")
@@ -815,6 +815,10 @@ private struct NavigationSettingsPage: View {
                 NavigationLink { NavWarningsSettingsPage() } label: {
                     SettingsRow(title: "Warnungen", symbol: "exclamationmark.triangle.fill", color: .yellow)
                 }
+                NavigationLink { TrafficSettingsPage() } label: {
+                    SettingsRow(title: "Verkehrslage", symbol: "car.2.fill", color: .red,
+                                value: settings.trafficAnyEnabled ? String(localized: "An") : String(localized: "Aus"))
+                }
                 NavigationLink { LockScreenSettingsPage() } label: {
                     SettingsRow(title: "Sperrbildschirm & Siri", symbol: "lock.iphone", color: .purple)
                 }
@@ -1085,6 +1089,53 @@ private struct NavWarningsSettingsPage: View {
             }
         }
         .navigationTitle("Warnungen")
+    }
+}
+
+/** Verkehrslage der Autobahn GmbH: jede Funktion einzeln schaltbar. */
+private struct TrafficSettingsPage: View {
+    @EnvironmentObject private var settings: AppSettings
+    @EnvironmentObject private var model: AppModel
+
+    /** Ändert sich einer der Schalter, lädt die App die Meldungen für die aktuelle Route neu. */
+    private var signature: [Bool] {
+        [settings.trafficJams, settings.trafficClosures, settings.trafficRoadworks, settings.trafficVoice, settings.trafficDelayEta,
+         settings.trafficOnMap, settings.trafficRoutePanel, settings.trafficDetour, settings.trafficChargers, settings.trafficParking]
+    }
+
+    var body: some View {
+        Form {
+            Section {
+                SettingToggle("Stau & Unfälle", symbol: "car.2.fill", color: .red, isOn: $settings.trafficJams)
+                SettingToggle("Sperrungen", symbol: "nosign", color: Color(red: 0.45, green: 0.05, blue: 0.05), isOn: $settings.trafficClosures)
+                SettingToggle("Baustellen", symbol: "hammer.fill", color: .orange, isOn: $settings.trafficRoadworks)
+                SettingToggle("Meldungen ansagen", symbol: "speaker.wave.2.fill", color: .blue, isOn: $settings.trafficVoice)
+            } header: {
+                Text("Auf der Route")
+            } footer: {
+                Text("Liegt eine Meldung auf deiner Route, erscheint etwa 3 km vorher ein Hinweis in der Navi-Leiste, bei Staus mit dem gemeldeten Zeitverlust. Die Ansage kommt etwa eine Minute vorher. Gilt nur in der Fahrtrichtung, in der du unterwegs bist.")
+            }
+            Section {
+                SettingToggle("Verzögerung in Ankunftszeit", symbol: "clock.badge.exclamationmark", color: .orange, isOn: $settings.trafficDelayEta)
+                SettingToggle("Verkehrslage vor dem Start", symbol: "list.bullet.rectangle", color: .indigo, isOn: $settings.trafficRoutePanel)
+                SettingToggle("„Sperrung umfahren“ anbieten", symbol: "arrow.triangle.turn.up.right.diamond.fill", color: .teal, isOn: $settings.trafficDetour)
+            } header: {
+                Text("Planung")
+            } footer: {
+                Text("Verzögerung: Der gemeldete Reisezeitverlust der Staus vor dir wird auf die Ankunftszeit aufgeschlagen. Verkehrslage vor dem Start: Im Routen-Panel steht, wie viele Staus, Sperrungen und Baustellen auf der Route liegen; antippen zeigt die Liste. Sperrung umfahren: Liegt eine Vollsperrung auf der Route, kann die Route darum herum neu berechnet werden.")
+            }
+            Section {
+                SettingToggle("Meldungen auf der Karte", symbol: "map.fill", color: .green, isOn: $settings.trafficOnMap)
+                SettingToggle("Ladesäulen an der Autobahn", symbol: "bolt.car.fill", color: .green, isOn: $settings.trafficChargers)
+                SettingToggle("Rast- und Lkw-Parkplätze", symbol: "parkingsign", color: .blue, isOn: $settings.trafficParking)
+            } header: {
+                Text("Karte")
+            } footer: {
+                Text("Zeigt Staus (rot), stockenden Verkehr (orange), Sperrungen (dunkelrot) und Baustellen (gestrichelt) auf den Autobahnen deiner Route, in beiden Richtungen. Antippen zeigt die Meldung.\n\nDaten: Autobahn GmbH des Bundes (verkehr.autobahn.de), kostenlos und ohne Anmeldung. Nur deutsche Autobahnen, nur mit Profil Auto und Internet. Es gibt keine Live-Geschwindigkeit auf allen Straßen; die Route selbst wird weiterhin ohne Verkehr berechnet. Während der Fahrt wird alle 5 Minuten aktualisiert.")
+            }
+        }
+        .navigationTitle("Verkehrslage")
+        .onChange(of: signature) { _ in model.trafficSettingsChanged() }
     }
 }
 

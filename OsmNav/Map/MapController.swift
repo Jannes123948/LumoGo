@@ -73,6 +73,18 @@ final class MapController: NSObject, MLNMapViewDelegate, UIGestureRecognizerDele
     private static let parkedSourceId = "parked-car"
     private static let parkedLayerId = "parked-car-layer"
     private static let parkedIcon = "parked-car-icon"
+    private static let trafficLineSourceId = "traffic-lines"
+    private static let trafficIconSourceId = "traffic-icons"
+    private static let trafficIconLayerId = "traffic-icon-layer"
+    private static let trafficPoiSourceId = "traffic-pois"
+    private static let trafficPoiLayerId = "traffic-poi-layer"
+    /** Linienebenen je Gruppe (Farbe), siehe `TrafficEventKind.mapGroup`. */
+    private static let trafficLineGroups: [(group: String, color: UIColor, dashed: Bool)] = [
+        ("roadworks", UIColor(red: 1, green: 0.56, blue: 0, alpha: 0.9), true),
+        ("slow", UIColor(red: 0.96, green: 0.49, blue: 0, alpha: 0.95), false),
+        ("jam", UIColor(red: 0.83, green: 0.18, blue: 0.18, alpha: 0.95), false),
+        ("closure", UIColor(red: 0.35, green: 0.04, blue: 0.04, alpha: 0.95), true),
+    ]
     private static let selectedPoiSourceId = "selected-poi"
     private static let selectedPoiLayerId = "selected-poi-layer"
     /** Quell-Layer der OpenMapTiles-Kacheln, deren Symbole antippbar sind. */
@@ -130,6 +142,10 @@ final class MapController: NSObject, MLNMapViewDelegate, UIGestureRecognizerDele
     private var favorites: [Favorite] = []
     /** Tipp auf einen Favoriten-Pin (ID). */
     var onFavoriteTap: ((String) -> Void)?
+    private var trafficEvents: [TrafficEvent] = []
+    private var trafficPois: [AutobahnPoi] = []
+    /** Tipp auf eine Verkehrsmeldung oder Ladesäule/Parkplatz (ID). */
+    var onTrafficTap: ((String) -> Void)?
 
     /**
      * Bildrate der Karte (30/60, Einstellung „Bildrate“). MapLibre wählt sonst selbst.
@@ -280,6 +296,17 @@ final class MapController: NSObject, MLNMapViewDelegate, UIGestureRecognizerDele
         let location = gesture.location(in: mapView)
         let coordinate = mapView.convert(location, toCoordinateFrom: mapView)
 
+        // Verkehrsmeldung, Ladesäule oder Parkplatz getroffen?
+        if !trafficEvents.isEmpty || !trafficPois.isEmpty {
+            let rect = CGRect(x: location.x - 18, y: location.y - 18, width: 36, height: 36)
+            let layers: Set<String> = Set([Self.trafficIconLayerId, Self.trafficPoiLayerId] + Self.trafficLineGroups.map { "traffic-line-\($0.group)" })
+            if let id = mapView.visibleFeatures(in: rect, styleLayerIdentifiers: layers)
+                .compactMap({ $0.attribute(forKey: "tid") as? String }).first {
+                onTrafficTap?(id)
+                return
+            }
+        }
+
         // Favoriten-Pin getroffen?
         if !favorites.isEmpty {
             let rect = CGRect(x: location.x - 20, y: location.y - 20, width: 40, height: 40)
@@ -398,6 +425,20 @@ final class MapController: NSObject, MLNMapViewDelegate, UIGestureRecognizerDele
         routeLayer.lineJoin = NSExpression(forConstantValue: "round")
         style.addLayer(routeLayer)
 
+        // Verkehrsmeldungen: farbige Linien ÜBER der Route (Stau rot auf der blauen Route), Plakette am Anfang.
+        let trafficLines = MLNShapeSource(identifier: Self.trafficLineSourceId, shape: nil, options: nil)
+        style.addSource(trafficLines)
+        for entry in Self.trafficLineGroups {
+            let layer = MLNLineStyleLayer(identifier: "traffic-line-\(entry.group)", source: trafficLines)
+            layer.predicate = NSPredicate(format: "tgroup == %@", entry.group)
+            layer.lineColor = NSExpression(forConstantValue: entry.color)
+            layer.lineWidth = NSExpression(forConstantValue: 5)
+            layer.lineCap = NSExpression(forConstantValue: entry.dashed ? "butt" : "round")
+            layer.lineJoin = NSExpression(forConstantValue: "round")
+            if entry.dashed { layer.lineDashPattern = NSExpression(forConstantValue: [1.5, 1]) }
+            style.addLayer(layer)
+        }
+
         // Abbiegepfeil (Kreuzungsansicht): weiße Linie mit dunklem Rand + Spitze, über der Route.
         let arrowSource = MLNShapeSource(identifier: Self.arrowSourceId, shape: nil, options: nil)
         style.addSource(arrowSource)
@@ -462,6 +503,23 @@ final class MapController: NSObject, MLNMapViewDelegate, UIGestureRecognizerDele
         favoritesLabels.textHaloWidth = NSExpression(forConstantValue: 1.5)
         favoritesLabels.textOptional = NSExpression(forConstantValue: true)
         style.addLayer(favoritesLabels)
+
+        // Ladesäulen/Parkplätze (dürfen sich gegenseitig verdrängen) und Plaketten der Meldungen.
+        let trafficPoiSource = MLNShapeSource(identifier: Self.trafficPoiSourceId, shape: nil, options: nil)
+        style.addSource(trafficPoiSource)
+        let trafficPoiLayer = MLNSymbolStyleLayer(identifier: Self.trafficPoiLayerId, source: trafficPoiSource)
+        trafficPoiLayer.minimumZoomLevel = 9
+        trafficPoiLayer.iconImageName = NSExpression(forKeyPath: "icon")
+        trafficPoiLayer.iconScale = NSExpression(forConstantValue: 0.8)
+        style.addLayer(trafficPoiLayer)
+        let trafficIconSource = MLNShapeSource(identifier: Self.trafficIconSourceId, shape: nil, options: nil)
+        style.addSource(trafficIconSource)
+        let trafficIconLayer = MLNSymbolStyleLayer(identifier: Self.trafficIconLayerId, source: trafficIconSource)
+        // Ohne Überlappen: auf langen Autobahnen gibt es Dutzende Baustellen — die Linien bleiben ja sichtbar.
+        trafficIconLayer.minimumZoomLevel = 8
+        trafficIconLayer.iconImageName = NSExpression(forKeyPath: "icon")
+        trafficIconLayer.iconScale = NSExpression(forConstantValue: 0.85)
+        style.addLayer(trafficIconLayer)
 
         // Geparktes Auto.
         style.setImage(Self.renderParkedCar(), forName: Self.parkedIcon)
@@ -732,6 +790,52 @@ final class MapController: NSObject, MLNMapViewDelegate, UIGestureRecognizerDele
         source.shape = MLNShapeCollectionFeature(shapes: features)
     }
 
+    /** Verkehrsmeldungen (Linie + Plakette); leer = ausblenden. */
+    func setTraffic(_ events: [TrafficEvent]) {
+        trafficEvents = events
+        guard let style,
+              let lineSource = style.source(withIdentifier: Self.trafficLineSourceId) as? MLNShapeSource,
+              let iconSource = style.source(withIdentifier: Self.trafficIconSourceId) as? MLNShapeSource else { return }
+        var lines: [MLNPolylineFeature] = []
+        var icons: [MLNPointFeature] = []
+        for event in events {
+            if event.line.count >= 2 {
+                var coords = event.line.map(\.coordinate)
+                let line = MLNPolylineFeature(coordinates: &coords, count: UInt(coords.count))
+                line.attributes = ["tgroup": event.kind.mapGroup, "tid": event.id]
+                lines.append(line)
+            }
+            let icon = trafficIcon(symbol: event.kind.symbol, hex: event.kind.colorHex, style: style)
+            let feature = MLNPointFeature()
+            feature.coordinate = event.point.coordinate
+            feature.attributes = ["icon": icon, "tid": event.id]
+            icons.append(feature)
+        }
+        lineSource.shape = MLNShapeCollectionFeature(shapes: lines)
+        iconSource.shape = MLNShapeCollectionFeature(shapes: icons)
+    }
+
+    /** Ladesäulen und Rast-/Lkw-Parkplätze an der Autobahn; leer = ausblenden. */
+    func setTrafficPois(_ pois: [AutobahnPoi]) {
+        trafficPois = pois
+        guard let style, let source = style.source(withIdentifier: Self.trafficPoiSourceId) as? MLNShapeSource else { return }
+        let features: [MLNPointFeature] = pois.map { poi -> MLNPointFeature in
+            let feature = MLNPointFeature()
+            feature.coordinate = poi.point.coordinate
+            feature.attributes = ["icon": trafficIcon(symbol: poi.symbol, hex: poi.colorHex, style: style), "tid": poi.id]
+            return feature
+        }
+        source.shape = MLNShapeCollectionFeature(shapes: features)
+    }
+
+    private func trafficIcon(symbol: String, hex: UInt32, style: MLNStyle) -> String {
+        let name = "traffic|\(symbol)|\(hex)"
+        if style.image(forName: name) == nil {
+            style.setImage(Self.renderFavorite(symbol: symbol, hex: hex), forName: name)
+        }
+        return name
+    }
+
     /** Symbol des geparkten Autos; nil = ausblenden. */
     func setParkedCar(_ point: LatLon?) {
         parkedCar = point
@@ -765,6 +869,8 @@ final class MapController: NSObject, MLNMapViewDelegate, UIGestureRecognizerDele
         setManeuverArrow(maneuverArrow)
         setParkedCar(parkedCar)
         setFavorites(favorites)
+        setTraffic(trafficEvents)
+        setTrafficPois(trafficPois)
         if let (position, heading) = drawnPuck ?? puck { drawPuck(position, heading: heading) }
     }
 

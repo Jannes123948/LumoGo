@@ -45,12 +45,19 @@ Beenden, Wie geht es weiter, Markieren).
 | Ausfahrts-Spurhinweis | `AppModel.updateExitHint`, `MotorwayInfo.exitHintSentence/exitIsOnLeft` |
 | Tempo-Toleranz nach Straßenart | `AppSettings.tolerance(limit:motorway:)`, `AppModel.updateSpeed` |
 | Pausen-Erinnerung | `AppModel.updateBreakReminder` (reine Fahrzeit, Stillstand >15 min setzt zurück) |
+| Verkehrslage (Autobahn GmbH) | `Network/AutobahnTraffic.swift` (`AutobahnClient`, `AutobahnParser`, `TrafficMatcher`, `TrafficDetour`), `Views/TrafficSheet.swift` (Zeile im Routen-Panel + Liste), `AppModel` „MARK: Verkehrslage“, Kartenebenen `setTraffic/setTrafficPois` in `MapController`, Seite `TrafficSettingsPage` (Navigation → Verkehrslage, 10 Einzelschalter `traffic*` in `AppSettings`) |
 | Einstellungen als Menüs | `Views/SettingsView.swift`: Navigation, Karte, Design & Farben, Suche & Orte sind Hubs mit Unterseiten. **Nur „Sprachausgabe“ und „Tempolimit“ sind noch einseitig.** |
 
 ## Bekannte Eigenheiten / Fallstricke
 - **OSRM-Demo-Server unterstützt kein `exclude=`** und liefert keine `classes`. „Meiden“ läuft deshalb über Valhalla
   (`valhalla1.openstreetmap.de`, nur Streckenverlauf) → Zwischenpunkte (≤ ~45, ≥ 3 km Abstand) → OSRM; danach
   werden die Zwischen-Etappen wieder zusammengeführt. Offline-Routing und GPX-Touren ignorieren „Meiden“.
+- **Verkehrslage:** API `https://verkehr.autobahn.de/o/autobahn/<A7>/services/{warning,closure,roadworks,electric_charging_station,parking_lorry}`,
+  ohne Schlüssel, nur deutsche Autobahnen. Webcams sind dort leer (nicht eingebaut). Autobahnen der Route kommen aus `OsrmStep.ref`.
+  Meldungen haben einen Verlauf in Fahrtrichtung; Gegenfahrbahn liegt nur 11–20 m neben der Route (eigene 0–11 m, gemessen A8) →
+  `TrafficMatcher` erkennt die Richtung über vorwärts laufende Projektionen, gesperrte Rampen zählen nur bei voller Überdeckung.
+  „Sperrung umfahren“ = Valhalla `exclude_polygons` (kleine 24-m-Quadrate) + dichtere OSRM-Zwischenpunkte (700 m) um die Sperrung.
+  Warnungen laufen als `HazardOnRoute` mit ID-Präfix `traffic-` (Anzeige ab 3 km, Ansage ≈ 1 min vorher).
 - `System-Python 3.9` hat TLS-Probleme → für HTTP-Tests `curl` benutzen.
 - Overpass-Hazard-Abfrage steckt in `SpeedLimitMap.load` (`includeHazards = hazardWarnings || speedCameraWarnings`).
 - `HazardDetector.project(... maxOffset:)`: Blitzer/Markierungen 40 m, sonst 20 m, Schulen 80 m.

@@ -52,7 +52,8 @@ enum RouteFetcher {
      */
     private static func getAvoidingRoute(_ points: [LatLon], avoid: RouteAvoidOptions, startBearing: Double? = nil) async throws -> RouteFetchResult {
         // Mit eigenem OpenRouteService-Schlüssel immer darüber, sonst Valhalla.
-        let orsKey = OpenRouteServiceClient.key
+        // Sperrflächen kann nur Valhalla — dann immer darüber.
+        let orsKey = avoid.excludePolygons.isEmpty ? OpenRouteServiceClient.key : ""
         let plan = orsKey.isEmpty
             ? try await ValhallaClient.plan(points, avoid: avoid)
             : try await OpenRouteServiceClient.plan(points, avoid: avoid, key: orsKey)
@@ -63,7 +64,7 @@ enum RouteFetcher {
         var expanded: [LatLon] = [points[0]]
         var groups: [Int] = []
         for (index, leg) in plan.legs.enumerated() {
-            let via = ValhallaClient.viaPoints(leg, spacing: spacing)
+            let via = ValhallaClient.viaPoints(leg, spacing: spacing, denseNear: avoid.excludePolygons.compactMap(\.first))
             expanded.append(contentsOf: via)
             expanded.append(points[index + 1])
             groups.append(via.count + 1)

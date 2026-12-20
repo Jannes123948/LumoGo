@@ -29,7 +29,7 @@ struct HeadUpView: View {
     private static let red = Color(red: 1, green: 0.3, blue: 0.3)
 
     private var warning: String? {
-        if let hazard = model.hazardAhead { return "\(hazard.kind.label) \(hazard.distanceText)" }
+        if let hazard = model.hazardAhead { return "\(hazard.kind.label) \(hazard.distanceText)" + (hazard.detail.map { " · \($0)" } ?? "") }
         if model.sunGlare { return L("Tief stehende Sonne") }
         return nil
     }

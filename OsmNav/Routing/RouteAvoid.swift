@@ -5,10 +5,12 @@ struct RouteAvoidOptions: Equatable {
     var tolls = false
     var motorways = false
     var ferries = false
+    /** Gesperrte Stellen (kleine Flächen, siehe `TrafficDetour`) — nur über Valhalla. */
+    var excludePolygons: [[LatLon]] = []
 
     static let none = RouteAvoidOptions()
 
-    var isActive: Bool { tolls || motorways || ferries }
+    var isActive: Bool { tolls || motorways || ferries || !excludePolygons.isEmpty }
 }
 
 /** Ergebnis einer Valhalla-Anfrage: Streckenverlauf je Etappe + was sich nicht vermeiden ließ. */
@@ -35,12 +37,16 @@ enum ValhallaClient {
         if avoid.tolls { costing["use_tolls"] = 0 }
         if avoid.motorways { costing["use_highways"] = 0 }
         if avoid.ferries { costing["use_ferry"] = 0 }
-        let body: [String: Any] = [
+        var body: [String: Any] = [
             "locations": points.map { ["lat": $0.latitude, "lon": $0.longitude] },
             "costing": "auto",
             "costing_options": ["auto": costing],
             "directions_type": "none"
         ]
+        if !avoid.excludePolygons.isEmpty {
+            // Ringe aus [lon, lat]; Valhalla meidet jede Straße, die eine Fläche schneidet.
+            body["exclude_polygons"] = avoid.excludePolygons.map { ring in ring.map { [$0.longitude, $0.latitude] } }
+        }
         var request = URLRequest(url: url)
         request.httpMethod = "POST"
         request.setValue("application/json", forHTTPHeaderField: "Content-Type")
@@ -90,7 +96,7 @@ enum ValhallaClient {
      * Zwischenpunkte entlang [path], etwa alle [spacing] Meter (nicht in den ersten/letzten
      * halben Abstand). Mehr Punkte = OSRM bleibt näher am Valhalla-Verlauf, aber mehr Etappen.
      */
-    static func viaPoints(_ path: [LatLon], spacing: Double) -> [LatLon] {
+    static func viaPoints(_ path: [LatLon], spacing: Double, denseNear: [LatLon] = []) -> [LatLon] {
         guard path.count > 2 else { return [] }
         var total = 0.0
         for i in 1..<path.count { total += GeoUtils.distanceMeters(path[i - 1], path[i]) }
@@ -100,7 +106,11 @@ enum ValhallaClient {
             let d = GeoUtils.distanceMeters(path[i - 1], path[i])
             sinceLast += d
             traveled += d
-            if sinceLast >= spacing, total - traveled > spacing * 0.5 {
+            // Um eine Sperrung herum dichter (alle 700 m), sonst nimmt OSRM zwischen zwei weit
+            // auseinanderliegenden Punkten wieder die gesperrte Autobahn.
+            let dense = denseNear.contains { GeoUtils.distanceMeters($0, path[i]) < 8000 }
+            let needed = dense ? min(spacing, 700) : spacing
+            if sinceLast >= needed, total - traveled > needed * 0.5 {
                 result.append(path[i])
                 sinceLast = 0
             }

@@ -1,7 +1,7 @@
 import SwiftUI
 
 enum ActiveSheet: String, Identifiable {
-    case settings, favorites, nearby, trips, offline, alongRoute, weather, parking, arrivalPlanner, markers, music
+    case settings, favorites, nearby, trips, offline, alongRoute, weather, parking, arrivalPlanner, markers, music, traffic
     var id: String { rawValue }
 }
 
@@ -89,8 +89,7 @@ struct ContentView: View {
                     navColumn(NavHudView(), width: width)
                 }
                 if miniPlayerShown, settings.musicButton {
-                    MiniPlayer(onOpen: { sheet = .music })
-                        .frame(maxWidth: .infinity)
+                    navColumn(MiniPlayer(onOpen: { sheet = .music }), width: width)
                         .transition(.move(edge: .top).combined(with: .opacity))
                 }
                 if weatherPillShown, settings.weatherButton {
@@ -289,6 +288,7 @@ struct ContentView: View {
             case .arrivalPlanner: ArrivalPlannerSheet()
             case .markers: MarkersSheet()
             case .music: MusicSheet()
+            case .traffic: TrafficSheet()
             }
         }
         .sheet(item: $model.poiSelection) { _ in

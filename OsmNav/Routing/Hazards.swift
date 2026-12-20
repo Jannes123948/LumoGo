@@ -3,6 +3,8 @@ import Foundation
 /** Art einer Gefahrenstelle auf der Route. */
 enum HazardKind: String, Equatable {
     case speedCamera, roadworks, levelCrossing, school, kindergarten, speedBump, animalCrossing, fallingRocks, slippery, curve, dangerousJunction, children, cyclists, generic
+    /** Verkehrsmeldungen der Autobahn GmbH (siehe `AutobahnTraffic.swift`). */
+    case trafficJam, slowTraffic, accident, trafficWarning, closure, rampClosure
 
     var label: String {
         switch self {
@@ -20,6 +22,12 @@ enum HazardKind: String, Equatable {
         case .children: return String(localized: "Kinder")
         case .cyclists: return String(localized: "Radfahrer")
         case .generic: return String(localized: "Gefahrenstelle")
+        case .trafficJam: return String(localized: "Stau")
+        case .slowTraffic: return String(localized: "Stockender Verkehr")
+        case .accident: return String(localized: "Unfall")
+        case .trafficWarning: return String(localized: "Verkehrsmeldung")
+        case .closure: return String(localized: "Sperrung")
+        case .rampClosure: return String(localized: "Auf-/Ausfahrt gesperrt")
         }
     }
 
@@ -36,6 +44,18 @@ enum HazardKind: String, Equatable {
         case .cyclists: return "bicycle"
         case .curve: return "arrow.turn.up.right"
         case .dangerousJunction, .generic: return "exclamationmark.triangle.fill"
+        case .trafficJam, .slowTraffic: return "car.2.fill"
+        case .accident: return "car.side.rear.and.collision.and.car.side.front"
+        case .trafficWarning: return "exclamationmark.triangle.fill"
+        case .closure, .rampClosure: return "nosign"
+        }
+    }
+
+    /** Meldung aus der Verkehrslage (früher anzeigen und ansagen als Gefahrenstellen am Straßenrand). */
+    var isTrafficReport: Bool {
+        switch self {
+        case .trafficJam, .slowTraffic, .accident, .trafficWarning, .closure, .rampClosure: return true
+        default: return false
         }
     }
 
@@ -83,6 +103,12 @@ struct HazardOnRoute: Equatable {
     let id: String
     let kind: HazardKind
     let along: Double
+    /** Zusatz („+18 min“) bei Verkehrsmeldungen. */
+    var detail: String? = nil
+    /** Verzögerung in Minuten (nur Verkehrsmeldungen) — für die Ansage. */
+    var delayMinutes: Int? = nil
+    /** Ausgedehnte Meldungen (Stau, Baustelle): Strecke bis zu ihrem Ende. */
+    var length: Double = 0
 }
 
 /** Anzeige unter der Navi-Leiste. */
@@ -90,6 +116,8 @@ struct HazardAhead: Equatable {
     let id: String
     let kind: HazardKind
     let distanceText: String
+    /** Zusatz („+18 min“, „3 km“) bei Verkehrsmeldungen. */
+    var detail: String? = nil
 }
 
 /**
@@ -159,6 +187,25 @@ enum HazardDetector {
             return "Caution, \(kind.label.lowercased()) in \(EnglishInstructions.spokenDistance(rounded))."
         }
         return "Achtung, \(kind.label) in \(AnnouncementPlanner.spokenDistance(rounded))."
+    }
+
+    /**
+     * „Achtung, Stau in 2 Kilometern, etwa 18 Minuten Verzögerung.“ — mit Länge, falls bekannt
+     * („Baustelle in 800 Metern auf 3 Kilometern“).
+     */
+    static func trafficSentence(_ kind: HazardKind, meters: Double, delayMinutes: Int?, length: Double) -> String {
+        let rounded = AnnouncementPlanner.roundForSpeech(meters)
+        let lengthKm = Int((length / 1000).rounded())
+        if AppLanguage.isEnglish {
+            var text = "Caution, \(kind.label.lowercased()) in \(EnglishInstructions.spokenDistance(rounded))"
+            if lengthKm >= 2 { text += ", for \(lengthKm) kilometers" }
+            if let delayMinutes, delayMinutes > 0 { text += ", about \(delayMinutes) minutes delay" }
+            return text + "."
+        }
+        var text = "Achtung, \(kind.label) in \(AnnouncementPlanner.spokenDistance(rounded))"
+        if lengthKm >= 2 { text += " auf \(lengthKm) Kilometern" }
+        if let delayMinutes, delayMinutes > 0 { text += ", etwa \(delayMinutes) Minuten Verzögerung" }
+        return text + "."
     }
 
     private static func angle(_ a: Double, _ b: Double) -> Double {

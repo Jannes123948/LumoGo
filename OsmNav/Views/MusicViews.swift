@@ -98,7 +98,8 @@ struct MiniPlayer: View {
         .padding(.leading, 7)
         .padding(.trailing, 8)
         .padding(.vertical, 4)
-        .frame(maxWidth: 380)
+        // Volle Breite wie Suchleiste und Navi-Leiste (vorher auf 380 pt begrenzt).
+        .frame(maxWidth: .infinity)
         .glassSurface(Capsule(), fallback: Color(.secondarySystemBackground), shadowRadius: 6)
         .onAppear { music.requestAccess { _ in } }
     }

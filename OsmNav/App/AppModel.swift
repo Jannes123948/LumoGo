@@ -139,6 +139,16 @@ final class AppModel: ObservableObject {
     private var curveHazards: [HazardOnRoute] = []
     private var announcedHazards = Set<String>()
 
+    // Verkehrslage (Autobahn GmbH)
+    /** Geladene Meldungen für die aktuelle Route (nil = keine/lädt/abgeschaltet). */
+    @Published private(set) var routeTraffic: RouteTraffic?
+    private var trafficTask: Task<Void, Never>?
+    private var trafficLoadStartedAt = Date.distantPast
+    /** Meldungen auf der Route als Warnungen (Navi-Leiste + Ansage). */
+    private var trafficHazards: [HazardOnRoute] = []
+    /** Gesperrte Stellen, um die herum geroutet wird (bleibt bis zum nächsten Ziel). */
+    private var detourPolygons: [[LatLon]] = []
+
     // Autobahn-Leiste
     @Published private(set) var motorwayAhead: [MotorwayAheadItem] = []
     private var motorwayPois: [MotorwayPoi] = []
@@ -225,6 +235,7 @@ final class AppModel: ObservableObject {
             Task { @MainActor in self?.onCompassHeading(heading) }
         }
         map.onFavoriteTap = { [weak self] id in self?.onFavoriteTap(id) }
+        map.onTrafficTap = { [weak self] id in self?.onTrafficTap(id) }
         NotificationCenter.default.addObserver(forName: FavoritesStore.changed, object: nil, queue: .main) { [weak self] _ in
             Task { @MainActor in self?.refreshFavoriteMarkers() }
         }
@@ -601,6 +612,8 @@ final class AppModel: ObservableObject {
     }
 
     private func resetRoute() {
+        clearTraffic()
+        detourPolygons = []
         lastRoute = nil
         elevationProfile = nil
         routeWeather = nil
@@ -632,7 +645,8 @@ final class AppModel: ObservableObject {
         let alternatives = request.points.count == 2 && activeTour == nil && settings.alternativeRoutes
         routeLoading = true
         let profile = settings.routingProfile
-        let avoid = activeTour == nil ? settings.avoidOptions : .none
+        var avoid = activeTour == nil ? settings.avoidOptions : .none
+        if activeTour == nil { avoid.excludePolygons = detourPolygons }
         // Gewohnte Strecke (gelernt): nur Auto, ein Ziel ohne Zwischenstopp, ohne „Meiden“.
         let habit: RouteHabit? = settings.learnRoutes && profile == .car && request.points.count == 2 && activeTour == nil && !avoid.isActive
             ? RouteHabitStore.best(start: request.points[0], destination: request.points[1]) : nil
@@ -699,6 +713,7 @@ final class AppModel: ObservableObject {
         updateElevationProfile(route)
         updateRouteWeather(route)
         updateFuelPrice()
+        loadTraffic(route)
     }
 
     // MARK: - Route offline sichern
@@ -1191,6 +1206,7 @@ final class AppModel: ObservableObject {
         routeHazards = []
         updateMarkerHazards(route)
         updateCurveHazards(route)
+        loadTraffic(route)
         guard !route.nodeLegs.isEmpty else { return }
         let routeId = route.id
         let includeHazards = settings.hazardWarnings || settings.speedCameraWarnings
@@ -1268,7 +1284,8 @@ final class AppModel: ObservableObject {
      * Kurven nur ab 50 km/h (in der Stadt sind enge Kurven normal), Schulen nur werktags tagsüber.
      */
     private func updateHazards(_ current: LatLon, _ tracker: RouteProgressTracker, speedMps: Double) {
-        guard settings.hazardWarnings || settings.curveWarnings || settings.speedCameraWarnings else {
+        refreshTrafficIfDue()
+        guard settings.hazardWarnings || settings.curveWarnings || settings.speedCameraWarnings || !trafficHazards.isEmpty else {
             if hazardAhead != nil { hazardAhead = nil }
             return
         }
@@ -1276,18 +1293,178 @@ final class AppModel: ObservableObject {
         let cameras = settings.speedCameraWarnings, others = settings.hazardWarnings
         let candidates = (routeHazards + markerHazards).filter { $0.kind == .speedCamera ? cameras : others }
             + (settings.curveWarnings && speedMps >= 13.9 ? curveHazards : [])
+            + trafficHazards
+        // Verkehrsmeldungen schon ab 3 km zeigen (Stau, Sperrung), Gefahrenstellen erst ab 400 m.
         let next = candidates
-            .filter { $0.along - traveled > 15 && $0.along - traveled <= 400 && $0.kind.isRelevant() }
+            .filter { $0.along - traveled > 15 && $0.along - traveled <= (Self.isTrafficHazard($0) ? 3000 : 400) && $0.kind.isRelevant() }
             .min { $0.along < $1.along }
         guard let next else {
             if hazardAhead != nil { hazardAhead = nil }
             return
         }
         let distance = next.along - traveled
-        let ahead = HazardAhead(id: next.id, kind: next.kind, distanceText: FormatUtils.formatDistance(distance))
+        let ahead = HazardAhead(id: next.id, kind: next.kind, distanceText: FormatUtils.formatDistance(distance), detail: next.detail)
         if hazardAhead != ahead { hazardAhead = ahead }
-        if distance <= max(150, speedMps * 8), distance >= 40, announcedHazards.insert(next.id).inserted {
+        if Self.isTrafficHazard(next) {
+            // Ansage ≈ 1 min vorher (mind. 1,5 km), damit noch Zeit für eine Ausfahrt bleibt.
+            if settings.trafficVoice, distance <= max(1500, speedMps * 60), distance >= 40, announcedHazards.insert(next.id).inserted {
+                say(HazardDetector.trafficSentence(next.kind, meters: distance, delayMinutes: next.delayMinutes, length: next.length))
+            }
+        } else if distance <= max(150, speedMps * 8), distance >= 40, announcedHazards.insert(next.id).inserted {
             say(HazardDetector.sentence(next.kind, meters: distance))
+        }
+    }
+
+    private static func isTrafficHazard(_ hazard: HazardOnRoute) -> Bool { hazard.id.hasPrefix("traffic-") }
+
+    // MARK: - Verkehrslage (Autobahn GmbH)
+
+    /** Welche Dienste die eingeschalteten Funktionen brauchen. */
+    private var trafficServices: Set<AutobahnClient.Service> {
+        var services: Set<AutobahnClient.Service> = []
+        let overview = settings.trafficOnMap || settings.trafficRoutePanel
+        if settings.trafficJams || settings.trafficDelayEta || overview { services.insert(.warning) }
+        if settings.trafficClosures || settings.trafficDetour || overview { services.insert(.closure) }
+        if settings.trafficRoadworks || overview { services.insert(.roadworks) }
+        if settings.trafficChargers { services.insert(.charger) }
+        if settings.trafficParking { services.insert(.parking) }
+        return services
+    }
+
+    /**
+     * Meldungen für die Autobahnen der Route laden und auf die Route legen (nur Auto, nur online).
+     * Schon geladen für diese Route → nur die Warnungen neu aufbauen.
+     */
+    private func loadTraffic(_ route: OsrmRoute, force: Bool = false) {
+        if !force, routeTraffic?.routeId == route.id {
+            applyTrafficToGuidance(route)
+            return
+        }
+        trafficTask?.cancel()
+        let services = trafficServices
+        let roads = AutobahnClient.roads(of: route)
+        guard settings.routingProfile == .car, !services.isEmpty, !roads.isEmpty else {
+            clearTraffic()
+            return
+        }
+        // Andere Route: alte Meldungen sofort weg (gehören zur vorherigen Linie).
+        if routeTraffic?.routeId != route.id {
+            routeTraffic = nil
+            trafficHazards = []
+        }
+        trafficLoadStartedAt = Date()
+        let line = route.geometry
+        let cumulative = cumulativeDistances(route)
+        trafficTask = Task {
+            let loaded = await AutobahnClient.shared.load(roads: roads, services: services)
+            let events = loaded.events
+            let onRoute = await Task.detached(priority: .utility) {
+                TrafficMatcher(line: line, cumulative: cumulative).matchAll(events)
+            }.value
+            guard !Task.isCancelled, lastRoute?.id == route.id else { return }
+            routeTraffic = RouteTraffic(routeId: route.id, events: events, onRoute: onRoute, pois: loaded.pois, loadedAt: Date())
+            applyTrafficToMap()
+            applyTrafficToGuidance(route)
+        }
+    }
+
+    /** Während der Navigation alle 5 Minuten neu laden (Staus ändern sich schnell). */
+    private func refreshTrafficIfDue() {
+        guard navigationActive, settings.trafficAnyEnabled, let route = lastRoute,
+              Date().timeIntervalSince(trafficLoadStartedAt) > 5 * 60 else { return }
+        loadTraffic(route, force: true)
+    }
+
+    private func clearTraffic() {
+        trafficTask?.cancel()
+        trafficTask = nil
+        routeTraffic = nil
+        trafficHazards = []
+        map.setTraffic([])
+        map.setTrafficPois([])
+    }
+
+    /** Linien/Plaketten und Ladesäulen/Parkplätze nach den Einstellungen zeigen. */
+    private func applyTrafficToMap() {
+        guard let traffic = routeTraffic, traffic.routeId == lastRoute?.id else {
+            map.setTraffic([])
+            map.setTrafficPois([])
+            return
+        }
+        map.setTraffic(settings.trafficOnMap ? traffic.events : [])
+        map.setTrafficPois(traffic.pois.filter { $0.kind == .charger ? settings.trafficChargers : settings.trafficParking })
+    }
+
+    private func trafficKindEnabled(_ kind: TrafficEventKind) -> Bool {
+        if kind.isTrafficFlow { return settings.trafficJams }
+        if kind.isClosure { return settings.trafficClosures }
+        return settings.trafficRoadworks
+    }
+
+    /** Meldungen auf der Route → Warnungen für die Navi-Leiste. */
+    private func applyTrafficToGuidance(_ route: OsrmRoute) {
+        guard let traffic = routeTraffic, traffic.routeId == route.id else {
+            trafficHazards = []
+            return
+        }
+        trafficHazards = traffic.onRoute.compactMap { item -> HazardOnRoute? in
+            guard trafficKindEnabled(item.event.kind) else { return nil }
+            let length = max(0, item.alongEnd - item.along)
+            var detail = item.event.shortDetail
+            if detail == nil, length >= 1000 { detail = FormatUtils.formatDistance(length) }
+            return HazardOnRoute(id: "traffic-\(item.id)", kind: item.event.kind.hazardKind, along: item.along,
+                                 detail: detail, delayMinutes: item.event.delayMinutes, length: length)
+        }
+    }
+
+    /** Einstellungen der Verkehrslage geändert → neu laden bzw. Anzeige anpassen. */
+    func trafficSettingsChanged() {
+        guard let route = lastRoute else { return }
+        loadTraffic(route, force: true)
+        applyTrafficToMap()
+    }
+
+    /** Gemeldete Verzögerung, die noch vor einem liegt (anteilig, wenn man schon im Stau steht). */
+    private func trafficDelaySeconds(_ current: LatLon, _ tracker: RouteProgressTracker) -> Double {
+        guard settings.trafficDelayEta, let traffic = routeTraffic, traffic.routeId == lastRoute?.id else { return 0 }
+        let traveled = tracker.traveled(current)
+        var total = 0.0
+        for item in traffic.onRoute where item.event.kind.isTrafficFlow {
+            guard let minutes = item.event.delayMinutes, item.alongEnd > traveled else { continue }
+            let span = item.alongEnd - item.along
+            let fraction = item.along >= traveled || span <= 0 ? 1 : (item.alongEnd - traveled) / span
+            total += Double(minutes) * 60 * fraction
+        }
+        return total
+    }
+
+    /** Vollsperrungen auf der aktuellen Route (für „Sperrung umfahren“). */
+    var closuresOnRoute: [TrafficOnRoute] {
+        guard let traffic = routeTraffic, traffic.routeId == lastRoute?.id else { return [] }
+        return traffic.onRoute.filter { $0.event.kind == .closure }
+    }
+
+    /** Route um die Vollsperrungen herum neu berechnen (Valhalla mit Sperrflächen). */
+    func detourClosures() {
+        let closures = closuresOnRoute.map(\.event)
+        guard !closures.isEmpty else { return }
+        detourPolygons += TrafficDetour.polygons(for: closures)
+        if navigationActive, let tracker, let raw = lastLocation.map({ LatLon($0.coordinate) }) {
+            reroute(from: raw, legIndex: tracker.currentLegIndex())
+        } else {
+            calculateRoute(afterSuccess: { [weak self] in
+                self?.showToast(String(localized: "Route um die Sperrung berechnet."))
+            })
+        }
+    }
+
+    /** Tipp auf eine Meldung/Ladesäule/Parkplatz auf der Karte: Details anzeigen. */
+    private func onTrafficTap(_ id: String) {
+        guard let traffic = routeTraffic else { return }
+        if let event = traffic.events.first(where: { $0.id == id }) {
+            alertMessage = "\(event.kind.label): \(event.title)\n\n\(event.fullText)"
+        } else if let poi = traffic.pois.first(where: { $0.id == id }) {
+            alertMessage = "\(poi.title)\n\n\(poi.fullText)"
         }
     }
 
@@ -1550,7 +1727,8 @@ final class AppModel: ObservableObject {
         reroutingInProgress = true
         if announce { say(String(localized: "Route wird neu berechnet."), interrupt: true, clips: ["msg.reroute"]) }
         let profile = settings.routingProfile
-        let avoid = activeTour == nil ? settings.avoidOptions : .none
+        var avoid = activeTour == nil ? settings.avoidOptions : .none
+        if activeTour == nil { avoid.excludePolygons = detourPolygons }
         // Ohne erlaubte Kehrtwende: die neue Route beginnt in Fahrtrichtung (nur bei verlässlichem GPS-Kurs
         // und echter Fahrt — im Stand/bei einem Halt-Einfügen gilt keine Richtung).
         let bearing: Double? = !settings.rerouteUTurn && announce ? lastLocation.flatMap { BearingFilter.isReliable($0) ? $0.course : nil } : nil
@@ -1581,7 +1759,7 @@ final class AppModel: ObservableObject {
 
     private func updateHud(_ current: LatLon, _ tracker: RouteProgressTracker) {
         let remainingDistance = tracker.remainingDistance(current)
-        let remainingDuration = tracker.remainingDuration(current)
+        let remainingDuration = tracker.remainingDuration(current) + trafficDelaySeconds(current, tracker)
         // Das gerade angesagte Manöver bleibt sichtbar, bis man es durchfahren hat.
         let (next, distanceToNext) = tracker.displayedManeuver(current)
         let arrival = Date().addingTimeInterval(remainingDuration)
@@ -1829,6 +2007,8 @@ final class AppModel: ObservableObject {
 
     func openWeather() { requestedSheet = .some(.weather) }
 
+    func openTraffic() { requestedSheet = .some(.traffic) }
+
     /** Für das Wetter-Blatt: Strecke, die noch vor einem liegt, + Fahrzeit dafür; nil = keine Route. */
     func weatherRoute() -> (line: [LatLon], duration: Double)? {
         if navigationActive, let tracker, let position = lastDisplayPosition {
@@ -2030,7 +2210,7 @@ final class AppModel: ObservableObject {
     func navigationStatusSentence() -> String? {
         guard navigationActive, let tracker, let position = lastDisplayPosition else { return nil }
         let distance = FormatUtils.formatDistance(tracker.remainingDistance(position))
-        let duration = FormatUtils.formatDuration(tracker.remainingDuration(position))
+        let duration = FormatUtils.formatDuration(tracker.remainingDuration(position) + trafficDelaySeconds(position, tracker))
         let destination = waypoints.last.map { $0.label.components(separatedBy: ",").first ?? $0.label } ?? String(localized: "Ziel")
         return String(localized: "Ankunft in \(destination) um \(hud.etaText) – noch \(distance), etwa \(duration).")
     }

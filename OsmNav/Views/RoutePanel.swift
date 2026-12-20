@@ -75,6 +75,10 @@ struct RoutePanel: View {
                 RouteWeatherRow(weather: weather)
             }
 
+            if settings.trafficRoutePanel, let traffic = model.routeTraffic, traffic.routeId == model.lastRoute?.id {
+                RouteTrafficRow(traffic: traffic) { model.openTraffic() }
+            }
+
             if model.lastRoute != nil {
                 HStack(spacing: 8) {
                     Button {

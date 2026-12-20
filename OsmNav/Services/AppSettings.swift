@@ -378,6 +378,34 @@ final class AppSettings: ObservableObject {
     }
     /** Scharfe Kurven (aus der Routenlinie) außerorts ansagen. */
     @Published var curveWarnings: Bool { didSet { defaults.set(curveWarnings, forKey: "curve_warnings") } }
+    // Verkehrslage (Autobahn GmbH, nur deutsche Autobahnen)
+    /** Stau, stockender Verkehr, Unfall auf der Route: Hinweis in der Navi-Leiste. */
+    @Published var trafficJams: Bool { didSet { defaults.set(trafficJams, forKey: "traffic_jams") } }
+    /** Vollsperrungen und gesperrte Ausfahrten auf der Route. */
+    @Published var trafficClosures: Bool { didSet { defaults.set(trafficClosures, forKey: "traffic_closures") } }
+    /** Baustellen auf der Route (aktuell gültige). */
+    @Published var trafficRoadworks: Bool { didSet { defaults.set(trafficRoadworks, forKey: "traffic_roadworks") } }
+    /** Verkehrsmeldungen auch ansagen (sonst nur anzeigen). */
+    @Published var trafficVoice: Bool { didSet { defaults.set(trafficVoice, forKey: "traffic_voice") } }
+    /** Gemeldeten Reisezeitverlust in die Ankunftszeit einrechnen. */
+    @Published var trafficDelayEta: Bool { didSet { defaults.set(trafficDelayEta, forKey: "traffic_delay_eta") } }
+    /** Meldungen als farbige Linien auf der Karte. */
+    @Published var trafficOnMap: Bool { didSet { defaults.set(trafficOnMap, forKey: "traffic_on_map") } }
+    /** Verkehrslage im Routen-Panel vor dem Start (mit Liste). */
+    @Published var trafficRoutePanel: Bool { didSet { defaults.set(trafficRoutePanel, forKey: "traffic_route_panel") } }
+    /** „Sperrung umfahren“ anbieten, wenn eine Vollsperrung auf der Route liegt. */
+    @Published var trafficDetour: Bool { didSet { defaults.set(trafficDetour, forKey: "traffic_detour") } }
+    /** Ladesäulen an der Autobahn auf der Karte. */
+    @Published var trafficChargers: Bool { didSet { defaults.set(trafficChargers, forKey: "traffic_chargers") } }
+    /** Rast- und Lkw-Parkplätze an der Autobahn auf der Karte. */
+    @Published var trafficParking: Bool { didSet { defaults.set(trafficParking, forKey: "traffic_parking") } }
+
+    /** Irgendeine Funktion der Verkehrslage braucht Daten. */
+    var trafficAnyEnabled: Bool {
+        trafficJams || trafficClosures || trafficRoadworks || trafficDelayEta || trafficOnMap || trafficRoutePanel
+            || trafficDetour || trafficChargers || trafficParking
+    }
+
     /** Hinweis + Ansage, wenn tief stehende Sonne von vorn blendet. */
     @Published var sunGlareWarning: Bool { didSet { defaults.set(sunGlareWarning, forKey: "sun_glare_warning") } }
     /** „Route offline sichern“ im Routen-Panel (Korridor-Paket entlang der Route). */
@@ -508,6 +536,16 @@ final class AppSettings: ObservableObject {
         speedToleranceMotorway = defaults.object(forKey: "speed_tol_motorway") as? Int ?? 8
         curveWarnings = defaults.object(forKey: "curve_warnings") as? Bool ?? true
         sunGlareWarning = defaults.object(forKey: "sun_glare_warning") as? Bool ?? true
+        trafficJams = defaults.object(forKey: "traffic_jams") as? Bool ?? true
+        trafficClosures = defaults.object(forKey: "traffic_closures") as? Bool ?? true
+        trafficRoadworks = defaults.object(forKey: "traffic_roadworks") as? Bool ?? true
+        trafficVoice = defaults.object(forKey: "traffic_voice") as? Bool ?? true
+        trafficDelayEta = defaults.object(forKey: "traffic_delay_eta") as? Bool ?? true
+        trafficOnMap = defaults.object(forKey: "traffic_on_map") as? Bool ?? true
+        trafficRoutePanel = defaults.object(forKey: "traffic_route_panel") as? Bool ?? true
+        trafficDetour = defaults.object(forKey: "traffic_detour") as? Bool ?? true
+        trafficChargers = defaults.bool(forKey: "traffic_chargers")
+        trafficParking = defaults.bool(forKey: "traffic_parking")
         calendarTrips = defaults.object(forKey: "calendar_trips") as? Bool ?? true
         departureBuffer = defaults.object(forKey: "departure_buffer") as? Int ?? 10
         fuelConsumption = defaults.object(forKey: "fuel_consumption") as? Double ?? 6.5
@@ -650,6 +688,16 @@ final class AppSettings: ObservableObject {
         speedToleranceMotorway = 8
         curveWarnings = true
         sunGlareWarning = true
+        trafficJams = true
+        trafficClosures = true
+        trafficRoadworks = true
+        trafficVoice = true
+        trafficDelayEta = true
+        trafficOnMap = true
+        trafficRoutePanel = true
+        trafficDetour = true
+        trafficChargers = false
+        trafficParking = false
         calendarTrips = true
         departureBuffer = 10
         fuelConsumption = 6.5

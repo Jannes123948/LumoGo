@@ -83,7 +83,17 @@ struct HazardPill: View {
             Text(hazard.distanceText)
                 .font(.system(size: settings.largeHud ? 18 : 16, weight: .semibold))
                 .monospacedDigit()
+            if let detail = hazard.detail {
+                Text(detail)
+                    .font(.system(size: settings.largeHud ? 16 : 14, weight: .bold))
+                    .monospacedDigit()
+                    .padding(.horizontal, 6)
+                    .padding(.vertical, 2)
+                    .background(Color.black.opacity(0.12), in: Capsule())
+            }
         }
+        .lineLimit(1)
+        .minimumScaleFactor(0.8)
         .foregroundStyle(.black)
         .padding(.leading, 6)
         .padding(.trailing, 14)

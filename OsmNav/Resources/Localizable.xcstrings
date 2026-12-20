@@ -801,6 +801,22 @@
         }
       }
     },
+    "+%lld min": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "+%lld min"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "+%lld min"
+          }
+        }
+      }
+    },
     "1 Paket": {
       "localizations": {
         "de": {
@@ -2049,6 +2065,22 @@
         }
       }
     },
+    "Auf deiner Route": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Auf deiner Route"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "On your route"
+          }
+        }
+      }
+    },
     "Auf der Autobahn stehen unten rechts die nächsten Rastanlagen und Parkplätze mit Entfernung und Symbolen für Tankstelle, Ladesäule, Restaurant, Café und WC (OpenStreetMap, nur online berechnete Auto-Routen). Die Autobahn-Leiste oben zeigt dann nur Ausfahrten und Kreuze.": {
       "localizations": {
         "de": {
@@ -2157,6 +2189,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "On the rest of the way"
+          }
+        }
+      }
+    },
+    "Auf-/Ausfahrt gesperrt": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Auf-/Ausfahrt gesperrt"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ramp closed"
           }
         }
       }
@@ -2397,6 +2445,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Motorways"
+          }
+        }
+      }
+    },
+    "Autobahn frei – keine Meldungen": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Autobahn frei – keine Meldungen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Motorway clear – no reports"
           }
         }
       }
@@ -2705,6 +2769,38 @@
         }
       }
     },
+    "Baustellen": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Baustellen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Roadworks"
+          }
+        }
+      }
+    },
+    "Baustellen: %lld": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Baustellen: %lld"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Roadworks: %lld"
+          }
+        }
+      }
+    },
     "Bearbeiten": {
       "localizations": {
         "de": {
@@ -2781,6 +2877,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Custom …"
+          }
+        }
+      }
+    },
+    "Berechnet die Route neu, sodass sie die gesperrten Abschnitte meidet. Dafür wird der Streckenverlauf von Valhalla (FOSSGIS) genutzt.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Berechnet die Route neu, sodass sie die gesperrten Abschnitte meidet. Dafür wird der Streckenverlauf von Valhalla (FOSSGIS) genutzt."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Recalculates the route so that it avoids the closed sections. The route shape comes from Valhalla (FOSSGIS)."
           }
         }
       }
@@ -4529,6 +4641,22 @@
         }
       }
     },
+    "Etwa +%lld min durch Staus": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Etwa +%lld min durch Staus"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "About +%lld min due to jams"
+          }
+        }
+      }
+    },
     "Exportieren": {
       "localizations": {
         "de": {
@@ -4865,18 +4993,18 @@
         }
       }
     },
-    "Favoriten, Suchverlauf, Fahrtenbuch und Offline-Karten bleiben erhalten.\n\nKartendaten © OpenStreetMap-Mitwirkende · Kacheln: OpenFreeMap · Routing: OSRM · Meiden: © openrouteservice.org by HeiGIT, Valhalla (FOSSGIS) · Suche: Photon, Nominatim, Overpass · Wetter: Open-Meteo": {
+    "Favoriten, Suchverlauf, Fahrtenbuch und Offline-Karten bleiben erhalten.\n\nKartendaten © OpenStreetMap-Mitwirkende · Kacheln: OpenFreeMap · Routing: OSRM · Meiden: © openrouteservice.org by HeiGIT, Valhalla (FOSSGIS) · Suche: Photon, Nominatim, Overpass · Wetter: Open-Meteo · Verkehr: Autobahn GmbH des Bundes": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Favoriten, Suchverlauf, Fahrtenbuch und Offline-Karten bleiben erhalten.\n\nKartendaten © OpenStreetMap-Mitwirkende · Kacheln: OpenFreeMap · Routing: OSRM · Meiden: © openrouteservice.org by HeiGIT, Valhalla (FOSSGIS) · Suche: Photon, Nominatim, Overpass · Wetter: Open-Meteo"
+            "value": "Favoriten, Suchverlauf, Fahrtenbuch und Offline-Karten bleiben erhalten.\n\nKartendaten © OpenStreetMap-Mitwirkende · Kacheln: OpenFreeMap · Routing: OSRM · Meiden: © openrouteservice.org by HeiGIT, Valhalla (FOSSGIS) · Suche: Photon, Nominatim, Overpass · Wetter: Open-Meteo · Verkehr: Autobahn GmbH des Bundes"
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Favourites, search history, trip log and offline maps are kept.\n\nMap data © OpenStreetMap contributors · Tiles: OpenFreeMap · Routing: OSRM · Avoiding: © openrouteservice.org by HeiGIT, Valhalla (FOSSGIS) · Search: Photon, Nominatim, Overpass · Weather: Open-Meteo"
+            "value": "Favourites, search history, trip log and offline maps are kept.\n\nMap data © OpenStreetMap contributors · Tiles: OpenFreeMap · Routing: OSRM · Avoiding: © openrouteservice.org by HeiGIT, Valhalla (FOSSGIS) · Search: Photon, Nominatim, Overpass · Weather: Open-Meteo · Traffic: Autobahn GmbH des Bundes"
           }
         }
       }
@@ -7026,6 +7154,22 @@
         }
       }
     },
+    "Keine Meldungen auf den Autobahnen deiner Route.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Keine Meldungen auf den Autobahnen deiner Route."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No reports on the motorways of your route."
+          }
+        }
+      }
+    },
     "Keine Musik": {
       "localizations": {
         "de": {
@@ -7586,6 +7730,22 @@
         }
       }
     },
+    "Ladesäulen an der Autobahn": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ladesäulen an der Autobahn"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Motorway charging stations"
+          }
+        }
+      }
+    },
     "Landstraße": {
       "localizations": {
         "de": {
@@ -7694,6 +7854,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Start a song in the Music app or pick an album below"
+          }
+        }
+      }
+    },
+    "Liegt eine Meldung auf deiner Route, erscheint etwa 3 km vorher ein Hinweis in der Navi-Leiste, bei Staus mit dem gemeldeten Zeitverlust. Die Ansage kommt etwa eine Minute vorher. Gilt nur in der Fahrtrichtung, in der du unterwegs bist.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Liegt eine Meldung auf deiner Route, erscheint etwa 3 km vorher ein Hinweis in der Navi-Leiste, bei Staus mit dem gemeldeten Zeitverlust. Die Ansage kommt etwa eine Minute vorher. Gilt nur in der Fahrtrichtung, in der du unterwegs bist."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "If a report lies on your route, a notice appears in the navigation bar about 3 km ahead, for jams with the reported delay. The announcement comes about one minute ahead. Only applies to the direction you are travelling in."
           }
         }
       }
@@ -8190,6 +8366,38 @@
           "stringUnit": {
             "state": "translated",
             "value": "Messages"
+          }
+        }
+      }
+    },
+    "Meldungen ansagen": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Meldungen ansagen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Announce reports"
+          }
+        }
+      }
+    },
+    "Meldungen auf der Karte": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Meldungen auf der Karte"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reports on the map"
           }
         }
       }
@@ -10548,6 +10756,22 @@
         }
       }
     },
+    "Rast- und Lkw-Parkplätze": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rast- und Lkw-Parkplätze"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rest areas & truck parking"
+          }
+        }
+      }
+    },
     "Rastanlage": {
       "localizations": {
         "de": {
@@ -10896,6 +11120,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Save route"
+          }
+        }
+      }
+    },
+    "Route um die Sperrung berechnet.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Route um die Sperrung berechnet."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Route calculated around the closure."
           }
         }
       }
@@ -11780,6 +12020,70 @@
         }
       }
     },
+    "Sperrung": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sperrung"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Closure"
+          }
+        }
+      }
+    },
+    "Sperrung umfahren": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sperrung umfahren"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Avoid closure"
+          }
+        }
+      }
+    },
+    "Sperrungen": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sperrungen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Closures"
+          }
+        }
+      }
+    },
+    "Sperrungen: %lld": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sperrungen: %lld"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Closures: %lld"
+          }
+        }
+      }
+    },
     "Spielplatz": {
       "localizations": {
         "de": {
@@ -12100,6 +12404,22 @@
         }
       }
     },
+    "Stand %@ · Daten: Autobahn GmbH des Bundes. Antippen zeigt die ganze Meldung.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stand %@ · Daten: Autobahn GmbH des Bundes. Antippen zeigt die ganze Meldung."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "As of %@ · Data: Autobahn GmbH des Bundes. Tap to see the full report."
+          }
+        }
+      }
+    },
     "Standard": {
       "localizations": {
         "de": {
@@ -12292,6 +12612,54 @@
         }
       }
     },
+    "Stau": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stau"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Traffic jam"
+          }
+        }
+      }
+    },
+    "Stau & Unfälle": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stau & Unfälle"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jams & accidents"
+          }
+        }
+      }
+    },
+    "Staus: %lld": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Staus: %lld"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jams: %lld"
+          }
+        }
+      }
+    },
     "Steht die Sonne tief (unter 15°) in Fahrtrichtung, erscheint ein Hinweis, und eine Ansage warnt (höchstens alle 20 Minuten). Berechnet aus Uhrzeit, Ort und Routenverlauf, geht auch offline; meldet das Routen-Wetter bedeckten Himmel oder Regen, kommt keine Warnung.": {
       "localizations": {
         "de": {
@@ -12336,6 +12704,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Voice"
+          }
+        }
+      }
+    },
+    "Stockender Verkehr": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stockender Verkehr"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Slow traffic"
           }
         }
       }
@@ -13476,6 +13860,22 @@
         }
       }
     },
+    "Unfall": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Unfall"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Accident"
+          }
+        }
+      }
+    },
     "Universität": {
       "localizations": {
         "de": {
@@ -13604,6 +14004,86 @@
         }
       }
     },
+    "Verkehrslage": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Verkehrslage"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Traffic"
+          }
+        }
+      }
+    },
+    "Verkehrslage Autobahn · %@": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Verkehrslage Autobahn · %@"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Motorway traffic · %@"
+          }
+        }
+      }
+    },
+    "Verkehrslage vor dem Start": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Verkehrslage vor dem Start"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Traffic before departure"
+          }
+        }
+      }
+    },
+    "Verkehrslage wird geladen …": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Verkehrslage wird geladen …"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Loading traffic …"
+          }
+        }
+      }
+    },
+    "Verkehrsmeldung": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Verkehrsmeldung"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Traffic report"
+          }
+        }
+      }
+    },
     "Version %@": {
       "localizations": {
         "de": {
@@ -13616,6 +14096,38 @@
           "stringUnit": {
             "state": "translated",
             "value": "Version %@"
+          }
+        }
+      }
+    },
+    "Verzögerung in Ankunftszeit": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Verzögerung in Ankunftszeit"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Delay in arrival time"
+          }
+        }
+      }
+    },
+    "Verzögerung: Der gemeldete Reisezeitverlust der Staus vor dir wird auf die Ankunftszeit aufgeschlagen. Verkehrslage vor dem Start: Im Routen-Panel steht, wie viele Staus, Sperrungen und Baustellen auf der Route liegen; antippen zeigt die Liste. Sperrung umfahren: Liegt eine Vollsperrung auf der Route, kann die Route darum herum neu berechnet werden.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Verzögerung: Der gemeldete Reisezeitverlust der Staus vor dir wird auf die Ankunftszeit aufgeschlagen. Verkehrslage vor dem Start: Im Routen-Panel steht, wie viele Staus, Sperrungen und Baustellen auf der Route liegen; antippen zeigt die Liste. Sperrung umfahren: Liegt eine Vollsperrung auf der Route, kann die Route darum herum neu berechnet werden."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Delay: the reported time loss of the jams ahead of you is added to the arrival time. Traffic before departure: the route panel shows how many jams, closures and roadworks lie on the route; tap to see the list. Avoid closure: if a full closure lies on the route, the route can be recalculated around it."
           }
         }
       }
@@ -13648,6 +14160,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Full-screen navigation like Apple Maps: black screen with a large arrow, distance, street and speed, dimmed; it brightens shortly before a turn. Appears when you don't tap anything for a while during navigation, and after unlocking. Tap to return to the map."
+          }
+        }
+      }
+    },
+    "Vollsperrung auf der Route": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vollsperrung auf der Route"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Full closure on the route"
           }
         }
       }
@@ -14224,6 +14752,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Dentist"
+          }
+        }
+      }
+    },
+    "Zeigt Staus (rot), stockenden Verkehr (orange), Sperrungen (dunkelrot) und Baustellen (gestrichelt) auf den Autobahnen deiner Route, in beiden Richtungen. Antippen zeigt die Meldung.\n\nDaten: Autobahn GmbH des Bundes (verkehr.autobahn.de), kostenlos und ohne Anmeldung. Nur deutsche Autobahnen, nur mit Profil Auto und Internet. Es gibt keine Live-Geschwindigkeit auf allen Straßen; die Route selbst wird weiterhin ohne Verkehr berechnet. Während der Fahrt wird alle 5 Minuten aktualisiert.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zeigt Staus (rot), stockenden Verkehr (orange), Sperrungen (dunkelrot) und Baustellen (gestrichelt) auf den Autobahnen deiner Route, in beiden Richtungen. Antippen zeigt die Meldung.\n\nDaten: Autobahn GmbH des Bundes (verkehr.autobahn.de), kostenlos und ohne Anmeldung. Nur deutsche Autobahnen, nur mit Profil Auto und Internet. Es gibt keine Live-Geschwindigkeit auf allen Straßen; die Route selbst wird weiterhin ohne Verkehr berechnet. Während der Fahrt wird alle 5 Minuten aktualisiert."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Shows jams (red), slow traffic (orange), closures (dark red) and roadworks (dashed) on the motorways of your route, in both directions. Tap to see the report.\n\nData: Autobahn GmbH des Bundes (verkehr.autobahn.de), free and without sign-up. German motorways only, only with the car profile and internet. There is no live speed on all roads; the route itself is still calculated without traffic. Updated every 5 minutes while driving."
           }
         }
       }
@@ -14837,6 +15381,22 @@
         }
       }
     },
+    "km %lld": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "km %lld"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "km %lld"
+          }
+        }
+      }
+    },
     "km/h": {
       "localizations": {
         "de": {
@@ -15221,6 +15781,22 @@
         }
       }
     },
+    "Ø %lld km/h": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ø %lld km/h"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Avg. %lld km/h"
+          }
+        }
+      }
+    },
     "Ø Geschwindigkeit": {
       "localizations": {
         "de": {
@@ -15553,6 +16129,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "“Save route offline”"
+          }
+        }
+      }
+    },
+    "„Sperrung umfahren“ anbieten": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "„Sperrung umfahren“ anbieten"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Offer “Avoid closure”"
           }
         }
       }
