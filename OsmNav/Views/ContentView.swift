@@ -102,6 +102,10 @@ struct ContentView: View {
                         HazardPill(hazard: hazard)
                             .transition(.opacity)
                     }
+                    if let offer = model.jamDetourOffer {
+                        navColumn(JamDetourBanner(offer: offer), width: width)
+                            .transition(.move(edge: .top).combined(with: .opacity))
+                    }
                     if model.sunGlare {
                         SunGlarePill()
                             .transition(.opacity)

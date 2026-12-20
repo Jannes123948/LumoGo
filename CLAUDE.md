@@ -29,8 +29,11 @@ Katalog `OsmNav/Resources/Localizable.xcstrings` (de = Schlüssel, en = Überset
 `~/Library/Developer/Xcode/DerivedData/OsmNav-*/Build/Intermediates.noindex/OsmNav.build/Debug-iphonesimulator/…`
 auslesen und fehlende Schlüssel direkt per Skript in den Katalog schreiben (Format: `localizations.de/en.stringUnit`).
 Interpolationen heißen `%@` / `%lld`. Siri-Sätze: `OsmNav/Resources/en.lproj/AppShortcuts.strings`
-(max. **10** AppShortcuts pro App – aktuell 10 belegt: Home, Favorit, Tanken, Suche, Ankunft, Auto, Zum Auto,
-Beenden, Wie geht es weiter, Markieren).
+(max. **10** AppShortcuts pro App – alle 10 belegt: Home, Favorit, Tanken, Suche, Ankunft, Auto, Zum Auto, Markieren,
+**Befehl** (`QuickCommandIntent`, läuft ohne App-Öffnen) und **Öffnen** (`OpenCommandIntent`)). **Neue Sprachbefehle NICHT als
+eigenen AppShortcut anlegen**, sondern als weiteren Fall in `QuickCommand` bzw. `OpenCommand` (AppEnum-Parameter → Siri erzeugt je
+Fall einen Satz, z. B. „LumoGo Stau umfahren“) + englischen Anzeigenamen im Katalog. „Navigation beenden“/„Wie geht es weiter“
+sind dort aufgegangen (die alten Intents gibt es noch für die Kurzbefehle-App).
 **Ändert sich ein langer Footer-Text, ändert sich sein Schlüssel** → neue Übersetzung nötig, alten Eintrag löschen.
 
 ## In dieser Arbeitsphase gebaut (alle kompilieren)
@@ -46,6 +49,9 @@ Beenden, Wie geht es weiter, Markieren).
 | Tempo-Toleranz nach Straßenart | `AppSettings.tolerance(limit:motorway:)`, `AppModel.updateSpeed` |
 | Pausen-Erinnerung | `AppModel.updateBreakReminder` (reine Fahrzeit, Stillstand >15 min setzt zurück) |
 | Verkehrslage (Autobahn GmbH) | `Network/AutobahnTraffic.swift` (`AutobahnClient`, `AutobahnParser`, `TrafficMatcher`, `TrafficDetour`), `Views/TrafficSheet.swift` (Zeile im Routen-Panel + Liste), `AppModel` „MARK: Verkehrslage“, Kartenebenen `setTraffic/setTrafficPois` in `MapController`, Seite `TrafficSettingsPage` (Navigation → Verkehrslage, 10 Einzelschalter `traffic*` in `AppSettings`) |
+| Stau-Umfahrung während der Fahrt | `AppModel.checkJamDetour` (nach jedem Laden der Verkehrslage; Valhalla-Sperrflächen auf dem Stau, Vergleich mit Restzeit + Verzögerung), `JamDetourBanner` (`MotorwayBar.swift`), `installRerouted` (gemeinsam mit `reroute`) |
+| Zurück zum Start | `ReturnTripStore`/`ReturnTripStart` (`Routing/StopOptimizer.swift`), `AppModel.rememberTripStart/startReturnTrip`, `ReturnTripChip` (`SearchPanel.swift`) |
+| Reihenfolge optimieren | `StopOptimizer` (OSRM `trip` mit `source=first&destination=last`, offline nächster Nachbar + 2-opt), Knopf in `WaypointsCard`; Umsortieren berechnet neu (`recalcAfterReorder`) |
 | Einstellungen als Menüs | `Views/SettingsView.swift`: Navigation, Karte, Design & Farben, Suche & Orte sind Hubs mit Unterseiten. **Nur „Sprachausgabe“ und „Tempolimit“ sind noch einseitig.** |
 
 ## Bekannte Eigenheiten / Fallstricke

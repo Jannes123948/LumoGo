@@ -867,6 +867,15 @@ private struct RouteSettingsPage: View {
                 Text("Routenvorschau: Anweisungsliste und Höhenprofil vor dem Start. Wetter: Vorhersage für die Durchfahrtszeit (Open-Meteo) — am Ziel und erster Regen unterwegs. GPX-Spur: Originalspur einer importierten Tour gestrichelt (Touren: Favoriten & Routen → „GPX-Tour importieren“). Route offline sichern (Routen-Panel → „Mehr“): Karte, Suche und Straßennetz in einem 4 km breiten Streifen entlang der Route laden — für Funklöcher und Ausland; erscheint unter Offline-Karten. Ankommen um: Losfahrzeit aus Wunsch-Ankunft, Fahrzeit und Puffer, mit Erinnerung (Tippen startet die Navigation). Kalender: Termine mit Ort der nächsten 48 Stunden in „Favoriten & Routen“ und „Ankommen um …“.")
             }
             Section {
+                SettingToggle("„Zurück zum Start“ anbieten", symbol: "arrow.uturn.backward.circle.fill", color: .blue, isOn: $settings.returnTripChip)
+                SettingToggle("„Reihenfolge optimieren“", symbol: "wand.and.stars", color: .purple, isOn: $settings.optimizeStopsButton)
+                SettingToggle("Nach Umsortieren neu berechnen", symbol: "arrow.up.arrow.down", color: .orange, isOn: $settings.recalcAfterReorder)
+            } header: {
+                Text("Ziele & Zwischenstopps")
+            } footer: {
+                Text("Zurück zum Start: Nach einer Fahrt steht bis zu 24 Stunden lang unter der Suchleiste ein Knopf, der dich mit einem Tipp zum Startpunkt zurückbringt (auch per Siri: „LumoGo zurück zum Start“). Reihenfolge optimieren: Ab zwei Zwischenstopps bringt ein Tipp die Stopps in die kürzeste Reihenfolge, das Ziel bleibt zuletzt; geht auch mit sehr vielen Stopps und ohne Internet (dann grob nach Luftlinie). Umsortieren: Ziele mit dem Griff rechts verschieben, die Route wird danach gleich neu berechnet.")
+            }
+            Section {
                 Picker(selection: $settings.alongRouteKm) {
                     ForEach([25, 50, 100, 200], id: \.self) { Text("\($0) km").tag($0) }
                 } label: {
@@ -1100,7 +1109,8 @@ private struct TrafficSettingsPage: View {
     /** Ändert sich einer der Schalter, lädt die App die Meldungen für die aktuelle Route neu. */
     private var signature: [Bool] {
         [settings.trafficJams, settings.trafficClosures, settings.trafficRoadworks, settings.trafficVoice, settings.trafficDelayEta,
-         settings.trafficOnMap, settings.trafficRoutePanel, settings.trafficDetour, settings.trafficChargers, settings.trafficParking]
+         settings.trafficOnMap, settings.trafficRoutePanel, settings.trafficDetour, settings.trafficChargers, settings.trafficParking,
+         settings.trafficJamDetour]
     }
 
     var body: some View {
@@ -1123,6 +1133,21 @@ private struct TrafficSettingsPage: View {
                 Text("Planung")
             } footer: {
                 Text("Verzögerung: Der gemeldete Reisezeitverlust der Staus vor dir wird auf die Ankunftszeit aufgeschlagen. Verkehrslage vor dem Start: Im Routen-Panel steht, wie viele Staus, Sperrungen und Baustellen auf der Route liegen; antippen zeigt die Liste. Sperrung umfahren: Liegt eine Vollsperrung auf der Route, kann die Route darum herum neu berechnet werden.")
+            }
+            Section {
+                SettingToggle("Stau-Umfahrung vorschlagen", symbol: "arrow.triangle.turn.up.right.diamond.fill", color: .red, isOn: $settings.trafficJamDetour)
+                if settings.trafficJamDetour {
+                    Picker(selection: $settings.trafficJamDetourMinutes) {
+                        ForEach([3, 5, 10, 15, 20], id: \.self) { Text("\($0) min").tag($0) }
+                    } label: {
+                        SettingsRow(title: "Mindestens sparen", symbol: "timer", color: .orange)
+                    }
+                    SettingToggle("Ohne Nachfrage übernehmen", symbol: "bolt.fill", color: .yellow, isOn: $settings.trafficJamDetourAuto)
+                }
+            } header: {
+                Text("Stau-Umfahrung")
+            } footer: {
+                Text("Liegt während der Fahrt ein Stau mit gemeldetem Zeitverlust vor dir, rechnet LumoGo eine Route an ihm vorbei. Spart sie mindestens die eingestellte Zeit, erscheint „Umfahrung spart … min“ mit Übernehmen/Nein und eine Ansage; der Vorschlag verschwindet nach 90 Sekunden. Ohne Nachfrage: Die Umfahrung wird gleich übernommen. Per Siri: „LumoGo Stau umfahren“.")
             }
             Section {
                 SettingToggle("Meldungen auf der Karte", symbol: "map.fill", color: .green, isOn: $settings.trafficOnMap)

@@ -400,11 +400,26 @@ final class AppSettings: ObservableObject {
     /** Rast- und Lkw-Parkplätze an der Autobahn auf der Karte. */
     @Published var trafficParking: Bool { didSet { defaults.set(trafficParking, forKey: "traffic_parking") } }
 
+    /** Während der Fahrt eine Umfahrung vorschlagen, wenn ein Stau voraus Zeit kostet. */
+    @Published var trafficJamDetour: Bool { didSet { defaults.set(trafficJamDetour, forKey: "traffic_jam_detour") } }
+    /** Umfahrung ohne Nachfrage übernehmen. */
+    @Published var trafficJamDetourAuto: Bool { didSet { defaults.set(trafficJamDetourAuto, forKey: "traffic_jam_detour_auto") } }
+    /** So viele Minuten muss die Umfahrung mindestens sparen. */
+    @Published var trafficJamDetourMinutes: Int { didSet { defaults.set(trafficJamDetourMinutes, forKey: "traffic_jam_detour_minutes") } }
+
     /** Irgendeine Funktion der Verkehrslage braucht Daten. */
     var trafficAnyEnabled: Bool {
         trafficJams || trafficClosures || trafficRoadworks || trafficDelayEta || trafficOnMap || trafficRoutePanel
-            || trafficDetour || trafficChargers || trafficParking
+            || trafficDetour || trafficChargers || trafficParking || trafficJamDetour
     }
+
+    // Ziele
+    /** „Zurück zum Start“ unter der Suchleiste anbieten (nach einer Fahrt, bis 24 h danach). */
+    @Published var returnTripChip: Bool { didSet { defaults.set(returnTripChip, forKey: "return_trip_chip") } }
+    /** „Reihenfolge optimieren“ in der Zielliste (ab zwei Zwischenstopps). */
+    @Published var optimizeStopsButton: Bool { didSet { defaults.set(optimizeStopsButton, forKey: "optimize_stops") } }
+    /** Nach dem Umsortieren der Ziele die Route gleich neu berechnen. */
+    @Published var recalcAfterReorder: Bool { didSet { defaults.set(recalcAfterReorder, forKey: "recalc_after_reorder") } }
 
     /** Hinweis + Ansage, wenn tief stehende Sonne von vorn blendet. */
     @Published var sunGlareWarning: Bool { didSet { defaults.set(sunGlareWarning, forKey: "sun_glare_warning") } }
@@ -546,6 +561,12 @@ final class AppSettings: ObservableObject {
         trafficDetour = defaults.object(forKey: "traffic_detour") as? Bool ?? true
         trafficChargers = defaults.bool(forKey: "traffic_chargers")
         trafficParking = defaults.bool(forKey: "traffic_parking")
+        trafficJamDetour = defaults.object(forKey: "traffic_jam_detour") as? Bool ?? true
+        trafficJamDetourAuto = defaults.bool(forKey: "traffic_jam_detour_auto")
+        trafficJamDetourMinutes = defaults.object(forKey: "traffic_jam_detour_minutes") as? Int ?? 5
+        returnTripChip = defaults.object(forKey: "return_trip_chip") as? Bool ?? true
+        optimizeStopsButton = defaults.object(forKey: "optimize_stops") as? Bool ?? true
+        recalcAfterReorder = defaults.object(forKey: "recalc_after_reorder") as? Bool ?? true
         calendarTrips = defaults.object(forKey: "calendar_trips") as? Bool ?? true
         departureBuffer = defaults.object(forKey: "departure_buffer") as? Int ?? 10
         fuelConsumption = defaults.object(forKey: "fuel_consumption") as? Double ?? 6.5
@@ -698,6 +719,12 @@ final class AppSettings: ObservableObject {
         trafficDetour = true
         trafficChargers = false
         trafficParking = false
+        trafficJamDetour = true
+        trafficJamDetourAuto = false
+        trafficJamDetourMinutes = 5
+        returnTripChip = true
+        optimizeStopsButton = true
+        recalcAfterReorder = true
         calendarTrips = true
         departureBuffer = 10
         fuelConsumption = 6.5

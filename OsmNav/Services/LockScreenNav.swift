@@ -104,8 +104,9 @@ final class LockScreenNav: NSObject {
     /** Feinere Stufen als im Hauptbildschirm (10 m statt 50 m), damit der Zähler öfter weiterläuft. */
     private static func distanceText(_ meters: Double, fallback: String) -> String {
         guard meters.isFinite else { return fallback }
-        if meters >= 1000 { return FormatUtils.formatDistance(meters) }
-        return "\(max(10, Int((meters / 10).rounded()) * 10)) m"
+        let rounded = max(10, Int((meters / 10).rounded()) * 10)
+        if meters >= 1000 || rounded >= 1000 { return FormatUtils.formatDistance(max(meters, 1000)) }
+        return "\(rounded) m"
     }
 
     private static func glyph(_ icon: ManeuverIconResolver.Icon) -> String {

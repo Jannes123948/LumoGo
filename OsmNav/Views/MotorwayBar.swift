@@ -104,6 +104,42 @@ struct HazardPill: View {
     }
 }
 
+/** Vorschlag während der Fahrt: „Stau voraus – Umfahrung spart ≈ 12 min“ mit Übernehmen/Nein. */
+struct JamDetourBanner: View {
+    let offer: AppModel.JamDetourOffer
+    @EnvironmentObject private var model: AppModel
+    @EnvironmentObject private var settings: AppSettings
+
+    var body: some View {
+        HStack(spacing: 10) {
+            Image(systemName: "arrow.triangle.turn.up.right.diamond.fill")
+                .font(.system(size: 20, weight: .bold))
+                .foregroundStyle(.white)
+                .frame(width: 36, height: 36)
+                .background(Color(red: 0.83, green: 0.18, blue: 0.18), in: Circle())
+            VStack(alignment: .leading, spacing: 1) {
+                Text("\(offer.jamLabel) voraus")
+                    .font(.system(size: settings.largeHud ? 17 : 15, weight: .bold))
+                Text("Umfahrung spart ≈ \(offer.savedMinutes) min")
+                    .font(.system(size: settings.largeHud ? 15 : 13, weight: .semibold))
+                    .foregroundStyle(.secondary)
+            }
+            .lineLimit(1)
+            .minimumScaleFactor(0.8)
+            Spacer(minLength: 4)
+            Button("Nein") { model.declineJamDetour() }
+                .buttonStyle(.bordered)
+            Button("Übernehmen") { model.acceptJamDetour() }
+                .buttonStyle(.borderedProminent)
+                .tint(Color(red: 0.83, green: 0.18, blue: 0.18))
+        }
+        .font(.subheadline.weight(.semibold))
+        .padding(.horizontal, 12)
+        .padding(.vertical, 8)
+        .glassSurface(RoundedRectangle(cornerRadius: 18, style: .continuous), fallback: Color(.secondarySystemBackground), shadowRadius: 4)
+    }
+}
+
 /** Hinweis im Tunnel-Modus: Position wird geschätzt. */
 struct DeadReckoningPill: View {
     let inTunnel: Bool

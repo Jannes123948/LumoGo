@@ -21,7 +21,9 @@ enum FormatUtils {
      * "in 47 m") — glatte Zahlen lassen sich beim Fahren leichter erfassen.
      */
     static func formatDistance(_ meters: Double) -> String {
-        if meters >= 1000 {
+        // Erst runden, dann m/km wählen: 980 m wurden sonst zu „1000 m“ statt „1 km“.
+        let nice = roundToNiceMeters(meters)
+        if meters >= 1000 || nice >= 1000 {
             let km = meters / 1000
             if km >= 10 {
                 return "\(Int(km.rounded())) km"
@@ -29,7 +31,7 @@ enum FormatUtils {
             let rounded = (km * 10).rounded() / 10
             return "\(decimalFormatter.string(from: NSNumber(value: rounded)) ?? "\(rounded)") km"
         }
-        return "\(roundToNiceMeters(meters)) m"
+        return "\(nice) m"
     }
 
     private static func roundToNiceMeters(_ meters: Double) -> Int {

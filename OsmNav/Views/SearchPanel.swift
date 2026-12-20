@@ -60,6 +60,8 @@ struct SearchPanel: View {
                 .card()
             } else if !model.waypoints.isEmpty {
                 WaypointsCard()
+            } else if !model.searchFocused, let start = model.returnTripOffer {
+                ReturnTripChip(start: start)
             }
         }
     }
@@ -91,9 +93,40 @@ struct SearchPanel: View {
     }
 }
 
+/** „Zurück zum Start“ nach einer Fahrt: ein Tipp berechnet die Route und startet die Navigation. */
+struct ReturnTripChip: View {
+    let start: ReturnTripStart
+    @EnvironmentObject private var model: AppModel
+
+    var body: some View {
+        Button { model.startReturnTrip() } label: {
+            HStack(spacing: 10) {
+                Image(systemName: "arrow.uturn.backward.circle.fill")
+                    .font(.title2)
+                    .foregroundStyle(Color.accentColor)
+                VStack(alignment: .leading, spacing: 1) {
+                    Text("Zurück zum Start").font(.subheadline.weight(.semibold))
+                    Text("\(start.name) · los um \(start.startedAt.formatted(date: .omitted, time: .shortened))")
+                        .font(.caption)
+                        .foregroundStyle(.secondary)
+                        .lineLimit(1)
+                }
+                Spacer(minLength: 4)
+                Image(systemName: "location.north.line.fill").foregroundStyle(Color.accentColor)
+            }
+            .padding(.horizontal, 14)
+            .padding(.vertical, 10)
+            .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+        .card()
+    }
+}
+
 /** Ziele/Zwischenstopps — per Ziehgriff umsortierbar, einzeln oder alle löschbar. */
 struct WaypointsCard: View {
     @EnvironmentObject private var model: AppModel
+    @EnvironmentObject private var settings: AppSettings
 
     var body: some View {
         VStack(spacing: 0) {
@@ -122,6 +155,29 @@ struct WaypointsCard: View {
             .listStyle(.plain)
             .environment(\.editMode, .constant(.active))
             .frame(height: min(CGFloat(model.waypoints.count) * 44, 160))
+
+            if settings.optimizeStopsButton, model.waypoints.count >= 3, model.activeTour == nil {
+                Divider()
+                Button { model.optimizeWaypointOrder() } label: {
+                    HStack(spacing: 8) {
+                        if model.optimizingStops {
+                            ProgressView().controlSize(.small)
+                        } else {
+                            Image(systemName: "wand.and.stars")
+                        }
+                        Text("Reihenfolge optimieren")
+                        Spacer()
+                        Text("Ziel bleibt zuletzt").font(.caption).foregroundStyle(.secondary)
+                    }
+                    .font(.subheadline.weight(.semibold))
+                    .padding(.horizontal, 14)
+                    .padding(.vertical, 10)
+                    .contentShape(Rectangle())
+                }
+                .buttonStyle(.plain)
+                .foregroundStyle(Color.accentColor)
+                .disabled(model.optimizingStops)
+            }
         }
         .card()
     }

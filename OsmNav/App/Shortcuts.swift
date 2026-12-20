@@ -197,6 +197,119 @@ struct SearchAlongRouteIntent: AppIntent {
     }
 }
 
+// MARK: - Sammel-Befehle (umgehen die Grenze von 10 Siri-Kurzbefehlen)
+
+/**
+ * Apple erlaubt höchstens 10 `AppShortcut`s pro App. Ein Kurzbefehl mit einem Auswahl-Parameter zählt
+ * aber nur einmal — Siri erzeugt für jeden Wert einen eigenen Satz („LumoGo Stau umfahren“, „LumoGo
+ * zurück zum Start“ …). Neue Sprachbefehle deshalb hier als weiteren Fall eintragen, nicht als eigenen
+ * Kurzbefehl.
+ */
+enum QuickCommand: String, AppEnum {
+    case stopNavigation, nextInstruction, traffic, avoidJam, returnToStart, voiceOff, voiceOn
+
+    static var typeDisplayRepresentation: TypeDisplayRepresentation = "Befehl"
+    static var caseDisplayRepresentations: [QuickCommand: DisplayRepresentation] = [
+        .stopNavigation: "Navigation beenden",
+        .nextInstruction: "Wie geht es weiter",
+        .traffic: "Wie ist der Verkehr",
+        .avoidJam: "Stau umfahren",
+        .returnToStart: "Zurück zum Start",
+        .voiceOff: "Ansagen aus",
+        .voiceOn: "Ansagen an"
+    ]
+}
+
+/** Befehle, die ohne Öffnen der App gehen (auch bei gesperrtem iPhone während der Fahrt). */
+struct QuickCommandIntent: AppIntent {
+    static var title: LocalizedStringResource = "LumoGo-Befehl"
+    static var description = IntentDescription("Navigation beenden, nächste Anweisung, Verkehrslage, Stau umfahren, zurück zum Start, Ansagen an/aus.")
+    static var openAppWhenRun = false
+
+    @Parameter(title: "Befehl")
+    var command: QuickCommand
+
+    static var parameterSummary: some ParameterSummary {
+        Summary("\(\.$command)")
+    }
+
+    @MainActor
+    func perform() async throws -> some IntentResult & ProvidesDialog {
+        guard let model = AppModel.current else {
+            return .result(dialog: "\(String(localized: "Öffne LumoGo und versuche es noch einmal."))")
+        }
+        let text: String
+        switch command {
+        case .stopNavigation:
+            text = model.stopNavigationBySiri() ? String(localized: "Navigation beendet.") : String(localized: "Gerade läuft keine Navigation.")
+        case .nextInstruction:
+            text = model.nextInstructionSentence() ?? String(localized: "Gerade läuft keine Navigation.")
+        case .traffic:
+            text = model.trafficSummarySentence()
+        case .avoidJam:
+            text = model.avoidJamBySiri()
+        case .returnToStart:
+            text = model.startReturnTrip() ? String(localized: "Route zurück zum Start wird berechnet.") : String(localized: "Noch keine Fahrt, zu der es zurückgehen könnte.")
+        case .voiceOff:
+            model.settings.voiceEnabled = false
+            text = String(localized: "Ansagen sind aus.")
+        case .voiceOn:
+            model.settings.voiceEnabled = true
+            text = String(localized: "Ansagen sind wieder an.")
+        }
+        return .result(dialog: "\(text)")
+    }
+}
+
+/** Ansichten, die LumoGo per Siri öffnen kann. */
+enum OpenCommand: String, AppEnum {
+    case alongRoute, optimizeStops, traffic, weather, music, markers, trips, parking, favorites
+
+    static var typeDisplayRepresentation: TypeDisplayRepresentation = "Ansicht"
+    static var caseDisplayRepresentations: [OpenCommand: DisplayRepresentation] = [
+        .alongRoute: "Suche auf der Route",
+        .optimizeStops: "Reihenfolge optimieren",
+        .traffic: "Verkehrslage",
+        .weather: "Wetter",
+        .music: "Musik",
+        .markers: "Markierungen",
+        .trips: "Fahrtenbuch",
+        .parking: "Parkplatz",
+        .favorites: "Favoriten"
+    ]
+}
+
+/** Öffnet die App mit einer Ansicht/Aktion. */
+struct OpenCommandIntent: AppIntent {
+    static var title: LocalizedStringResource = "In LumoGo öffnen"
+    static var description = IntentDescription("Öffnet LumoGo mit Suche auf der Route, Verkehrslage, Wetter, Musik, Markierungen, Fahrtenbuch, Parkplatz oder Favoriten – oder optimiert die Reihenfolge der Ziele.")
+    static var openAppWhenRun = true
+
+    @Parameter(title: "Ansicht")
+    var command: OpenCommand
+
+    static var parameterSummary: some ParameterSummary {
+        Summary("Öffne \(\.$command)")
+    }
+
+    @MainActor
+    func perform() async throws -> some IntentResult {
+        guard let model = AppModel.current else { return .result() }
+        switch command {
+        case .alongRoute: model.openAlongRoute()
+        case .optimizeStops: model.optimizeWaypointOrder()
+        case .traffic: model.requestedSheet = .some(.traffic)
+        case .weather: model.requestedSheet = .some(.weather)
+        case .music: model.requestedSheet = .some(.music)
+        case .markers: model.requestedSheet = .some(.markers)
+        case .trips: model.requestedSheet = .some(.trips)
+        case .parking: model.requestedSheet = .some(.parking)
+        case .favorites: model.requestedSheet = .some(.favorites)
+        }
+        return .result()
+    }
+}
+
 /** Ein Favorit als Auswahl für Siri/Kurzbefehle (gelesen aus [FavoritesStore]). */
 struct FavoriteEntity: AppEntity {
     static var typeDisplayRepresentation: TypeDisplayRepresentation = "Favorit"
@@ -316,25 +429,16 @@ struct LumoGoShortcuts: AppShortcutsProvider {
             shortTitle: "Mein Auto",
             systemImageName: "car.fill"
         )
+        // Ein Platz für beliebig viele Befehle (Navigation beenden, Wie geht es weiter, Stau umfahren …).
         AppShortcut(
-            intent: StopNavigationIntent(),
+            intent: QuickCommandIntent(),
             phrases: [
-                "Beende die Navigation mit \(.applicationName)",
-                "\(.applicationName) Navigation beenden",
-                "\(.applicationName) stopp"
+                "\(.applicationName) \(\.$command)",
+                "\(\.$command) mit \(.applicationName)",
+                "\(.applicationName) bitte \(\.$command)"
             ],
-            shortTitle: "Navigation beenden",
-            systemImageName: "xmark.circle.fill"
-        )
-        AppShortcut(
-            intent: NextInstructionIntent(),
-            phrases: [
-                "Wie geht es weiter mit \(.applicationName)",
-                "\(.applicationName) wie geht es weiter",
-                "\(.applicationName) nächste Anweisung"
-            ],
-            shortTitle: "Wie geht es weiter?",
-            systemImageName: "arrow.turn.up.right"
+            shortTitle: "Befehl",
+            systemImageName: "mic.fill"
         )
         AppShortcut(
             intent: AddMarkerIntent(),
@@ -345,6 +449,18 @@ struct LumoGoShortcuts: AppShortcutsProvider {
             ],
             shortTitle: "Hier markieren",
             systemImageName: "mappin.and.ellipse"
+        )
+        // Ein Platz für beliebig viele Ansichten.
+        AppShortcut(
+            intent: OpenCommandIntent(),
+            phrases: [
+                "Öffne \(\.$command) in \(.applicationName)",
+                "\(.applicationName) öffne \(\.$command)",
+                "Zeig \(\.$command) in \(.applicationName)",
+                "\(.applicationName) zeig \(\.$command)"
+            ],
+            shortTitle: "Öffnen",
+            systemImageName: "square.grid.2x2.fill"
         )
         AppShortcut(
             intent: WalkToCarIntent(),

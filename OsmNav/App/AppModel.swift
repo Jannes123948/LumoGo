@@ -149,6 +149,30 @@ final class AppModel: ObservableObject {
     /** Gesperrte Stellen, um die herum geroutet wird (bleibt bis zum nächsten Ziel). */
     private var detourPolygons: [[LatLon]] = []
 
+    // Stau-Umfahrung während der Fahrt
+    struct JamDetourOffer: Equatable {
+        let route: OsrmRoute
+        /** Etappe der alten Route beim Berechnen (Ziele davor gelten als erreicht). */
+        let legIndex: Int
+        let savedMinutes: Int
+        let jamLabel: String
+        let polygons: [[LatLon]]
+        let createdAt: Date
+    }
+    /** Vorschlag „Umfahrung spart … min“ (Leiste mit Übernehmen/Nein). */
+    @Published private(set) var jamDetourOffer: JamDetourOffer?
+    private var jamDetourTask: Task<Void, Never>?
+    /** Schon geprüfte Staus (ID → Zeitpunkt) — nicht bei jeder Aktualisierung neu rechnen. */
+    private var evaluatedJams: [String: Date] = [:]
+
+    // Ziele
+    /** Läuft „Reihenfolge optimieren“ gerade. */
+    @Published private(set) var optimizingStops = false
+    /** Start der laufenden/letzten Fahrt (für „Zurück zum Start“). */
+    @Published private(set) var returnTripStart: ReturnTripStart? = ReturnTripStore.load()
+    /** Die laufende Navigation führt zurück zum Start → danach vergessen. */
+    private var navigatingBackToStart = false
+
     // Autobahn-Leiste
     @Published private(set) var motorwayAhead: [MotorwayAheadItem] = []
     private var motorwayPois: [MotorwayPoi] = []
@@ -588,9 +612,99 @@ final class AppModel: ObservableObject {
     }
 
     func moveWaypoints(from source: IndexSet, to destination: Int) {
+        let hadRoute = lastRoute != nil
+        let before = waypoints.map(\.id)
         waypoints.move(fromOffsets: source, toOffset: destination)
+        guard waypoints.map(\.id) != before else { return }
         waypointsChanged()
+        if hadRoute, settings.recalcAfterReorder { calculateRoute() }
     }
+
+    /** Zwischenstopps in die kürzeste Reihenfolge bringen (Endziel bleibt), danach neu berechnen. */
+    func optimizeWaypointOrder() {
+        guard waypoints.count >= 3, !optimizingStops, activeTour == nil, !navigationActive else { return }
+        guard let start = currentPosition ?? map.centerPoint else {
+            showToast(String(localized: "Standort noch nicht verfügbar."))
+            return
+        }
+        optimizingStops = true
+        let original = waypoints
+        let profile = settings.routingProfile
+        Task {
+            defer { optimizingStops = false }
+            let order = await StopOptimizer.order([start] + original.map(\.point), profile: profile)
+            // In der Zwischenzeit selbst geändert → nichts überschreiben.
+            guard waypoints.map(\.id) == original.map(\.id), order.count == original.count,
+                  Set(order) == Set(original.indices) else { return }
+            let reordered = order.map { original[$0] }
+            guard reordered.map(\.id) != original.map(\.id) else {
+                showToast(String(localized: "Die Reihenfolge ist schon die kürzeste."))
+                return
+            }
+            waypoints = reordered
+            waypointsChanged()
+            calculateRoute(afterSuccess: { [weak self] in
+                self?.showToast(String(localized: "Reihenfolge optimiert."))
+            })
+        }
+    }
+
+    // MARK: - Zurück zum Start
+
+    /** „Zurück zum Start“ anbieten: nach einer Fahrt (bis 24 h), ohne gesetztes Ziel, weiter als 1 km vom Start. */
+    var returnTripOffer: ReturnTripStart? {
+        guard settings.returnTripChip, !navigationActive, waypoints.isEmpty, let start = returnTripStart,
+              Date().timeIntervalSince(start.startedAt) < 24 * 3600 else { return nil }
+        if let position = currentPosition, GeoUtils.distanceMeters(position, start.point) < 1000 { return nil }
+        return start
+    }
+
+    /** Route zum Start der letzten Fahrt und gleich losfahren. */
+    @discardableResult
+    func startReturnTrip() -> Bool {
+        guard let start = returnTripStart else {
+            showToast(String(localized: "Noch keine Fahrt, zu der es zurückgehen könnte."))
+            return false
+        }
+        if navigationActive { stopNavigation() }
+        if activeTour != nil { endTour() }
+        requestedSheet = .some(nil)
+        clearSearch()
+        waypoints = []
+        addDestination(start.point, label: start.name)
+        if currentPosition == nil {
+            pendingAutoNavigation = true
+            showToast(String(localized: "Warte auf den Standort …"))
+        } else {
+            calculateRoute(startNavigationAfter: true)
+        }
+        return true
+    }
+
+    /** Beim Navigationsstart den Startpunkt merken — außer die Fahrt führt gerade dorthin zurück. */
+    private func rememberTripStart() {
+        guard profileBeforeWalk == nil, let position = currentPosition, let destination = waypoints.last?.point else { return }
+        if let start = returnTripStart, GeoUtils.distanceMeters(start.point, destination) < 300 {
+            navigatingBackToStart = true
+            return
+        }
+        navigatingBackToStart = false
+        let favorite = FavoritesStore.list().first { GeoUtils.distanceMeters($0.point, position) < 150 }
+        let start = ReturnTripStart(lat: position.latitude, lon: position.longitude,
+                                    name: favorite?.name ?? String(localized: "Startpunkt"), startedAt: Date())
+        returnTripStart = start
+        ReturnTripStore.save(start)
+        guard favorite == nil else { return }
+        // Name nachladen („Bautzner Straße 12, Dresden“) — nur, wenn der Start inzwischen nicht ersetzt wurde.
+        Task {
+            guard let name = try? await NominatimClient.reverse(position), var current = returnTripStart,
+                  current.startedAt == start.startedAt else { return }
+            current.name = name
+            returnTripStart = current
+            ReturnTripStore.save(current)
+        }
+    }
+
 
     func clearDestinations() {
         waypoints.removeAll()
@@ -891,6 +1005,9 @@ final class AppModel: ObservableObject {
             forgetParking()
         }
 
+        rememberTripStart()
+        jamDetourOffer = nil
+        evaluatedJams = [:]
         announcer.reset()
         say(settings.shortAnnouncements ? L("Los geht's.") : newTracker.currentInstruction(), interrupt: true, clips: ["msg.start"])
         loadSpeedLimits(route)
@@ -978,6 +1095,14 @@ final class AppModel: ObservableObject {
             }
         }
         if wasNavigating { LockScreenNav.shared.stop(arrived: arrived) }
+        if wasNavigating, arrived, navigatingBackToStart {
+            returnTripStart = nil
+            ReturnTripStore.clear()
+        }
+        navigatingBackToStart = false
+        jamDetourTask?.cancel()
+        jamDetourTask = nil
+        jamDetourOffer = nil
         tunnelTimer?.invalidate()
         tunnelTimer = nil
         deadReckoning = nil
@@ -1285,6 +1410,8 @@ final class AppModel: ObservableObject {
      */
     private func updateHazards(_ current: LatLon, _ tracker: RouteProgressTracker, speedMps: Double) {
         refreshTrafficIfDue()
+        // Vorschlag nach 90 s ohne Antwort verwerfen (die Ausfahrt ist dann meist vorbei).
+        if let offer = jamDetourOffer, Date().timeIntervalSince(offer.createdAt) > 90 { jamDetourOffer = nil }
         guard settings.hazardWarnings || settings.curveWarnings || settings.speedCameraWarnings || !trafficHazards.isEmpty else {
             if hazardAhead != nil { hazardAhead = nil }
             return
@@ -1323,7 +1450,7 @@ final class AppModel: ObservableObject {
     private var trafficServices: Set<AutobahnClient.Service> {
         var services: Set<AutobahnClient.Service> = []
         let overview = settings.trafficOnMap || settings.trafficRoutePanel
-        if settings.trafficJams || settings.trafficDelayEta || overview { services.insert(.warning) }
+        if settings.trafficJams || settings.trafficDelayEta || settings.trafficJamDetour || overview { services.insert(.warning) }
         if settings.trafficClosures || settings.trafficDetour || overview { services.insert(.closure) }
         if settings.trafficRoadworks || overview { services.insert(.roadworks) }
         if settings.trafficChargers { services.insert(.charger) }
@@ -1365,6 +1492,7 @@ final class AppModel: ObservableObject {
             routeTraffic = RouteTraffic(routeId: route.id, events: events, onRoute: onRoute, pois: loaded.pois, loadedAt: Date())
             applyTrafficToMap()
             applyTrafficToGuidance(route)
+            checkJamDetour()
         }
     }
 
@@ -1456,6 +1584,127 @@ final class AppModel: ObservableObject {
                 self?.showToast(String(localized: "Route um die Sperrung berechnet."))
             })
         }
+    }
+
+    // MARK: - Stau-Umfahrung
+
+    /**
+     * Staus voraus mit gemeldetem Zeitverlust: Route ohne die Stau-Abschnitte rechnen (Valhalla mit
+     * Sperrflächen, wie „Sperrung umfahren“) und mit der jetzigen Route samt Verzögerung vergleichen.
+     * Spart sie genug, Vorschlag zeigen (oder gleich übernehmen). [force] = von Siri, ohne Mindestwerte.
+     */
+    private func checkJamDetour(force: Bool = false) {
+        guard navigationActive, activeTour == nil, settings.routingProfile == .car, force || settings.trafficJamDetour,
+              jamDetourTask == nil, jamDetourOffer == nil, !reroutingInProgress,
+              let tracker, let traffic = routeTraffic, traffic.routeId == lastRoute?.id,
+              let raw = lastLocation.map({ LatLon($0.coordinate) }), let position = lastDisplayPosition else { return }
+        let traveled = tracker.traveled(position)
+        let minimumDelay = force ? 1 : max(settings.trafficJamDetourMinutes, 3)
+        let now = Date()
+        let jams = traffic.onRoute.filter { item in
+            let kind = item.event.kind
+            guard kind == .jam || kind == .accident || kind == .slow,
+                  item.along - traveled > 800, item.along - traveled < 80_000,
+                  (item.event.delayMinutes ?? 0) >= minimumDelay else { return false }
+            return force || evaluatedJams[item.id].map { now.timeIntervalSince($0) > 15 * 60 } ?? true
+        }
+        guard !jams.isEmpty else {
+            if force { say(String(localized: "Vor dir ist kein Stau gemeldet, den man umfahren müsste."), interrupt: true) }
+            return
+        }
+        for jam in jams { evaluatedJams[jam.id] = now }
+        let delayAhead = trafficDelaySeconds(position, tracker)
+        let excludedDelay = Double(jams.compactMap(\.event.delayMinutes).reduce(0, +)) * 60
+        let currentRemaining = tracker.remainingDuration(position) + delayAhead
+        let polygons = TrafficDetour.polygons(for: jams.map(\.event))
+        let legIndex = tracker.currentLegIndex()
+        let points = [raw] + waypoints.map(\.point).dropFirst(min(waypointOffset + legIndex, max(waypoints.count - 1, 0)))
+        guard points.count >= 2 else { return }
+        var avoid = settings.avoidOptions
+        avoid.excludePolygons = detourPolygons + polygons
+        let bearing = lastLocation.flatMap { BearingFilter.isReliable($0) ? $0.course : nil }
+        let routeId = lastRoute?.id
+        let label = jams[0].event.kind.label
+        if force { say(String(localized: "Ich suche eine Umfahrung."), interrupt: true) }
+        jamDetourTask = Task {
+            defer { jamDetourTask = nil }
+            let result = try? await RouteFetcher.getRoutes(points, alternatives: false, profile: .car, avoid: avoid, startBearing: bearing)
+            guard !Task.isCancelled, navigationActive, lastRoute?.id == routeId else { return }
+            // Ohne Valhalla-Verlauf (Dienst nicht erreichbar) wäre es die alte Route durch den Stau.
+            guard let result, result.attribution != nil, let candidate = result.routes.first else {
+                if force { say(String(localized: "Umfahrung gerade nicht möglich."), interrupt: true) }
+                return
+            }
+            let candidateTotal = candidate.duration + max(0, delayAhead - excludedDelay)
+            let saved = Int(((currentRemaining - candidateTotal) / 60).rounded())
+            guard saved >= (force ? 1 : settings.trafficJamDetourMinutes) else {
+                if force { say(String(localized: "Keine schnellere Umfahrung gefunden – die Route bleibt."), interrupt: true) }
+                return
+            }
+            let offer = JamDetourOffer(route: candidate, legIndex: legIndex, savedMinutes: saved, jamLabel: label,
+                                       polygons: polygons, createdAt: Date())
+            if force || settings.trafficJamDetourAuto {
+                acceptJamDetour(offer)
+            } else {
+                jamDetourOffer = offer
+                say(String(localized: "\(label) voraus. Eine Umfahrung spart etwa \(saved) Minuten."), interrupt: true)
+            }
+        }
+    }
+
+    /** „Übernehmen“ in der Umfahrungs-Leiste. */
+    func acceptJamDetour() {
+        guard let offer = jamDetourOffer else { return }
+        acceptJamDetour(offer)
+    }
+
+    func declineJamDetour() {
+        jamDetourOffer = nil
+    }
+
+    private func acceptJamDetour(_ offer: JamDetourOffer) {
+        jamDetourOffer = nil
+        guard navigationActive, activeTour == nil, let tracker, tracker.currentLegIndex() == offer.legIndex else { return }
+        detourPolygons += offer.polygons
+        waypointOffset = min(waypointOffset + offer.legIndex, max(waypoints.count - 1, 0))
+        installRerouted(offer.route)
+        say(String(localized: "Umfahrung übernommen, spart etwa \(offer.savedMinutes) Minuten."), interrupt: true)
+    }
+
+    /** Siri „Stau umfahren“: offenen Vorschlag übernehmen oder jetzt suchen. */
+    func avoidJamBySiri() -> String {
+        guard navigationActive else { return String(localized: "Gerade läuft keine Navigation.") }
+        if jamDetourOffer != nil {
+            acceptJamDetour()
+            return String(localized: "Umfahrung übernommen.")
+        }
+        guard routeTraffic != nil else { return String(localized: "Für diese Route liegen keine Verkehrsmeldungen vor.") }
+        checkJamDetour(force: true)
+        return String(localized: "Ich suche eine Umfahrung.")
+    }
+
+    /** Siri „Wie ist der Verkehr?“ */
+    func trafficSummarySentence() -> String {
+        guard let traffic = routeTraffic, traffic.routeId == lastRoute?.id else {
+            return String(localized: "Für die aktuelle Route liegen keine Verkehrsmeldungen vor.")
+        }
+        var traveled = 0.0
+        if navigationActive, let tracker, let position = lastDisplayPosition { traveled = tracker.traveled(position) }
+        let ahead = traffic.onRoute.filter { $0.alongEnd > traveled && ($0.event.kind.isTrafficFlow || $0.event.kind == .closure) }
+        guard let next = ahead.first else { return String(localized: "Auf den Autobahnen deiner Route ist alles frei.") }
+        let flow = ahead.filter { $0.event.kind.isTrafficFlow }
+        let delay = flow.compactMap(\.event.delayMinutes).reduce(0, +)
+        var parts: [String] = []
+        if !flow.isEmpty {
+            parts.append(flow.count == 1 ? String(localized: "Auf deiner Route gibt es eine Staumeldung.")
+                                         : String(localized: "Auf deiner Route gibt es \(flow.count) Staumeldungen."))
+        }
+        if delay > 0 { parts.append(String(localized: "Zusammen etwa \(delay) Minuten Verzögerung.")) }
+        if ahead.contains(where: { $0.event.kind == .closure }) { parts.append(String(localized: "Achtung, auf der Route ist eine Vollsperrung gemeldet.")) }
+        let km = Int((max(0, next.along - traveled) / 1000).rounded())
+        parts.append(km < 1 ? String(localized: "Die nächste Meldung: \(next.event.kind.label), direkt vor dir.")
+                            : String(localized: "Die nächste Meldung: \(next.event.kind.label) in \(km) Kilometern."))
+        return parts.joined(separator: " ")
     }
 
     /** Tipp auf eine Meldung/Ladesäule/Parkplatz auf der Karte: Details anzeigen. */
@@ -1737,24 +1986,28 @@ final class AppModel: ObservableObject {
             do {
                 let result = try await RouteFetcher.getRoutes(request.points, alternatives: false, profile: profile, avoid: avoid, startBearing: bearing)
                 guard navigationActive, let raw = result.routes.first else { return }
-                let route = request.finish(raw)
-                lastRoute = route
-                routeOptions = [route]
-                selectedRouteIndex = 0
-                map.setRoutes([route.geometry], selected: 0)
-                let newTracker = RouteProgressTracker(route: route)
-                tracker = newTracker
-                resetGuidanceExtras()
-                lastGoodFix = nil
-                instructions = RouteProgressTracker.previewInstructions(route)
-                announcer.reset()
+                installRerouted(request.finish(raw))
                 // Kein „Los geht's auf …“ mitten auf der Fahrt: die nächste Vorankündigung kommt von selbst.
                 say(L("Neue Route berechnet."), clips: ["msg.newroute"])
-                loadSpeedLimits(route)
             } catch {
                 showToast(String(localized: "Neuberechnung fehlgeschlagen."))
             }
         }
+    }
+
+    /** Neue Route während der Navigation übernehmen (Neuberechnung, Stau-Umfahrung). */
+    private func installRerouted(_ route: OsrmRoute) {
+        lastRoute = route
+        routeOptions = [route]
+        selectedRouteIndex = 0
+        map.setRoutes([route.geometry], selected: 0)
+        tracker = RouteProgressTracker(route: route)
+        resetGuidanceExtras()
+        lastGoodFix = nil
+        instructions = RouteProgressTracker.previewInstructions(route)
+        announcer.reset()
+        jamDetourOffer = nil
+        loadSpeedLimits(route)
     }
 
     private func updateHud(_ current: LatLon, _ tracker: RouteProgressTracker) {

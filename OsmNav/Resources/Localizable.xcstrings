@@ -65,6 +65,22 @@
         }
       }
     },
+    "${command}": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "${command}"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "${command}"
+          }
+        }
+      }
+    },
     "%@": {
       "localizations": {
         "de": {
@@ -241,6 +257,38 @@
         }
       }
     },
+    "%@ voraus": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ voraus"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ ahead"
+          }
+        }
+      }
+    },
+    "%@ voraus. Eine Umfahrung spart etwa %lld Minuten.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ voraus. Eine Umfahrung spart etwa %lld Minuten."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ ahead. A detour saves about %lld minutes."
+          }
+        }
+      }
+    },
     "%@ · %@": {
       "localizations": {
         "de": {
@@ -301,6 +349,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "%@ · then %@"
+          }
+        }
+      }
+    },
+    "%@ · los um %@": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ · los um %@"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ · left at %@"
           }
         }
       }
@@ -685,6 +749,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "%lld m"
+          }
+        }
+      }
+    },
+    "%lld min": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld min"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld min"
           }
         }
       }
@@ -1165,6 +1245,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Caution, speed limit %lld."
+          }
+        }
+      }
+    },
+    "Achtung, auf der Route ist eine Vollsperrung gemeldet.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Achtung, auf der Route ist eine Vollsperrung gemeldet."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Caution, a full closure is reported on the route."
           }
         }
       }
@@ -1793,6 +1889,38 @@
         }
       }
     },
+    "Ansagen an": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ansagen an"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Voice on"
+          }
+        }
+      }
+    },
+    "Ansagen aus": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ansagen aus"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Voice off"
+          }
+        }
+      }
+    },
     "Ansagen ein-/ausschalten": {
       "localizations": {
         "de": {
@@ -1837,6 +1965,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Announcements are on again."
+          }
+        }
+      }
+    },
+    "Ansicht": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ansicht"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "View"
           }
         }
       }
@@ -2077,6 +2221,54 @@
           "stringUnit": {
             "state": "translated",
             "value": "On your route"
+          }
+        }
+      }
+    },
+    "Auf deiner Route gibt es %lld Staumeldungen.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Auf deiner Route gibt es %lld Staumeldungen."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "There are %lld jam reports on your route."
+          }
+        }
+      }
+    },
+    "Auf deiner Route gibt es eine Staumeldung.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Auf deiner Route gibt es eine Staumeldung."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "There is one jam report on your route."
+          }
+        }
+      }
+    },
+    "Auf den Autobahnen deiner Route ist alles frei.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Auf den Autobahnen deiner Route ist alles frei."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The motorways on your route are clear."
           }
         }
       }
@@ -2845,6 +3037,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Ends the current navigation."
+          }
+        }
+      }
+    },
+    "Befehl": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Befehl"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Command"
           }
         }
       }
@@ -3825,6 +4033,22 @@
         }
       }
     },
+    "Die Reihenfolge ist schon die kürzeste.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Die Reihenfolge ist schon die kürzeste."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The order is already the shortest."
+          }
+        }
+      }
+    },
     "Die Tour-Datei fehlt.": {
       "localizations": {
         "de": {
@@ -3853,6 +4077,38 @@
           "stringUnit": {
             "state": "translated",
             "value": "The new language applies the next time you open LumoGo — for the interface, announcements and voice. Widgets follow after their next update."
+          }
+        }
+      }
+    },
+    "Die nächste Meldung: %@ in %lld Kilometern.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Die nächste Meldung: %@ in %lld Kilometern."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Next report: %@ in %lld kilometers."
+          }
+        }
+      }
+    },
+    "Die nächste Meldung: %@, direkt vor dir.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Die nächste Meldung: %@, direkt vor dir."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Next report: %@, right ahead of you."
           }
         }
       }
@@ -4913,6 +5169,22 @@
         }
       }
     },
+    "Favoriten": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Favoriten"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Favorites"
+          }
+        }
+      }
+    },
     "Favoriten & Routen": {
       "localizations": {
         "de": {
@@ -5265,6 +5537,22 @@
         }
       }
     },
+    "Für die aktuelle Route liegen keine Verkehrsmeldungen vor.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Für die aktuelle Route liegen keine Verkehrsmeldungen vor."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "There are no traffic reports for the current route."
+          }
+        }
+      }
+    },
     "Für diese Fahrt wurde keine Strecke aufgezeichnet.": {
       "localizations": {
         "de": {
@@ -5277,6 +5565,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "No track was recorded for this trip."
+          }
+        }
+      }
+    },
+    "Für diese Route liegen keine Verkehrsmeldungen vor.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Für diese Route liegen keine Verkehrsmeldungen vor."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "There are no traffic reports for this route."
           }
         }
       }
@@ -6466,6 +6770,22 @@
         }
       }
     },
+    "Ich suche eine Umfahrung.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ich suche eine Umfahrung."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Looking for a detour."
+          }
+        }
+      }
+    },
     "Import fehlgeschlagen.": {
       "localizations": {
         "de": {
@@ -6590,6 +6910,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Heading up"
+          }
+        }
+      }
+    },
+    "In LumoGo öffnen": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "In LumoGo öffnen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Open in LumoGo"
           }
         }
       }
@@ -7234,6 +7570,22 @@
         }
       }
     },
+    "Keine schnellere Umfahrung gefunden – die Route bleibt.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Keine schnellere Umfahrung gefunden – die Route bleibt."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No faster detour found – keeping the route."
+          }
+        }
+      }
+    },
     "Keine weiteren Infos in OpenStreetMap eingetragen.": {
       "localizations": {
         "de": {
@@ -7874,6 +8226,22 @@
         }
       }
     },
+    "Liegt während der Fahrt ein Stau mit gemeldetem Zeitverlust vor dir, rechnet LumoGo eine Route an ihm vorbei. Spart sie mindestens die eingestellte Zeit, erscheint „Umfahrung spart … min“ mit Übernehmen/Nein und eine Ansage; der Vorschlag verschwindet nach 90 Sekunden. Ohne Nachfrage: Die Umfahrung wird gleich übernommen. Per Siri: „LumoGo Stau umfahren“.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Liegt während der Fahrt ein Stau mit gemeldetem Zeitverlust vor dir, rechnet LumoGo eine Route an ihm vorbei. Spart sie mindestens die eingestellte Zeit, erscheint „Umfahrung spart … min“ mit Übernehmen/Nein und eine Ansage; der Vorschlag verschwindet nach 90 Sekunden. Ohne Nachfrage: Die Umfahrung wird gleich übernommen. Per Siri: „LumoGo Stau umfahren“."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "If a jam with a reported delay lies ahead while driving, LumoGo calculates a route around it. If it saves at least the set time, “Detour saves … min” appears with Accept/No and an announcement; the suggestion disappears after 90 seconds. Without asking: the detour is taken right away. Via Siri: “LumoGo avoid jam”."
+          }
+        }
+      }
+    },
     "Lila": {
       "localizations": {
         "de": {
@@ -7998,6 +8366,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "LumoGo controls Apple’s Music app (Apple Music and songs on the iPhone). This needs access to your media library."
+          }
+        }
+      }
+    },
+    "LumoGo-Befehl": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "LumoGo-Befehl"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "LumoGo command"
           }
         }
       }
@@ -8450,6 +8834,22 @@
         }
       }
     },
+    "Mindestens sparen": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mindestens sparen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Save at least"
+          }
+        }
+      }
+    },
     "Mint": {
       "localizations": {
         "de": {
@@ -8803,6 +9203,22 @@
         }
       }
     },
+    "Nach Umsortieren neu berechnen": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nach Umsortieren neu berechnen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Recalculate after reordering"
+          }
+        }
+      }
+    },
     "Nach dem Entsperren zeigen": {
       "localizations": {
         "de": {
@@ -8927,6 +9343,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "End navigation"
+          }
+        }
+      }
+    },
+    "Navigation beenden, nächste Anweisung, Verkehrslage, Stau umfahren, zurück zum Start, Ansagen an/aus.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Navigation beenden, nächste Anweisung, Verkehrslage, Stau umfahren, zurück zum Start, Ansagen an/aus."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stop navigation, next instruction, traffic, avoid jam, back to start, voice on/off."
           }
         }
       }
@@ -9344,6 +9776,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "No home saved yet — set one in your favorites."
+          }
+        }
+      }
+    },
+    "Noch keine Fahrt, zu der es zurückgehen könnte.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Noch keine Fahrt, zu der es zurückgehen könnte."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No trip yet to return to."
           }
         }
       }
@@ -9920,6 +10368,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "No group"
+          }
+        }
+      }
+    },
+    "Ohne Nachfrage übernehmen": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ohne Nachfrage übernehmen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Accept without asking"
           }
         }
       }
@@ -10964,6 +11428,38 @@
         }
       }
     },
+    "Reihenfolge optimieren": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reihenfolge optimieren"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Optimize order"
+          }
+        }
+      }
+    },
+    "Reihenfolge optimiert.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reihenfolge optimiert."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Order optimized."
+          }
+        }
+      }
+    },
     "Restaurant": {
       "localizations": {
         "de": {
@@ -11168,6 +11664,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Saving route offline (≈ %@ tiles) — keep the app open meanwhile."
+          }
+        }
+      }
+    },
+    "Route zurück zum Start wird berechnet.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Route zurück zum Start wird berechnet."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Calculating the route back to the start."
           }
         }
       }
@@ -12596,6 +13108,22 @@
         }
       }
     },
+    "Startpunkt": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Startpunkt"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Starting point"
+          }
+        }
+      }
+    },
     "Statistik": {
       "localizations": {
         "de": {
@@ -12640,6 +13168,54 @@
           "stringUnit": {
             "state": "translated",
             "value": "Jams & accidents"
+          }
+        }
+      }
+    },
+    "Stau umfahren": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stau umfahren"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Avoid jam"
+          }
+        }
+      }
+    },
+    "Stau-Umfahrung": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stau-Umfahrung"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jam detour"
+          }
+        }
+      }
+    },
+    "Stau-Umfahrung vorschlagen": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stau-Umfahrung vorschlagen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Suggest jam detour"
           }
         }
       }
@@ -13040,6 +13616,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Search & routing: waiting for the previous pack to finish"
+          }
+        }
+      }
+    },
+    "Suche auf der Route": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Suche auf der Route"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Search along the route"
           }
         }
       }
@@ -13812,6 +14404,70 @@
         }
       }
     },
+    "Umfahrung gerade nicht möglich.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Umfahrung gerade nicht möglich."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A detour is not possible right now."
+          }
+        }
+      }
+    },
+    "Umfahrung spart ≈ %lld min": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Umfahrung spart ≈ %lld min"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Detour saves ≈ %lld min"
+          }
+        }
+      }
+    },
+    "Umfahrung übernommen, spart etwa %lld Minuten.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Umfahrung übernommen, spart etwa %lld Minuten."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Detour taken, it saves about %lld minutes."
+          }
+        }
+      }
+    },
+    "Umfahrung übernommen.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Umfahrung übernommen."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Detour taken."
+          }
+        }
+      }
+    },
     "Umkreissuche fehlgeschlagen.": {
       "localizations": {
         "de": {
@@ -14212,6 +14868,22 @@
         }
       }
     },
+    "Vor dir ist kein Stau gemeldet, den man umfahren müsste.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vor dir ist kein Stau gemeldet, den man umfahren müsste."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No jam is reported ahead that would need a detour."
+          }
+        }
+      }
+    },
     "Vorankündigungen": {
       "localizations": {
         "de": {
@@ -14548,6 +15220,22 @@
         }
       }
     },
+    "Wie geht es weiter": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wie geht es weiter"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "What's next"
+          }
+        }
+      }
+    },
     "Wie geht es weiter?": {
       "localizations": {
         "de": {
@@ -14576,6 +15264,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Same as iPhone"
+          }
+        }
+      }
+    },
+    "Wie ist der Verkehr": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wie ist der Verkehr"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "How is the traffic"
           }
         }
       }
@@ -14868,6 +15572,22 @@
         }
       }
     },
+    "Ziel bleibt zuletzt": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ziel bleibt zuletzt"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Destination stays last"
+          }
+        }
+      }
+    },
     "Ziel erreichen": {
       "localizations": {
         "de": {
@@ -14880,6 +15600,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Reach destination"
+          }
+        }
+      }
+    },
+    "Ziele & Zwischenstopps": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ziele & Zwischenstopps"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Destinations & stops"
           }
         }
       }
@@ -15140,6 +15876,38 @@
         }
       }
     },
+    "Zurück zum Start": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zurück zum Start"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Back to start"
+          }
+        }
+      }
+    },
+    "Zurück zum Start: Nach einer Fahrt steht bis zu 24 Stunden lang unter der Suchleiste ein Knopf, der dich mit einem Tipp zum Startpunkt zurückbringt (auch per Siri: „LumoGo zurück zum Start“). Reihenfolge optimieren: Ab zwei Zwischenstopps bringt ein Tipp die Stopps in die kürzeste Reihenfolge, das Ziel bleibt zuletzt; geht auch mit sehr vielen Stopps und ohne Internet (dann grob nach Luftlinie). Umsortieren: Ziele mit dem Griff rechts verschieben, die Route wird danach gleich neu berechnet.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zurück zum Start: Nach einer Fahrt steht bis zu 24 Stunden lang unter der Suchleiste ein Knopf, der dich mit einem Tipp zum Startpunkt zurückbringt (auch per Siri: „LumoGo zurück zum Start“). Reihenfolge optimieren: Ab zwei Zwischenstopps bringt ein Tipp die Stopps in die kürzeste Reihenfolge, das Ziel bleibt zuletzt; geht auch mit sehr vielen Stopps und ohne Internet (dann grob nach Luftlinie). Umsortieren: Ziele mit dem Griff rechts verschieben, die Route wird danach gleich neu berechnet."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Back to start: after a trip, a button under the search bar takes you back to the starting point with one tap for up to 24 hours (also via Siri: “LumoGo back to start”). Optimize order: from two stops on, one tap puts the stops in the shortest order, the destination stays last; works with very many stops and without internet (then roughly by straight-line distance). Reordering: move destinations with the handle on the right, the route is recalculated right away."
+          }
+        }
+      }
+    },
     "Zurücksetzen": {
       "localizations": {
         "de": {
@@ -15152,6 +15920,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Reset"
+          }
+        }
+      }
+    },
+    "Zusammen etwa %lld Minuten Verzögerung.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zusammen etwa %lld Minuten Verzögerung."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "About %lld minutes of delay in total."
           }
         }
       }
@@ -15733,6 +16517,54 @@
         }
       }
     },
+    "Öffne ${command}": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Öffne ${command}"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Open ${command}"
+          }
+        }
+      }
+    },
+    "Öffne LumoGo und versuche es noch einmal.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Öffne LumoGo und versuche es noch einmal."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Open LumoGo and try again."
+          }
+        }
+      }
+    },
+    "Öffnet LumoGo mit Suche auf der Route, Verkehrslage, Wetter, Musik, Markierungen, Fahrtenbuch, Parkplatz oder Favoriten – oder optimiert die Reihenfolge der Ziele.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Öffnet LumoGo mit Suche auf der Route, Verkehrslage, Wetter, Musik, Markierungen, Fahrtenbuch, Parkplatz oder Favoriten – oder optimiert die Reihenfolge der Ziele."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Opens LumoGo with search along the route, traffic, weather, music, markers, trip log, parking or favorites – or optimizes the order of the destinations."
+          }
+        }
+      }
+    },
     "Öffnet LumoGo mit der Suchleiste.": {
       "localizations": {
         "de": {
@@ -15841,6 +16673,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Avg. per trip"
+          }
+        }
+      }
+    },
+    "Übernehmen": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Übernehmen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Accept"
           }
         }
       }
@@ -16117,6 +16965,22 @@
         }
       }
     },
+    "„Reihenfolge optimieren“": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "„Reihenfolge optimieren“"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "“Optimize order”"
+          }
+        }
+      }
+    },
     "„Route offline sichern“": {
       "localizations": {
         "de": {
@@ -16177,6 +17041,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "“What’s next with LumoGo”"
+          }
+        }
+      }
+    },
+    "„Zurück zum Start“ anbieten": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "„Zurück zum Start“ anbieten"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Offer “Back to start”"
           }
         }
       }
