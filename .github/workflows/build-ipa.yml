@@ -21,16 +21,27 @@ jobs:
             -destination 'generic/platform=iOS' \
             -derivedDataPath build \
             CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" \
-            build 2>&1 | tail -n 60
-          test -d build/Build/Products/Release-iphoneos/OsmNav.app
+            build > build.log 2>&1 || true
+          grep -E "error:|BUILD (SUCCEEDED|FAILED)" build.log | sort -u | head -n 300 || true
+          grep -q "BUILD SUCCEEDED" build.log && test -f build/Build/Products/Release-iphoneos/OsmNav.app/Info.plist
+
+      - name: Build-Log hochladen
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: build-log
+          path: build.log
 
       - name: IPA packen
         run: |
+          APP=build/Build/Products/Release-iphoneos/OsmNav.app
+          V=$(/usr/libexec/PlistBuddy -c "Print CFBundleShortVersionString" "$APP/Info.plist")
+          echo "VERSION=$V" >> "$GITHUB_ENV"
           mkdir -p Payload
-          cp -R build/Build/Products/Release-iphoneos/OsmNav.app Payload/
+          cp -R "$APP" Payload/
           zip -qry LumoGo.ipa Payload
 
       - uses: actions/upload-artifact@v4
         with:
-          name: LumoGo-ipa
+          name: LumoGo-${{ env.VERSION }}-ipa
           path: LumoGo.ipa
