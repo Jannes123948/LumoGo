@@ -43,7 +43,7 @@ struct ContentView: View {
 
     var body: some View {
         GeometryReader { screen in
-            mainStack(width: screen.size.width)
+            mainStack(width: screen.size.width, height: screen.size.height + screen.safeAreaInsets.top + screen.safeAreaInsets.bottom)
                 .onAppear { updateLandscapeInset(screen.size.width) }
                 .onChange(of: screen.size.width) { updateLandscapeInset($0) }
                 .onChange(of: landscape) { _ in updateLandscapeInset(screen.size.width) }
@@ -67,7 +67,7 @@ struct ContentView: View {
     }
 
     @ViewBuilder
-    private func mainStack(width: CGFloat) -> some View {
+    private func mainStack(width: CGFloat, height: CGFloat) -> some View {
         ZStack {
             MapViewRepresentable(
                 controller: model.map,
@@ -122,6 +122,12 @@ struct ContentView: View {
                     }
                 } else {
                     SearchPanel(onOpenDownloads: { sheet = .offline })
+                        // Unterkante der oberen Karten → Rand oben beim Einpassen der Route.
+                        .background(GeometryReader { geo in
+                            Color.clear
+                                .onAppear { model.setRouteOverlay(top: geo.frame(in: .global).maxY) }
+                                .onChange(of: geo.frame(in: .global).maxY) { model.setRouteOverlay(top: $0) }
+                        })
                     if settings.offlineMapsOnly || settings.fullyOffline {
                         Label(settings.fullyOffline ? "Komplett offline" : "Nur Offline-Karten", systemImage: "wifi.slash")
                             .font(.caption.weight(.semibold))
@@ -166,7 +172,15 @@ struct ContentView: View {
                 if model.navigationActive {
                     navColumn(NavBottomBar(), width: width)
                 } else if !model.waypoints.isEmpty {
-                    RoutePanel()
+                    // Höchstens gut die Hälfte des Bildschirms, damit die Route sichtbar bleibt; das
+                    // Panel bekommt seinen Platz vor den Kartenknöpfen (die weichen, siehe leftButtons).
+                    CappedHeight(cap: height * 0.55) { RoutePanel() }
+                        .layoutPriority(1)
+                        .background(GeometryReader { geo in
+                            Color.clear
+                                .onAppear { model.setRouteOverlay(bottom: height - geo.frame(in: .global).minY) }
+                                .onChange(of: geo.frame(in: .global).minY) { model.setRouteOverlay(bottom: height - $0) }
+                        })
                 }
             }
             .padding(.horizontal, 12)
@@ -317,22 +331,35 @@ struct ContentView: View {
         }
     }
 
+    /** Bei wenig Höhe (Routen-Panel offen, große Schrift) nur die wichtigsten Knöpfe — sonst schob die
+     *  Knopfspalte das Panel unten aus dem Bildschirm. */
     private var leftButtons: some View {
         GlassGroup {
-        VStack(spacing: 10) {
+            ViewThatFits(in: .vertical) {
+                VStack(spacing: 10) { leftButtonItems(compact: false) }
+                VStack(spacing: 10) { leftButtonItems(compact: true) }
+                EmptyView()
+            }
+        }
+    }
+
+    @ViewBuilder
+    private func leftButtonItems(compact: Bool) -> some View {
             if settings.parkingMemory, model.parkedCar != nil {
                 MapButton(symbol: "car.fill") { sheet = .parking }
                     .accessibilityLabel("Mein Auto")
                     .transition(.scale.combined(with: .opacity))
             }
-            MapButton(symbol: "location.magnifyingglass") { sheet = .nearby }
+            if !compact {
+                MapButton(symbol: "location.magnifyingglass") { sheet = .nearby }
+            }
             MapButton(symbol: "star.fill") { sheet = .favorites }
-            MapButton(symbol: "mappin.and.ellipse") { sheet = .markers }
-                .accessibilityLabel("Markierungen")
-            MapButton(symbol: "icloud.and.arrow.down") { sheet = .offline }
+            if !compact {
+                MapButton(symbol: "mappin.and.ellipse") { sheet = .markers }
+                    .accessibilityLabel("Markierungen")
+                MapButton(symbol: "icloud.and.arrow.down") { sheet = .offline }
+            }
             MapButton(symbol: "gearshape.fill") { sheet = .settings }
-        }
-        }
     }
 
     /** Nach [restScreenSeconds] ohne Tippen während der Navigation auf den Ruhe-Bildschirm wechseln. */
@@ -370,6 +397,7 @@ struct ContentView: View {
             ViewThatFits(in: .vertical) {
                 VStack(spacing: 10) { rightButtonItems }
                 HStack(spacing: 10) { rightButtonItems }
+                EmptyView()
             }
         }
     }
@@ -451,6 +479,21 @@ struct MapButton: View {
 extension View {
     /** Abgerundete "Karte" als Hintergrund für Panels über der Karte — Liquid Glass ab iOS 26. */
     func card() -> some View { glassCard() }
+}
+
+/** Begrenzt die angebotene Höhe, ohne (wie `.frame(maxHeight:)`) selbst größer als der Inhalt zu werden. */
+struct CappedHeight: Layout {
+    let cap: CGFloat
+
+    func sizeThatFits(proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) -> CGSize {
+        guard let child = subviews.first else { return .zero }
+        let height = min(proposal.height ?? cap, cap)
+        return child.sizeThatFits(ProposedViewSize(width: proposal.width, height: height))
+    }
+
+    func placeSubviews(in bounds: CGRect, proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) {
+        subviews.first?.place(at: bounds.origin, proposal: ProposedViewSize(width: bounds.width, height: bounds.height))
+    }
 }
 
 /** Hülle für `.fullScreenCover(item:)`. */

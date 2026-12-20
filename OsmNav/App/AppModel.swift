@@ -249,6 +249,8 @@ final class AppModel: ObservableObject {
             // Karte verschieben schließt Suchliste + Tastatur (wie bei Google/Apple Maps).
             if self.showSearchResults || self.searchFocused { self.dismissSearch() }
             if self.followEnabled { self.followEnabled = false }
+            // Selbst verschoben: nicht mehr automatisch nachführen.
+            self.routeFit = nil
         }
         roadSnapper.onUpdate = { [weak self] in self?.roadSnapperUpdated() }
         LockScreenNav.shared.onNotice = { [weak self] text in self?.showToast(text) }
@@ -955,9 +957,26 @@ final class AppModel: ObservableObject {
         }
     }
 
+    /** Unterkante der oberen Karten / Höhe des Routen-Panels (gemessen in ContentView). */
+    private var overlayTop: CGFloat = 160
+    private var overlayBottom: CGFloat = 320
+    /** Zuletzt eingepasste Route + Zeitpunkt: wächst das Panel kurz danach (Wetter, Höhenprofil), neu einpassen. */
+    private var routeFit: (routeId: UUID, at: Date)?
+
     private func fitRouteInView(_ route: OsrmRoute) {
-        // Platz für Suchleiste (oben) und Routen-Panel (unten); schrumpft bei wenig Platz (siehe fit).
-        map.fit(route.geometry, top: 160, bottom: 320, side: 50)
+        // Freier Bereich zwischen oberen Karten, Routen-Panel und den Knopfspalten links/rechts (12 + 48 + Luft).
+        map.fit(route.geometry, top: overlayTop + 16, bottom: overlayBottom + 16, side: 76)
+        routeFit = (route.id, Date())
+    }
+
+    /** Neue Maße der Karten über der Karte; kurz nach dem Berechnen die Route nachführen. */
+    func setRouteOverlay(top: CGFloat? = nil, bottom: CGFloat? = nil) {
+        var changed = false
+        if let top, top.isFinite, top > 0, abs(top - overlayTop) > 1 { overlayTop = top; changed = true }
+        if let bottom, bottom.isFinite, bottom > 0, abs(bottom - overlayBottom) > 1 { overlayBottom = bottom; changed = true }
+        guard changed, !navigationActive, let route = lastRoute, let fit = routeFit, fit.routeId == route.id,
+              Date().timeIntervalSince(fit.at) < 4 else { return }
+        map.fit(route.geometry, top: overlayTop + 16, bottom: overlayBottom + 16, side: 76)
     }
 
     /** Grobes Höhenprofil (Open-Elevation) — eine verspätete Antwort für eine bereits
@@ -2024,7 +2043,7 @@ final class AppModel: ObservableObject {
         hud = NavHudState(
             distanceText: FormatUtils.formatDistance(distanceToNext),
             instruction: next.instruction,
-            icon: ManeuverIconResolver.resolve(type: next.maneuverType, modifier: next.maneuverModifier),
+            icon: ManeuverIconResolver.resolve(type: next.maneuverType, modifier: next.maneuverModifier, exit: next.exit),
             etaText: FormatUtils.formatEta(remainingDuration),
             summaryText: "\(FormatUtils.formatDistance(remainingDistance)) · \(FormatUtils.formatDuration(remainingDuration))",
             // Spurempfehlung erst kurz vor der Abzweigung (wie Google Maps).

@@ -898,9 +898,9 @@ final class MapController: NSObject, MLNMapViewDelegate, UIGestureRecognizerDele
         let inset = mapView.contentInset
         let freeHeight = max(mapView.bounds.height - inset.top - inset.bottom, 1)
         let freeWidth = max(mapView.bounds.width - inset.left - inset.right, 1)
-        // Ränder zusammen höchstens 60 % der freien Höhe bzw. 40 % der freien Breite.
-        let vertical = min(1, freeHeight * 0.6 / max(top + bottom, 1))
-        let horizontal = min(1, freeWidth * 0.4 / max(2 * side, 1))
+        // Ränder zusammen höchstens 85 % der freien Höhe bzw. 45 % der freien Breite (Rest bleibt für die Route).
+        let vertical = min(1, freeHeight * 0.85 / max(top + bottom, 1))
+        let horizontal = min(1, freeWidth * 0.45 / max(2 * side, 1))
         let padding = UIEdgeInsets(top: top * vertical, left: side * horizontal, bottom: bottom * vertical, right: side * horizontal)
         if valid.count >= 2 {
             var coords = valid.map(\.coordinate)

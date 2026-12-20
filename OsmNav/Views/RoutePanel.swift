@@ -10,6 +10,31 @@ struct RoutePanel: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 10) {
+            // Passt alles, wie bisher; sonst scrollt der Inhalt und die Knöpfe bleiben unten sichtbar
+            // (große Schrift, Mini-Player und Ziel-Liste oben: das Panel ragte unten aus dem Bildschirm).
+            ViewThatFits(in: .vertical) {
+                details
+                ScrollView(showsIndicators: true) { details }
+            }
+            actionButtons
+        }
+        .padding(14)
+        .card()
+        .sheet(isPresented: $model.showInstructions) {
+            InstructionsSheet(instructions: model.instructions, route: model.lastRoute)
+                .environmentObject(settings)
+        }
+        .alert("Route speichern", isPresented: $savingRoute) {
+            TextField("Name", text: $routeName)
+            Button("Abbrechen", role: .cancel) {}
+            Button("Speichern") { model.saveCurrentRoute(name: routeName) }
+        } message: {
+            Text("Unter „Favoriten & Routen“ jederzeit wieder abrufbar.")
+        }
+    }
+
+    private var details: some View {
+        VStack(alignment: .leading, spacing: 10) {
             Picker("Profil", selection: $settings.routingProfile) {
                 ForEach(RoutingProfile.allCases) { profile in
                     Label(profile.label, systemImage: profile.symbol).tag(profile)
@@ -125,7 +150,11 @@ struct RoutePanel: View {
                 }
                 .font(.subheadline)
             }
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+    }
 
+    private var actionButtons: some View {
             HStack(spacing: 10) {
                 Button {
                     model.calculateRoute()
@@ -148,20 +177,6 @@ struct RoutePanel: View {
                 .disabled(model.lastRoute == nil)
             }
             .controlSize(.large)
-        }
-        .padding(14)
-        .card()
-        .sheet(isPresented: $model.showInstructions) {
-            InstructionsSheet(instructions: model.instructions, route: model.lastRoute)
-                .environmentObject(settings)
-        }
-        .alert("Route speichern", isPresented: $savingRoute) {
-            TextField("Name", text: $routeName)
-            Button("Abbrechen", role: .cancel) {}
-            Button("Speichern") { model.saveCurrentRoute(name: routeName) }
-        } message: {
-            Text("Unter „Favoriten & Routen“ jederzeit wieder abrufbar.")
-        }
     }
 }
 

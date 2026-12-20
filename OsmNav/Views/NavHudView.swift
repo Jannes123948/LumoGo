@@ -83,11 +83,96 @@ struct ManeuverIcon: View {
     let size: CGFloat
 
     var body: some View {
-        Image(systemName: icon.symbolName)
-            .font(.system(size: size, weight: .bold))
-            .frame(width: size * 1.25, height: size * 1.25)
-            .rotationEffect(.degrees(icon.rotationDegrees))
-            .scaleEffect(x: icon.mirrored ? -1 : 1, y: 1)
+        if let angle = icon.roundaboutAngle {
+            RoundaboutGlyph(angle: angle, exit: icon.roundaboutExit)
+                .frame(width: size * 1.25, height: size * 1.25)
+        } else {
+            Image(systemName: icon.symbolName)
+                .font(.system(size: size, weight: .bold))
+                .frame(width: size * 1.25, height: size * 1.25)
+                .rotationEffect(.degrees(icon.rotationDegrees))
+                .scaleEffect(x: icon.mirrored ? -1 : 1, y: 1)
+        }
+    }
+}
+
+/**
+ * Kreisverkehr-Symbol wie ein Verkehrszeichen-Piktogramm: blasser Ring, Einfahrt von unten, der zu
+ * fahrende Bogen (gegen den Uhrzeigersinn, Rechtsverkehr) kräftig bis zur Ausfahrt mit Pfeilspitze,
+ * Nummer der Ausfahrt in der Mitte. Statt des SF-Symbols, das nicht nach Kreisverkehr aussah.
+ */
+struct RoundaboutGlyph: View {
+    let angle: Double
+    let exit: Int?
+
+    struct Paths {
+        let ring: Path
+        let route: Path
+        let head: Path
+        let lineWidth: CGFloat
+        let ringWidth: CGFloat
+        let radius: CGFloat
+    }
+
+    /** Punkt auf dem Kreis um `center` mit Radius `r`, Winkel im Uhrzeigersinn ab oben. */
+    private static func point(_ center: CGPoint, _ r: CGFloat, _ degrees: Double) -> CGPoint {
+        let a = degrees * .pi / 180
+        return CGPoint(x: center.x + r * CGFloat(sin(a)), y: center.y - r * CGFloat(cos(a)))
+    }
+
+    static func paths(in rect: CGRect, angle: Double) -> Paths {
+        let s = min(rect.width, rect.height)
+        let c = CGPoint(x: rect.midX, y: rect.midY)
+        let r = s * 0.24
+        let outer = s * 0.43
+        let exitAngle = min(max(angle, -170), 150)
+
+        let ring = Path(ellipseIn: CGRect(x: c.x - r, y: c.y - r, width: 2 * r, height: 2 * r))
+
+        var route = Path()
+        route.move(to: point(c, s * 0.5, 180))
+        route.addLine(to: point(c, r, 180))
+        // Von unten (180°) gegen den Uhrzeigersinn über rechts nach oben/links bis zur Ausfahrt.
+        let steps = max(Int((180 - exitAngle) / 6), 1)
+        for i in 1...steps {
+            route.addLine(to: point(c, r, 180 - (180 - exitAngle) * Double(i) / Double(steps)))
+        }
+        let tip = point(c, outer, exitAngle)
+        let neck = point(c, outer - s * 0.1, exitAngle)
+        route.addLine(to: neck)
+
+        // Pfeilspitze nach außen.
+        let a = exitAngle * .pi / 180
+        let dir = CGVector(dx: sin(a), dy: -cos(a))
+        let normal = CGVector(dx: -dir.dy, dy: dir.dx)
+        let half = s * 0.12
+        var head = Path()
+        head.move(to: tip)
+        head.addLine(to: CGPoint(x: neck.x + normal.dx * half - dir.dx * s * 0.02, y: neck.y + normal.dy * half - dir.dy * s * 0.02))
+        head.addLine(to: CGPoint(x: neck.x - normal.dx * half - dir.dx * s * 0.02, y: neck.y - normal.dy * half - dir.dy * s * 0.02))
+        head.closeSubpath()
+
+        return Paths(ring: ring, route: route, head: head, lineWidth: s * 0.1, ringWidth: s * 0.07, radius: r)
+    }
+
+    var body: some View {
+        GeometryReader { geo in
+            let p = Self.paths(in: CGRect(origin: .zero, size: geo.size), angle: angle)
+            ZStack {
+                p.ring.stroke(style: StrokeStyle(lineWidth: p.ringWidth)).opacity(0.35)
+                p.route.stroke(style: StrokeStyle(lineWidth: p.lineWidth, lineCap: .round, lineJoin: .round))
+                p.head.fill()
+                if let exit {
+                    Text(verbatim: "\(exit)")
+                        .font(.system(size: p.radius * 1.05, weight: .heavy, design: .rounded))
+                        .minimumScaleFactor(0.5)
+                        .lineLimit(1)
+                        .frame(width: p.radius * 1.5)
+                        .position(x: geo.size.width / 2, y: geo.size.height / 2)
+                }
+            }
+        }
+        .accessibilityHidden(true)
     }
 }
 

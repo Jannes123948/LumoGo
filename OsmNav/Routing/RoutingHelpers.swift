@@ -33,6 +33,24 @@ enum ManeuverIconResolver {
         let symbolName: String
         let rotationDegrees: Double
         let mirrored: Bool
+        /** Kreisverkehr: Richtung der Ausfahrt (Grad im Uhrzeigersinn, 0 = geradeaus) → eigenes Symbol
+         *  `RoundaboutGlyph`; `symbolName` bleibt Ersatz für Widgets/Live-Aktivität. */
+        var roundaboutAngle: Double? = nil
+        var roundaboutExit: Int? = nil
+    }
+
+    /** OSRM-Richtung der Ausfahrt im Kreisverkehr → Winkel (Rechtsverkehr). */
+    static func roundaboutAngle(_ modifier: String?) -> Double {
+        switch modifier {
+        case "slight right": return 45
+        case "right": return 90
+        case "sharp right": return 135
+        case "slight left": return -45
+        case "left": return -90
+        case "sharp left": return -135
+        case "uturn": return -165
+        default: return 0
+        }
     }
 
     private static let roundaboutTypes: Set<String> = ["roundabout", "rotary", "roundabout turn", "exit roundabout", "exit rotary"]
@@ -44,14 +62,17 @@ enum ManeuverIconResolver {
      * sehr häufig) bekommt den normalen Abbiegepfeil; früher zeigte es das Gabel-Symbol, und beim
      * Rechtsabbiegen erschien so ein „anderes Symbol“ (Nutzermeldung).
      */
-    static func resolve(type: String, modifier: String?) -> Icon {
+    static func resolve(type: String, modifier: String?, exit: Int? = nil) -> Icon {
         let isLeft = modifier?.contains("left") ?? false
         let isRight = modifier?.contains("right") ?? false
+        if roundaboutTypes.contains(type) {
+            // Ausfahrt-Nummer nur beim Einfahren; „exit roundabout“ zeigt nur noch die Richtung.
+            let number = ["roundabout", "rotary"].contains(type) ? exit : nil
+            return Icon(symbolName: "arrow.triangle.turn.up.right.circle", rotationDegrees: 0, mirrored: false,
+                        roundaboutAngle: roundaboutAngle(modifier), roundaboutExit: number)
+        }
         if modifier == "uturn" { return Icon(symbolName: "arrow.uturn.down", rotationDegrees: 0, mirrored: false) }
         if type == "arrive" { return Icon(symbolName: "flag.checkered", rotationDegrees: 0, mirrored: false) }
-        if roundaboutTypes.contains(type) {
-            return Icon(symbolName: "arrow.triangle.turn.up.right.circle", rotationDegrees: 0, mirrored: false)
-        }
         if type == "merge" { return Icon(symbolName: "arrow.triangle.merge", rotationDegrees: 0, mirrored: false) }
         if branchTypes.contains(type) {
             if isLeft { return Icon(symbolName: "arrow.up.left", rotationDegrees: 0, mirrored: false) }

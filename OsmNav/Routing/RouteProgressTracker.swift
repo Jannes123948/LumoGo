@@ -409,7 +409,7 @@ final class RouteProgressTracker {
         return mergeSteps(route).map { step, _ in
             let item = PreviewInstruction(
                 text: step.instruction,
-                icon: ManeuverIconResolver.resolve(type: step.maneuverType, modifier: step.maneuverModifier),
+                icon: ManeuverIconResolver.resolve(type: step.maneuverType, modifier: step.maneuverModifier, exit: step.exit),
                 startMeters: startMeters,
                 distance: step.distance
             )
