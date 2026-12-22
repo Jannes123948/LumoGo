@@ -149,9 +149,6 @@ final class MapController: NSObject, MLNMapViewDelegate, UIGestureRecognizerDele
     /** Karte steht still: sichtbarer Ausschnitt (Süd, West, Nord, Ost) und Zoom — für OSM-Hinweise. */
     var onRegionIdle: ((Double, Double, Double, Double, Double) -> Void)?
 
-    /** Kartenmitte (Pin beim „Kartenfehler melden“). */
-    var centerPoint: LatLon? { mapView.map { LatLon($0.centerCoordinate) } }
-
     /**
      * Bildrate der Karte (30/60, Einstellung „Bildrate“). MapLibre wählt sonst selbst.
      */
