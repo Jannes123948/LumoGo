@@ -173,17 +173,19 @@ final class SeasonalEffectView: UIView {
         cell.lifetime = compact ? 9 : 24
         cell.velocity = compact ? 16 : (season.rises ? 38 : 42)
         cell.velocityRange = 14
-        // y wächst nach unten: π/2 = fallen, −π/2 = steigen.
-        cell.emissionLongitude = season.rises ? -.pi / 2 : .pi / 2
-        cell.emissionRange = .pi / 9
-        cell.xAcceleration = 3
-        cell.yAcceleration = season.rises ? -2 : 4
+        // Bei CAEmitterCell zeigt der Winkel 0 nach oben und π nach unten (π/2 flog seitwärts —
+        // Nutzermeldung). Die Schwerkraft (yAcceleration, y wächst nach unten) hält die Richtung zusätzlich.
+        cell.emissionLongitude = season.rises ? 0 : .pi
+        cell.emissionRange = .pi / 14
+        cell.xAcceleration = 0
+        cell.yAcceleration = (season.rises ? -1 : 1) * (compact ? 4 : 10)
         cell.spin = 0.3
         cell.spinRange = 0.9
-        cell.scale = compact ? 0.32 : 0.55
-        cell.scaleRange = compact ? 0.12 : 0.2
-        cell.alphaRange = 0.25
-        cell.alphaSpeed = -0.025
+        // Klein halten (Bild 56 pt): auf der Karte ≈ 15–25 pt, im Banner ≈ 10–16 pt.
+        cell.scale = compact ? 0.24 : 0.36
+        cell.scaleRange = compact ? 0.06 : 0.09
+        cell.alphaRange = 0.15
+        cell.alphaSpeed = -0.02
         return cell
     }
 
