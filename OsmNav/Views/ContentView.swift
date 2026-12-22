@@ -84,6 +84,11 @@ struct ContentView: View {
             )
             .ignoresSafeArea()
 
+            // Jahreszeiten-Deko (Schnee, Laub, Kürbisse …) über der Karte, unter allen Bedienelementen.
+            SeasonalOverlay(season: settings.seasonalDecor && !model.navigationActive ? Season.current() : nil)
+                .ignoresSafeArea()
+                .allowsHitTesting(false)
+
             VStack(spacing: 8) {
                 if model.navigationActive {
                     navColumn(NavHudView(), width: width)
@@ -261,6 +266,7 @@ struct ContentView: View {
         .onAppear {
             model.start()
             model.checkSharedInbox()
+            showSeasonGreeting()
             model.map.framesPerSecond = settings.glassFps
             TouchWatcher.install()
         }
@@ -268,6 +274,7 @@ struct ContentView: View {
         .onChange(of: scenePhase) { phase in
             if phase == .active {
                 model.checkSharedInbox()
+                showSeasonGreeting()
                 TouchWatcher.install()
                 // Nach dem Entsperren während der Navigation gleich die Vollbild-Navi (wie Apple Karten).
                 if wasInBackground, settings.restScreenOnUnlock { showRestScreen() }
@@ -365,6 +372,12 @@ struct ContentView: View {
             MapButton(symbol: "gearshape.fill") { sheet = .settings }
     }
 
+    /** Feiertagsgruß (Weihnachten, Silvester, Neujahr, Ostern, Halloween) einmal am Tag. */
+    private func showSeasonGreeting() {
+        guard settings.seasonalDecor, let text = Season.pendingGreeting() else { return }
+        model.showToast(text)
+    }
+
     /** Nach [restScreenSeconds] ohne Tippen während der Navigation auf den Ruhe-Bildschirm wechseln. */
     private func checkRestScreen() {
         let seconds = settings.restScreenSeconds
@@ -394,14 +407,43 @@ struct ContentView: View {
         }
     }
 
-    /** Übereinander, wenn genug Höhe da ist (Hochformat) — sonst nebeneinander (Querformat). */
+    /** Übereinander. Im Hochformat bei wenig Höhe (Navigation: Navi-Leiste oben, Ankunftsleiste unten)
+     *  zuerst die weniger wichtigen Knöpfe weglassen — früher rutschten sie dann als waagerechte Reihe
+     *  quer über die Karte (Nutzermeldung). Nur im Querformat nebeneinander. */
     private var rightButtons: some View {
         GlassGroup {
             ViewThatFits(in: .vertical) {
                 VStack(spacing: 10) { rightButtonItems }
-                HStack(spacing: 10) { rightButtonItems }
+                if landscape {
+                    HStack(spacing: 10) { rightButtonItems }
+                } else {
+                    VStack(spacing: 10) { reducedRightButtonItems(minimal: false) }
+                    VStack(spacing: 10) { reducedRightButtonItems(minimal: true) }
+                }
                 EmptyView()
             }
+        }
+    }
+
+    /** Wenig Platz: Kompass, Standort, HUD (Navigation) und 3D; ganz knapp nur Kompass und Standort. */
+    @ViewBuilder
+    private func reducedRightButtonItems(minimal: Bool) -> some View {
+        if showCompass {
+            CompassButton(direction: model.mapDirection, northUp: model.northUpNavigation) { model.compassTapped() }
+        }
+        if !minimal {
+            if model.navigationActive {
+                MapButton(text: "HUD") { headUp = .headUp }
+                    .accessibilityLabel("Head-up-Anzeige")
+            } else if settings.newDesign {
+                MoreMapMenu(open: { sheet = $0 }, miniPlayerShown: $miniPlayerShown, weatherPillShown: $weatherPillShown)
+            }
+            if settings.mapEngine.supports3D {
+                MapButton(text: model.is3DEnabled ? "2D" : "3D") { model.toggle3D() }
+            }
+        }
+        if !model.followEnabled {
+            MapButton(symbol: "location.fill") { model.recenter() }
         }
     }
 
@@ -501,6 +543,15 @@ struct MapButton: View {
 extension View {
     /** Abgerundete "Karte" als Hintergrund für Panels über der Karte — Liquid Glass ab iOS 26. */
     func card() -> some View { glassCard() }
+}
+
+/** Jahreszeiten-Deko als SwiftUI-Ansicht (`SeasonalEffectView`, CAEmitterLayer). */
+struct SeasonalOverlay: UIViewRepresentable {
+    let season: Season?
+
+    func makeUIView(context: Context) -> SeasonalEffectView { SeasonalEffectView() }
+
+    func updateUIView(_ view: SeasonalEffectView, context: Context) { view.set(season) }
 }
 
 /** Begrenzt die angebotene Höhe, ohne (wie `.frame(maxHeight:)`) selbst größer als der Inhalt zu werden. */

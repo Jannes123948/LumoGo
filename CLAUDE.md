@@ -52,6 +52,9 @@ sind dort aufgegangen (die alten Intents gibt es noch für die Kurzbefehle-App).
 | Stau-Umfahrung während der Fahrt | `AppModel.checkJamDetour` (nach jedem Laden der Verkehrslage; Valhalla-Sperrflächen auf dem Stau, Vergleich mit Restzeit + Verzögerung), `JamDetourBanner` (`MotorwayBar.swift`), `installRerouted` (gemeinsam mit `reroute`) |
 | Zurück zum Start | `ReturnTripStore`/`ReturnTripStart` (`Routing/StopOptimizer.swift`), `AppModel.rememberTripStart/startReturnTrip`, `ReturnTripChip` (`SearchPanel.swift`) |
 | Reihenfolge optimieren | `StopOptimizer` (OSRM `trip` mit `source=first&destination=last`, offline nächster Nachbar + 2-opt), Knopf in `WaypointsCard`; Umsortieren berechnet neu (`recalcAfterReorder`) |
+| Neues Design (Beta) | `Views/NewDesign.swift` (`MoreMapMenu`, `CompactRoutePanel`, `CompactWaypointsCard`, `InfoChip`), Schalter `newDesign` (Einstellungen → Aussehen) |
+| Jahreszeiten-Deko | `Map/SeasonalDecor.swift` (`Season`, `SeasonalEffectView` = CAEmitterLayer, auch in der iOS-12-Kopie), `SeasonalOverlay` in `ContentView`, Schalter `seasonalDecor` (Design & Farben) |
+| 3D nach der Kreuzung | `AppModel.updateNavFlat` (flach nur ≈ 15 s vor dem Manöver, nach 60 m wieder 3D) |
 | Einstellungen als Menüs | `Views/SettingsView.swift`: Navigation, Karte, Design & Farben, Suche & Orte sind Hubs mit Unterseiten. **Nur „Sprachausgabe“ und „Tempolimit“ sind noch einseitig.** |
 
 ## Bekannte Eigenheiten / Fallstricke

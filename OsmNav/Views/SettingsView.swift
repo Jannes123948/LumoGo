@@ -497,6 +497,11 @@ private struct DesignSettingsPage: View {
                     }
                 }
             }
+            Section {
+                SettingToggle("Jahreszeiten-Deko", symbol: "snowflake", color: .cyan, isOn: $settings.seasonalDecor)
+            } footer: {
+                Text("Schnee im Winter und im Advent, Feuerwerk an Silvester, Ostereier zu Ostern, Blüten im Frühling, Schmetterlinge im Sommer, Laub im Herbst und Kürbisse zu Halloween – leise über der Karte, nur ohne Navigation. Dazu ein Gruß an Feiertagen.")
+            }
             if LiquidGlass.isAvailable {
                 Section {
                     SettingToggle("Liquid Glass", symbol: "drop.fill", color: .cyan, isOn: $settings.liquidGlass)

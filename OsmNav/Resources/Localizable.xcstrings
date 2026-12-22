@@ -5489,6 +5489,54 @@
         }
       }
     },
+    "Frohe Ostern! 🐣": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Frohe Ostern! 🐣"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Happy Easter! 🐣"
+          }
+        }
+      }
+    },
+    "Frohe Weihnachten! 🎄": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Frohe Weihnachten! 🎄"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Merry Christmas! 🎄"
+          }
+        }
+      }
+    },
+    "Frohes neues Jahr! 🎉": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Frohes neues Jahr! 🎉"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Happy New Year! 🎉"
+          }
+        }
+      }
+    },
     "Funktioniert ohne Einrichtung, auch in der Kurzbefehle-App. Widget: Homescreen lange drücken → „+“ → LumoGo (auch für den Sperrbildschirm). „Nach Hause“ braucht ein gespeichertes Zuhause in den Favoriten.": {
       "localizations": {
         "de": {
@@ -6434,6 +6482,22 @@
         }
       }
     },
+    "Guten Rutsch! 🎆": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Guten Rutsch! 🎆"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Happy New Year's Eve! 🎆"
+          }
+        }
+      }
+    },
     "Günstigste zuerst": {
       "localizations": {
         "de": {
@@ -6478,6 +6542,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Phone shop"
+          }
+        }
+      }
+    },
+    "Happy Halloween! 🎃": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Happy Halloween! 🎃"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Happy Halloween! 🎃"
           }
         }
       }
@@ -7102,6 +7182,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Yes"
+          }
+        }
+      }
+    },
+    "Jahreszeiten-Deko": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jahreszeiten-Deko"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Seasonal decorations"
           }
         }
       }
@@ -12208,6 +12304,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Snow"
+          }
+        }
+      }
+    },
+    "Schnee im Winter und im Advent, Feuerwerk an Silvester, Ostereier zu Ostern, Blüten im Frühling, Schmetterlinge im Sommer, Laub im Herbst und Kürbisse zu Halloween – leise über der Karte, nur ohne Navigation. Dazu ein Gruß an Feiertagen.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Schnee im Winter und im Advent, Feuerwerk an Silvester, Ostereier zu Ostern, Blüten im Frühling, Schmetterlinge im Sommer, Laub im Herbst und Kürbisse zu Halloween – leise über der Karte, nur ohne Navigation. Dazu ein Gruß an Feiertagen."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Snow in winter and during Advent, fireworks on New Year's Eve, Easter eggs at Easter, blossoms in spring, butterflies in summer, leaves in autumn and pumpkins at Halloween – gently over the map, only when not navigating. Plus a greeting on holidays."
           }
         }
       }

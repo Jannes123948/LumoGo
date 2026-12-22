@@ -119,6 +119,9 @@ private struct ProminentButtonStyle: ButtonStyle {
             .foregroundStyle(text)
             .padding(.horizontal, large ? 16 : 12)
             .padding(.vertical, large ? 14 : 8)
+            // Ganze Knopffläche antippbar: die Glasfläche zählt sonst nicht als Trefferfläche, nur die Schrift
+            // (Nutzermeldung: „Starten“ reagierte erst nach ein paar Versuchen).
+            .contentShape(Capsule())
         Group {
             #if compiler(>=6.2)
             if glass {
