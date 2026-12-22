@@ -34,6 +34,19 @@ struct ContentView: View {
     /** Breite der linken Spalte im Querformat während der Navigation. */
     private func navColumnWidth(_ total: CGFloat) -> CGFloat { min(400, max(300, total * 0.42)) }
 
+    /** Musik-Player und Wetter (volle Breite wie die Suchleiste). */
+    @ViewBuilder
+    private func topWidgets(width: CGFloat) -> some View {
+        if miniPlayerShown, settings.musicButton {
+            navColumn(MiniPlayer(onOpen: { sheet = .music }), width: width)
+                .transition(.move(edge: .top).combined(with: .opacity))
+        }
+        if weatherPillShown, settings.weatherButton {
+            navColumn(WeatherPill(onOpen: { sheet = .weather }), width: width)
+                .transition(.move(edge: .top).combined(with: .opacity))
+        }
+    }
+
     /** Navi-Teile im Querformat in die linke Spalte, sonst volle Breite. */
     private func navColumn<V: View>(_ view: V, width: CGFloat) -> some View {
         view
@@ -77,6 +90,7 @@ struct ContentView: View {
                     emphasizeStreetNames: settings.emphasizeStreetNames,
                     widerMotorways: settings.widerMotorways,
                     buildings3D: settings.buildings3D,
+                    busStops: settings.busStops,
                     routeColor: settings.routeHex,
                     puckColor: settings.puckHex,
                     osmRotatable: settings.osmRotatable
@@ -85,7 +99,7 @@ struct ContentView: View {
             .ignoresSafeArea()
 
             // Jahreszeiten-Deko (Schnee, Laub, Kürbisse …) über der Karte, unter allen Bedienelementen.
-            SeasonalOverlay(season: settings.seasonalDecor && settings.seasonalParticles && !model.navigationActive ? Season.current() : nil)
+            SeasonalOverlay(season: settings.seasonalDecor && settings.seasonalMapParticles && !model.navigationActive ? Season.current() : nil)
                 .ignoresSafeArea()
                 .allowsHitTesting(false)
 
@@ -93,16 +107,8 @@ struct ContentView: View {
                 if model.navigationActive {
                     navColumn(NavHudView(), width: width)
                 }
-                if miniPlayerShown, settings.musicButton {
-                    navColumn(MiniPlayer(onOpen: { sheet = .music }), width: width)
-                        .transition(.move(edge: .top).combined(with: .opacity))
-                }
-                if weatherPillShown, settings.weatherButton {
-                    WeatherPill(onOpen: { sheet = .weather })
-                        .frame(maxWidth: .infinity)
-                        .transition(.move(edge: .top).combined(with: .opacity))
-                }
                 if model.navigationActive {
+                    topWidgets(width: width)
                     if let hazard = model.hazardAhead {
                         HazardPill(hazard: hazard)
                             .transition(.opacity)
@@ -126,7 +132,11 @@ struct ContentView: View {
                             .transition(.move(edge: .top).combined(with: .opacity))
                     }
                 } else {
-                    SearchPanel(onOpenDownloads: { sheet = .offline })
+                    // Musik und Wetter immer unter der Suchleiste, gleich breit wie sie.
+                    VStack(spacing: 8) {
+                        SearchPanel(onOpenDownloads: { sheet = .offline })
+                        topWidgets(width: width)
+                    }
                         // Unterkante der oberen Karten → Rand oben beim Einpassen der Route.
                         .background(GeometryReader { geo in
                             Color.clear
@@ -318,6 +328,8 @@ struct ContentView: View {
                 .onDisappear { TouchWatcher.lastTouch = Date() }
         }
         .onChange(of: settings.parkingMemory) { _ in model.parkingSettingChanged() }
+        .onChange(of: settings.seasonalAppIcon) { on in SeasonalAppIcon.update(enabled: on && settings.seasonalDecor) }
+        .onChange(of: settings.seasonalDecor) { on in SeasonalAppIcon.update(enabled: on && settings.seasonalAppIcon) }
         .onChange(of: settings.favoritesOnMap) { _ in model.refreshFavoriteMarkers() }
         .onChange(of: settings.osmNotesOnMap) { _ in model.reloadOsmNotes() }
         // OSM-Hinweise nur ohne Navigation auf der Karte.
@@ -411,6 +423,7 @@ struct ContentView: View {
 
     /** Feiertagsgruß (Weihnachten, Silvester, Neujahr, Ostern, Halloween) einmal am Tag. */
     private func showSeasonGreeting() {
+        SeasonalAppIcon.update(enabled: settings.seasonalDecor && settings.seasonalAppIcon)
         guard settings.seasonalDecor, let text = Season.pendingGreeting() else { return }
         model.showToast(text)
     }

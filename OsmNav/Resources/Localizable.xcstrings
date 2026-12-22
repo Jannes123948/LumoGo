@@ -3745,6 +3745,22 @@
         }
       }
     },
+    "Bushaltestellen": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bushaltestellen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bus stops"
+          }
+        }
+      }
+    },
     "Bäckerei": {
       "localizations": {
         "de": {
@@ -7358,6 +7374,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Notes on the map"
+          }
+        }
+      }
+    },
+    "Homescreen-Symbol im Jahreszeiten-Look": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Homescreen-Symbol im Jahreszeiten-Look"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Seasonal Home Screen icon"
           }
         }
       }
@@ -13236,34 +13268,50 @@
         }
       }
     },
-    "Schnee & Co.": {
+    "Schnee & Co. im Banner": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Schnee & Co."
+            "value": "Schnee & Co. im Banner"
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Snow & more"
+            "value": "Snow & co. in the banner"
           }
         }
       }
     },
-    "Schnee im Winter und im Advent, Feuerwerk an Silvester, Ostereier zu Ostern, Blüten im Frühling, Schmetterlinge im Sommer, Laub im Herbst und Kürbisse zu Halloween – über der Karte (ohne Navigation) und im Banner der Einstellungen. Die Figur der Jahreszeit (Schneemann, Strandkorb, Kürbis …) sitzt während der Navigation klein auf der unteren Leiste und wackelt mit den Bewegungen des iPhones. Das Logo ist im Winter verschneit (Schalter aus = immer das normale Logo). Dazu ein Gruß an Feiertagen.": {
+    "Schnee im Winter und im Advent, Feuerwerk an Silvester, Ostereier zu Ostern, Blüten im Frühling, Schmetterlinge im Sommer, Laub im Herbst und Kürbisse zu Halloween – über der Karte (ohne Navigation) und im Banner der Einstellungen. Die Figur der Jahreszeit (Schneemann, Strandkorb, Kürbis …) sitzt während der Navigation klein auf der unteren Leiste und wackelt mit den Bewegungen des iPhones. Das Logo ist im Winter verschneit (Schalter aus = immer das normale Logo). Das Symbol auf dem Homescreen wechselt mit der Jahreszeit (verschneit, Weihnachtsbaum, Ostereier, Blüten, Sonne, Laub, Kürbis); iOS zeigt dabei kurz einen Hinweis. Dazu ein Gruß an Feiertagen.": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Schnee im Winter und im Advent, Feuerwerk an Silvester, Ostereier zu Ostern, Blüten im Frühling, Schmetterlinge im Sommer, Laub im Herbst und Kürbisse zu Halloween – über der Karte (ohne Navigation) und im Banner der Einstellungen. Die Figur der Jahreszeit (Schneemann, Strandkorb, Kürbis …) sitzt während der Navigation klein auf der unteren Leiste und wackelt mit den Bewegungen des iPhones. Das Logo ist im Winter verschneit (Schalter aus = immer das normale Logo). Dazu ein Gruß an Feiertagen."
+            "value": "Schnee im Winter und im Advent, Feuerwerk an Silvester, Ostereier zu Ostern, Blüten im Frühling, Schmetterlinge im Sommer, Laub im Herbst und Kürbisse zu Halloween – über der Karte (ohne Navigation) und im Banner der Einstellungen. Die Figur der Jahreszeit (Schneemann, Strandkorb, Kürbis …) sitzt während der Navigation klein auf der unteren Leiste und wackelt mit den Bewegungen des iPhones. Das Logo ist im Winter verschneit (Schalter aus = immer das normale Logo). Das Symbol auf dem Homescreen wechselt mit der Jahreszeit (verschneit, Weihnachtsbaum, Ostereier, Blüten, Sonne, Laub, Kürbis); iOS zeigt dabei kurz einen Hinweis. Dazu ein Gruß an Feiertagen."
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Snow in winter and during Advent, fireworks on New Year's Eve, Easter eggs at Easter, blossoms in spring, butterflies in summer, leaves in autumn and pumpkins for Halloween – over the map (without navigation) and in the settings banner. The seasonal figure (snowman, beach chair, pumpkin …) sits small on the bottom bar during navigation and wobbles with the iPhone's movements. The logo is snowy in winter (switch off = always the normal logo). Plus a greeting on holidays."
+            "value": "Snow in winter and during Advent, fireworks on New Year's Eve, Easter eggs at Easter, blossoms in spring, butterflies in summer, leaves in autumn and pumpkins at Halloween – over the map (when not navigating) and in the settings banner. The season's figure (snowman, beach chair, pumpkin …) sits small on the bottom bar during navigation and wobbles with the iPhone's movements. The logo is snowy in winter (switch off = always the normal logo). The Home Screen icon changes with the season (snowy, Christmas tree, Easter eggs, blossoms, sun, leaves, pumpkin); iOS briefly shows a notice when it changes. Plus a greeting on holidays."
+          }
+        }
+      }
+    },
+    "Schneeflocken & Co. auf der Karte": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Schneeflocken & Co. auf der Karte"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Snowflakes & co. on the map"
           }
         }
       }

@@ -302,3 +302,36 @@ final class SeasonalMascotView: UIView {
         label.transform = CGAffineTransform(translationX: 0, y: -abs(CGFloat(bounce))).rotated(by: CGFloat(angle))
     }
 }
+
+// MARK: - Homescreen-Symbol der Jahreszeit
+
+/**
+ * Alternative App-Symbole (`AppIcon-Winter` …, Build-Einstellung `ASSETCATALOG_COMPILER_ALTERNATE_APPICON_NAMES`).
+ * Gewechselt wird nur, wenn sich die Jahreszeit ändert (iOS zeigt dabei jedes Mal kurz einen Hinweis) —
+ * und nur im Vordergrund. Schalter aus = wieder das normale Symbol.
+ */
+enum SeasonalAppIcon {
+    static func iconName(for season: Season?) -> String? {
+        guard let season = season else { return nil }
+        switch season {
+        case .newYear, .winter: return "AppIcon-Winter"
+        case .christmas: return "AppIcon-Christmas"
+        case .easter: return "AppIcon-Easter"
+        case .spring: return "AppIcon-Spring"
+        case .summer: return "AppIcon-Summer"
+        case .autumn: return "AppIcon-Autumn"
+        case .halloween: return "AppIcon-Halloween"
+        }
+    }
+
+    /** Setzt das passende Symbol (kurz verzögert: direkt beim Start lehnt iOS den Wechsel manchmal ab). */
+    static func update(enabled: Bool) {
+        DispatchQueue.main.asyncAfter(deadline: .now() + 1.5) {
+            let app = UIApplication.shared
+            guard app.supportsAlternateIcons, app.applicationState == .active else { return }
+            let wanted = enabled ? iconName(for: Season.current()) : nil
+            guard app.alternateIconName != wanted else { return }
+            app.setAlternateIconName(wanted) { _ in }
+        }
+    }
+}

@@ -111,10 +111,10 @@ struct WeatherPill: View {
                 .lineLimit(1)
                 Spacer(minLength: 0)
             }
-            .padding(.leading, 8)
+            .padding(.leading, 7)
             .padding(.trailing, 16)
-            .padding(.vertical, 5)
-            .frame(maxWidth: 330)
+            .padding(.vertical, 7)
+            .frame(maxWidth: .infinity)
             .glassSurface(Capsule(), fallback: Color(.secondarySystemBackground), shadowRadius: 6)
         }
         .buttonStyle(.plain)

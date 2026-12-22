@@ -213,6 +213,7 @@ final class AppSettings: ObservableObject {
     // Karte
     @Published var start3D: Bool { didSet { defaults.set(start3D, forKey: "start_3d") } }
     @Published var buildings3D: Bool { didSet { defaults.set(buildings3D, forKey: "buildings_3d") } }
+    @Published var busStops: Bool { didSet { defaults.set(busStops, forKey: "bus_stops") } }
     @Published var widerMotorways: Bool { didSet { defaults.set(widerMotorways, forKey: "wider_motorways") } }
     @Published var poiTapEnabled: Bool { didSet { defaults.set(poiTapEnabled, forKey: "poi_tap") } }
     /** Favoriten mit ihrem Symbol auf der Karte zeigen. */
@@ -248,6 +249,10 @@ final class AppSettings: ObservableObject {
     @Published var seasonalDecor: Bool { didSet { defaults.set(seasonalDecor, forKey: "seasonal_decor") } }
     /** Teile der Jahreszeiten-Deko: fallender Schnee & Co., Figur auf der Navi-Leiste, Logo im Jahreszeiten-Look. */
     @Published var seasonalParticles: Bool { didSet { defaults.set(seasonalParticles, forKey: "seasonal_particles") } }
+    /** Flocken & Co. über der Karte (getrennt vom Banner der Einstellungen). */
+    @Published var seasonalMapParticles: Bool { didSet { defaults.set(seasonalMapParticles, forKey: "seasonal_map_particles") } }
+    /** Homescreen-Symbol im Jahreszeiten-Look (`SeasonalAppIcon`). */
+    @Published var seasonalAppIcon: Bool { didSet { defaults.set(seasonalAppIcon, forKey: "seasonal_app_icon") } }
     @Published var seasonalNavMascot: Bool { didSet { defaults.set(seasonalNavMascot, forKey: "seasonal_nav_mascot") } }
     @Published var seasonalLogo: Bool { didSet { defaults.set(seasonalLogo, forKey: "seasonal_logo") } }
     /** OpenStreetMap: „Kartenfehler melden“, Hinweise auf der Karte, Tempolimit korrigieren (`Views/OsmViews.swift`). */
@@ -475,6 +480,7 @@ final class AppSettings: ObservableObject {
         speedTolerance = defaults.object(forKey: "speed_tolerance") as? Int ?? 3
         start3D = defaults.object(forKey: "start_3d") as? Bool ?? true
         buildings3D = defaults.object(forKey: "buildings_3d") as? Bool ?? true
+        busStops = defaults.object(forKey: "bus_stops") as? Bool ?? false
         widerMotorways = defaults.object(forKey: "wider_motorways") as? Bool ?? true
         poiTapEnabled = defaults.object(forKey: "poi_tap") as? Bool ?? true
         favoritesOnMap = defaults.object(forKey: "favorites_on_map") as? Bool ?? true
@@ -496,6 +502,8 @@ final class AppSettings: ObservableObject {
         newDesign = defaults.object(forKey: "new_design") as? Bool ?? false
         seasonalDecor = defaults.object(forKey: "seasonal_decor") as? Bool ?? true
         seasonalParticles = defaults.object(forKey: "seasonal_particles") as? Bool ?? true
+        seasonalMapParticles = defaults.object(forKey: "seasonal_map_particles") as? Bool ?? true
+        seasonalAppIcon = defaults.object(forKey: "seasonal_app_icon") as? Bool ?? true
         seasonalNavMascot = defaults.object(forKey: "seasonal_nav_mascot") as? Bool ?? true
         seasonalLogo = defaults.object(forKey: "seasonal_logo") as? Bool ?? true
         osmReport = defaults.object(forKey: "osm_report") as? Bool ?? true
@@ -659,6 +667,7 @@ final class AppSettings: ObservableObject {
         speedTolerance = 3
         start3D = true
         buildings3D = true
+        busStops = false
         widerMotorways = true
         poiTapEnabled = true
         favoritesOnMap = true
@@ -672,6 +681,8 @@ final class AppSettings: ObservableObject {
         newDesign = false
         seasonalDecor = true
         seasonalParticles = true
+        seasonalMapParticles = true
+        seasonalAppIcon = true
         seasonalNavMascot = true
         seasonalLogo = true
         osmReport = true

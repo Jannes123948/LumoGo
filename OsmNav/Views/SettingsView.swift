@@ -340,6 +340,7 @@ private struct MapStyleSettingsPage: View {
                 Section("Darstellung") {
                     SettingToggle("3D-Ansicht beim App-Start", symbol: "view.3d", color: .blue, isOn: $settings.start3D)
                     SettingToggle("3D-Gebäude", symbol: "building.2.fill", color: .brown, isOn: $settings.buildings3D)
+                    SettingToggle("Bushaltestellen", symbol: "bus.fill", color: .green, isOn: $settings.busStops)
                     SettingToggle("Straßennamen hervorheben", symbol: "textformat.size", color: .indigo, isOn: $settings.emphasizeStreetNames)
                     SettingToggle("Autobahnen breiter zeichnen", symbol: "road.lanes", color: .orange, isOn: $settings.widerMotorways)
                     SettingToggle("Kompass-Knopf", symbol: "safari.fill", color: .red, isOn: $settings.showCompassButton)
@@ -521,12 +522,14 @@ private struct DesignSettingsPage: View {
             Section {
                 SettingToggle("Jahreszeiten-Deko", symbol: "snowflake", color: .cyan, isOn: $settings.seasonalDecor)
                 if settings.seasonalDecor {
-                    SettingToggle("Schnee & Co.", symbol: "cloud.snow.fill", color: .blue, isOn: $settings.seasonalParticles)
+                    SettingToggle("Schneeflocken & Co. auf der Karte", symbol: "cloud.snow.fill", color: .blue, isOn: $settings.seasonalMapParticles)
+                    SettingToggle("Schnee & Co. im Banner", symbol: "sparkles", color: .teal, isOn: $settings.seasonalParticles)
                     SettingToggle("Figur während der Navigation", symbol: "figure.wave", color: .orange, isOn: $settings.seasonalNavMascot)
                     SettingToggle("Logo im Jahreszeiten-Look", symbol: "app.badge.fill", color: .indigo, isOn: $settings.seasonalLogo)
+                    SettingToggle("Homescreen-Symbol im Jahreszeiten-Look", symbol: "apps.iphone", color: .purple, isOn: $settings.seasonalAppIcon)
                 }
             } footer: {
-                Text("Schnee im Winter und im Advent, Feuerwerk an Silvester, Ostereier zu Ostern, Blüten im Frühling, Schmetterlinge im Sommer, Laub im Herbst und Kürbisse zu Halloween – über der Karte (ohne Navigation) und im Banner der Einstellungen. Die Figur der Jahreszeit (Schneemann, Strandkorb, Kürbis …) sitzt während der Navigation klein auf der unteren Leiste und wackelt mit den Bewegungen des iPhones. Das Logo ist im Winter verschneit (Schalter aus = immer das normale Logo). Dazu ein Gruß an Feiertagen.")
+                Text("Schnee im Winter und im Advent, Feuerwerk an Silvester, Ostereier zu Ostern, Blüten im Frühling, Schmetterlinge im Sommer, Laub im Herbst und Kürbisse zu Halloween – über der Karte (ohne Navigation) und im Banner der Einstellungen. Die Figur der Jahreszeit (Schneemann, Strandkorb, Kürbis …) sitzt während der Navigation klein auf der unteren Leiste und wackelt mit den Bewegungen des iPhones. Das Logo ist im Winter verschneit (Schalter aus = immer das normale Logo). Das Symbol auf dem Homescreen wechselt mit der Jahreszeit (verschneit, Weihnachtsbaum, Ostereier, Blüten, Sonne, Laub, Kürbis); iOS zeigt dabei kurz einen Hinweis. Dazu ein Gruß an Feiertagen.")
             }
             if LiquidGlass.isAvailable {
                 Section {
