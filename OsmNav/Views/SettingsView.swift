@@ -176,15 +176,12 @@ struct AppIconBadge: View {
     var season: Season? = nil
 
     var body: some View {
-        ZStack {
-            RoundedRectangle(cornerRadius: size * 0.23, style: .continuous)
-                .fill(LinearGradient(colors: [Color(hex: 0x123A6B), Color(hex: 0x071A33)], startPoint: .top, endPoint: .bottom))
-            Image(systemName: "location.north.fill")
-                .font(.system(size: size * 0.5, weight: .bold))
-                .foregroundStyle(LinearGradient(colors: [.white, Color(hex: 0x7FE7FF)], startPoint: .top, endPoint: .bottom))
-                .rotationEffect(.degrees(20))
-                .shadow(color: Color(hex: 0x7FE7FF).opacity(0.8), radius: size * 0.12)
-        }
+        // Das echte App-Symbol (Kopie als Bild „AppLogo“) — der frühere Nachbau wirkte eintönig.
+        Image("AppLogo")
+            .resizable()
+            .interpolation(.high)
+            .frame(width: size, height: size)
+            .clipShape(RoundedRectangle(cornerRadius: size * 0.2237, style: .continuous))
         .overlay {
             if let season { SeasonalLogoDecoration(season: season, size: size) }
         }
