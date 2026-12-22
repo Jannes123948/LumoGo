@@ -1,10 +1,13 @@
 import UIKit
+import CoreMotion
 
 /**
  * Jahreszeiten-Deko über der Karte (Einstellung „Jahreszeiten-Deko“): leise fallende bzw. aufsteigende
  * Symbole je nach Datum — Schnee im Winter und im Advent, Feuerwerk an Silvester/Neujahr, Ostereier
  * rund um Ostern, Blüten im Frühling, Schmetterlinge im Sommer, Laub im Herbst, Kürbisse zu Halloween.
- * Nur ohne Navigation, nie bei „Bewegung reduzieren“, Antippen geht durch (keine Trefferfläche).
+ * Flocken & Co. nur ohne Navigation (Schalter „Schnee & Co.“), Antippen geht durch (keine Trefferfläche).
+ * Dazu eine Figur je Jahreszeit (Schneemann, Strandkorb …) im Einstellungs-Banner und — wenn eingeschaltet —
+ * klein auf der Navi-Leiste, wo sie mit den Bewegungen des iPhones wackelt (`SeasonalMascotView`).
  */
 enum Season: String, Equatable {
     case newYear, christmas, winter, easter, spring, summer, autumn, halloween
@@ -84,6 +87,23 @@ enum Season: String, Equatable {
         }
     }
 
+    /** Figur der Jahreszeit (Banner, Navi-Leiste, „Über LumoGo“). */
+    var mascot: String {
+        switch self {
+        case .newYear: return "🥳"
+        case .christmas: return "☃️"
+        case .winter: return "⛄️"
+        case .easter: return "🐰"
+        case .spring: return "🌷"
+        case .summer: return "🏖️"
+        case .autumn: return "🦔"
+        case .halloween: return "🎃"
+        }
+    }
+
+    /** Liegt Schnee (verschneites Logo)? */
+    var snowy: Bool { self == .christmas || self == .winter || self == .newYear }
+
     /** Steigt von unten auf (Feuerwerk, Schmetterlinge) statt von oben zu fallen. */
     var rises: Bool { self == .newYear || self == .summer }
 
@@ -101,8 +121,11 @@ enum Season: String, Equatable {
 final class SeasonalEffectView: UIView {
     private let emitter = CAEmitterLayer()
     private(set) var season: Season?
+    /** Kleine Fläche (Banner): kleinere, langsamere Flocken. */
+    private let compact: Bool
 
-    override init(frame: CGRect) {
+    init(frame: CGRect = .zero, compact: Bool = false) {
+        self.compact = compact
         super.init(frame: frame)
         isUserInteractionEnabled = false
         backgroundColor = .clear
@@ -125,7 +148,9 @@ final class SeasonalEffectView: UIView {
 
     /** nil = aus. */
     func set(_ newSeason: Season?) {
-        let effective = UIAccessibility.isReduceMotionEnabled ? nil : newSeason
+        // Früher aus bei „Bewegung reduzieren“ — dann sah man nie etwas (Nutzermeldung „geht nicht“).
+        // Ein- und ausschalten geht über die eigenen Schalter.
+        let effective = newSeason
         guard effective != season else { return }
         season = effective
         guard let effective else {
@@ -134,18 +159,19 @@ final class SeasonalEffectView: UIView {
             return
         }
         let symbols = effective.symbols
-        emitter.emitterCells = symbols.map { Self.cell($0, season: effective, share: 1 / Float(symbols.count)) }
+        emitter.emitterCells = symbols.map { Self.cell($0, season: effective, share: 1 / Float(symbols.count), compact: compact) }
         emitter.beginTime = CACurrentMediaTime()
         emitter.birthRate = 1
         setNeedsLayout()
     }
 
-    private static func cell(_ symbol: String, season: Season, share: Float) -> CAEmitterCell {
+    private static func cell(_ symbol: String, season: Season, share: Float, compact: Bool) -> CAEmitterCell {
         let cell = CAEmitterCell()
         cell.contents = image(symbol).cgImage
-        cell.birthRate = season.birthRate * share
-        cell.lifetime = 24
-        cell.velocity = season.rises ? 38 : 42
+        cell.contentsScale = UIScreen.main.scale
+        cell.birthRate = season.birthRate * share * (compact ? 2.5 : 1.6)
+        cell.lifetime = compact ? 9 : 24
+        cell.velocity = compact ? 16 : (season.rises ? 38 : 42)
         cell.velocityRange = 14
         // y wächst nach unten: π/2 = fallen, −π/2 = steigen.
         cell.emissionLongitude = season.rises ? -.pi / 2 : .pi / 2
@@ -154,8 +180,8 @@ final class SeasonalEffectView: UIView {
         cell.yAcceleration = season.rises ? -2 : 4
         cell.spin = 0.3
         cell.spinRange = 0.9
-        cell.scale = 0.42
-        cell.scaleRange = 0.18
+        cell.scale = compact ? 0.32 : 0.55
+        cell.scaleRange = compact ? 0.12 : 0.2
         cell.alphaRange = 0.25
         cell.alphaSpeed = -0.025
         return cell
@@ -174,5 +200,103 @@ final class SeasonalEffectView: UIView {
         }
         cache[symbol] = image
         return image
+    }
+}
+
+/**
+ * Kleine Figur der Jahreszeit, die mit den Bewegungen des iPhones wackelt (Bewegungssensor):
+ * Kurven kippen sie zur Seite, Bodenwellen lassen sie hüpfen — gedämpft wie ein Wackeldackel.
+ * Steht unten auf ihrer Fußlinie; keine Trefferfläche. Sensor läuft nur, solange sie sichtbar ist.
+ */
+final class SeasonalMascotView: UIView {
+    private let label = UILabel()
+    private static let motion = CMMotionManager()
+    /** Wie viele Figuren gerade sichtbar sind — der Sensor läuft, solange es mindestens eine gibt. */
+    private static var users = 0
+    private var angle = 0.0, velocity = 0.0
+    private var bounce = 0.0, bounceVelocity = 0.0
+    private var phase = 0.0
+    private var link: CADisplayLink?
+    /** Mit Sensor wackeln (sonst nur leises Schaukeln). */
+    var usesMotion = true
+
+    init(fontSize: CGFloat = 30) {
+        super.init(frame: .zero)
+        isUserInteractionEnabled = false
+        backgroundColor = .clear
+        label.font = .systemFont(ofSize: fontSize)
+        label.textAlignment = .center
+        addSubview(label)
+    }
+
+    required init?(coder: NSCoder) { fatalError() }
+
+    var mascot: String? {
+        get { label.text }
+        set { label.text = newValue }
+    }
+
+    override var intrinsicContentSize: CGSize {
+        let size = label.intrinsicContentSize
+        return CGSize(width: size.width + 6, height: size.height + 4)
+    }
+
+    override func layoutSubviews() {
+        super.layoutSubviews()
+        // Drehpunkt unten in der Mitte: die Figur kippt um ihre Füße.
+        label.layer.anchorPoint = CGPoint(x: 0.5, y: 1)
+        label.bounds = CGRect(origin: .zero, size: label.intrinsicContentSize)
+        label.center = CGPoint(x: bounds.midX, y: bounds.maxY)
+    }
+
+    override func didMoveToWindow() {
+        super.didMoveToWindow()
+        if window != nil { start() } else { stop() }
+    }
+
+    private func start() {
+        guard link == nil else { return }
+        let link = CADisplayLink(target: self, selector: #selector(step(_:)))
+        if #available(iOS 15.0, *) {
+            link.preferredFrameRateRange = CAFrameRateRange(minimum: 20, maximum: 30, preferred: 30)
+        } else {
+            link.preferredFramesPerSecond = 30
+        }
+        link.add(to: .main, forMode: .common)
+        self.link = link
+        Self.users += 1
+        let motion = Self.motion
+        if usesMotion, motion.isDeviceMotionAvailable, !motion.isDeviceMotionActive {
+            motion.deviceMotionUpdateInterval = 1.0 / 30
+            motion.startDeviceMotionUpdates()
+        }
+    }
+
+    private func stop() {
+        guard let link else { return }
+        link.invalidate()
+        self.link = nil
+        Self.users = max(Self.users - 1, 0)
+        if Self.users == 0 { Self.motion.stopDeviceMotionUpdates() }
+    }
+
+    @objc private func step(_ link: CADisplayLink) {
+        let dt = min(max(link.targetTimestamp - link.timestamp, 1.0 / 60), 1.0 / 15)
+        phase += dt
+        var side = 0.0, lift = 0.0
+        if usesMotion, let data = Self.motion.deviceMotion {
+            // Querbeschleunigung (Kurve) und Stöße nach oben/unten, in g.
+            side = max(min(data.userAcceleration.x, 0.6), -0.6)
+            lift = max(min(data.userAcceleration.y + data.userAcceleration.z, 0.8), -0.8)
+        }
+        // Gedämpftes Pendel: Kurven geben einen Schubs, Federkraft holt zurück.
+        let idle = sin(phase * 1.6) * 0.04
+        let accel = -38 * (angle - idle) - 3.2 * velocity - side * 26
+        velocity += accel * dt
+        angle = max(min(angle + velocity * dt, 0.6), -0.6)
+        let bounceAccel = -90 * bounce - 7 * bounceVelocity + lift * 140
+        bounceVelocity += bounceAccel * dt
+        bounce = max(min(bounce + bounceVelocity * dt, 10), -10)
+        label.transform = CGAffineTransform(translationX: 0, y: -abs(CGFloat(bounce))).rotated(by: CGFloat(angle))
     }
 }

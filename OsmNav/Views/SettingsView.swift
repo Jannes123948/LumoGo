@@ -15,9 +15,11 @@ struct SettingsView: View {
         NavigationStack {
             Form {
                 Section {
+                    // Antippen öffnet „Über LumoGo“ (unsichtbarer Link: kein Pfeil über dem Banner).
                     SettingsHeaderCard()
+                        .background(NavigationLink { AboutView() } label: { EmptyView() }.opacity(0))
                         .listRowInsets(EdgeInsets())
-                        .listRowBackground(Color.clear)
+                    .listRowBackground(Color.clear)
                 }
                 Section {
                     NavigationLink { MapSettingsPage() } label: {
@@ -87,6 +89,9 @@ struct SettingsView: View {
                     NavigationLink { BackupSettingsPage() } label: {
                         SettingsRow(title: "Datensicherung", symbol: "externaldrive.fill", color: .cyan)
                     }
+                    NavigationLink { AboutView() } label: {
+                        SettingsRow(title: "Über LumoGo", symbol: "info.circle.fill", color: .blue)
+                    }
                 } header: {
                     Text("Daten")
                 }
@@ -124,9 +129,11 @@ private struct SettingsHeaderCard: View {
         Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String ?? ""
     }
 
+    private var season: Season? { settings.seasonalDecor ? Season.current() : nil }
+
     var body: some View {
         HStack(spacing: 16) {
-            AppIconBadge(size: 64)
+            AppIconBadge(size: 64, season: settings.seasonalLogo ? season : nil)
             VStack(alignment: .leading, spacing: 4) {
                 Text("LumoGo").font(.title2.weight(.bold))
                 Text("Version \(version)").font(.subheadline).foregroundStyle(.secondary)
@@ -142,13 +149,22 @@ private struct SettingsHeaderCard: View {
                 .foregroundStyle(.tint)
             }
             Spacer(minLength: 0)
+            if let season {
+                SeasonalMascot(season: season, fontSize: 40)
+                    .fixedSize()
+            }
         }
         .padding(16)
-        .background(
-            LinearGradient(colors: [settings.accent.opacity(0.22), settings.accent.opacity(0.06)],
-                           startPoint: .topLeading, endPoint: .bottomTrailing),
-            in: RoundedRectangle(cornerRadius: 20, style: .continuous)
-        )
+        .background {
+            ZStack {
+                LinearGradient(colors: [settings.accent.opacity(0.22), settings.accent.opacity(0.06)],
+                               startPoint: .topLeading, endPoint: .bottomTrailing)
+                if let season, settings.seasonalParticles {
+                    SeasonalOverlay(season: season, compact: true)
+                }
+            }
+            .clipShape(RoundedRectangle(cornerRadius: 20, style: .continuous))
+        }
         .overlay(RoundedRectangle(cornerRadius: 20, style: .continuous).strokeBorder(settings.accent.opacity(0.25)))
     }
 }
@@ -156,6 +172,8 @@ private struct SettingsHeaderCard: View {
 /** Nachbau des App-Symbols (leuchtender Pfeil auf dunkelblauem Verlauf). */
 struct AppIconBadge: View {
     let size: CGFloat
+    /** Jahreszeiten-Look (verschneit im Winter, Abzeichen sonst); nil = normal. */
+    var season: Season? = nil
 
     var body: some View {
         ZStack {
@@ -166,6 +184,9 @@ struct AppIconBadge: View {
                 .foregroundStyle(LinearGradient(colors: [.white, Color(hex: 0x7FE7FF)], startPoint: .top, endPoint: .bottom))
                 .rotationEffect(.degrees(20))
                 .shadow(color: Color(hex: 0x7FE7FF).opacity(0.8), radius: size * 0.12)
+        }
+        .overlay {
+            if let season { SeasonalLogoDecoration(season: season, size: size) }
         }
         .frame(width: size, height: size)
         .shadow(color: .black.opacity(0.2), radius: 4, y: 2)
@@ -502,8 +523,13 @@ private struct DesignSettingsPage: View {
             }
             Section {
                 SettingToggle("Jahreszeiten-Deko", symbol: "snowflake", color: .cyan, isOn: $settings.seasonalDecor)
+                if settings.seasonalDecor {
+                    SettingToggle("Schnee & Co.", symbol: "cloud.snow.fill", color: .blue, isOn: $settings.seasonalParticles)
+                    SettingToggle("Figur während der Navigation", symbol: "figure.wave", color: .orange, isOn: $settings.seasonalNavMascot)
+                    SettingToggle("Logo im Jahreszeiten-Look", symbol: "app.badge.fill", color: .indigo, isOn: $settings.seasonalLogo)
+                }
             } footer: {
-                Text("Schnee im Winter und im Advent, Feuerwerk an Silvester, Ostereier zu Ostern, Blüten im Frühling, Schmetterlinge im Sommer, Laub im Herbst und Kürbisse zu Halloween – leise über der Karte, nur ohne Navigation. Dazu ein Gruß an Feiertagen.")
+                Text("Schnee im Winter und im Advent, Feuerwerk an Silvester, Ostereier zu Ostern, Blüten im Frühling, Schmetterlinge im Sommer, Laub im Herbst und Kürbisse zu Halloween – über der Karte (ohne Navigation) und im Banner der Einstellungen. Die Figur der Jahreszeit (Schneemann, Strandkorb, Kürbis …) sitzt während der Navigation klein auf der unteren Leiste und wackelt mit den Bewegungen des iPhones. Das Logo ist im Winter verschneit (Schalter aus = immer das normale Logo). Dazu ein Gruß an Feiertagen.")
             }
             if LiquidGlass.isAvailable {
                 Section {

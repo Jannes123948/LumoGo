@@ -149,6 +149,9 @@ final class MapController: NSObject, MLNMapViewDelegate, UIGestureRecognizerDele
     /** Karte steht still: sichtbarer Ausschnitt (Süd, West, Nord, Ost) und Zoom — für OSM-Hinweise. */
     var onRegionIdle: ((Double, Double, Double, Double, Double) -> Void)?
 
+    /** Höhe der Karte in Punkten (0, solange es keine gibt). */
+    var viewHeight: CGFloat { mapView?.bounds.height ?? 0 }
+
     /**
      * Bildrate der Karte (30/60, Einstellung „Bildrate“). MapLibre wählt sonst selbst.
      */
@@ -262,9 +265,11 @@ final class MapController: NSObject, MLNMapViewDelegate, UIGestureRecognizerDele
      * Deshalb mit wachsendem Abstand neu laden (3, 6, 9 … s, höchstens 8-mal hintereinander).
      */
     func mapViewDidFailLoadingMap(_ mapView: MLNMapView, withError error: Error) {
-        guard style == nil, styleRetries < 8, let url = currentStyleURL else { return }
+        guard style == nil, let url = currentStyleURL else { return }
         styleRetries += 1
-        DispatchQueue.main.asyncAfter(deadline: .now() + Double(styleRetries) * 3) { [weak self, weak mapView] in
+        // Offline kann das lange dauern: nicht aufgeben (früher nach 8 Versuchen → keine Pins und keine
+        // Route bis zum Neustart), sondern höchstens alle 20 s neu versuchen.
+        DispatchQueue.main.asyncAfter(deadline: .now() + min(Double(styleRetries) * 3, 20)) { [weak self, weak mapView] in
             guard let self, let mapView, self.style == nil, self.currentStyleURL == url else { return }
             mapView.reloadStyle(nil)
         }
@@ -906,25 +911,28 @@ final class MapController: NSObject, MLNMapViewDelegate, UIGestureRecognizerDele
         let vertical = min(1, freeHeight * 0.85 / max(top + bottom, 1))
         let horizontal = min(1, freeWidth * 0.45 / max(2 * side, 1))
         let padding = UIEdgeInsets(top: top * vertical, left: side * horizontal, bottom: bottom * vertical, right: side * horizontal)
-        if valid.count >= 2 {
-            var coords = valid.map(\.coordinate)
-            let camera = mapView.cameraThatFitsShape(MLNPolyline(coordinates: &coords, count: UInt(coords.count)),
-                                                     direction: 0, edgePadding: padding)
-            if camera.altitude.isFinite, camera.altitude > 50, camera.altitude < 15_000_000,
-               CLLocationCoordinate2DIsValid(camera.centerCoordinate) {
-                puckAnimation?.camera = nil
-                mapView.setCamera(camera, animated: true)
-                return
-            }
-        }
-        // Ersatz (ein Punkt oder unbrauchbare Kamera): Mitte + Zoom selbst aus der Ausdehnung.
+        // Mitte + Zoom selbst aus der Ausdehnung (nordausgerichtet). `cameraThatFitsShape` zoomte bei
+        // manchen (Offline-)Routen weit heraus — die eigene Rechnung ist vorhersagbar.
         let lats = valid.map(\.latitude), lons = valid.map(\.longitude)
         let south = lats.min()!, north = lats.max()!, west = lons.min()!, east = lons.max()!
-        let center = LatLon((south + north) / 2, (west + east) / 2)
-        let span = max(GeoUtils.distanceMeters(LatLon(south, west), LatLon(north, east)), 300)
-        let room = Double(max(min(freeWidth - padding.left - padding.right, freeHeight - padding.top - padding.bottom), 80))
-        let zoom = log2(cos(center.latitude * .pi / 180) * 2 * .pi * 6_378_137 / (512 * span / room))
-        ease(center: center, zoom: zoom.isFinite ? min(max(zoom, 3), 17) : 12, heading: 0)
+        let midLat = (south + north) / 2, midLon = (west + east) / 2
+        let metersPerDegreeLat = 111_320.0
+        let metersPerDegreeLon = max(111_320.0 * cos(midLat * .pi / 180), 1)
+        let spanX = max((east - west) * metersPerDegreeLon, 150)
+        let spanY = max((north - south) * metersPerDegreeLat, 150)
+        let roomX = Double(max(freeWidth - padding.left - padding.right, 60))
+        let roomY = Double(max(freeHeight - padding.top - padding.bottom, 60))
+        let metersPerPoint = max(spanX / roomX, spanY / roomY) * 1.1
+        var zoom = log2(cos(midLat * .pi / 180) * 2 * .pi * 6_378_137 / (512 * metersPerPoint))
+        zoom = zoom.isFinite ? min(max(zoom, 3), 17) : 12
+        let usedMetersPerPoint = cos(midLat * .pi / 180) * 2 * .pi * 6_378_137 / (512 * pow(2, zoom))
+        // Die freie Fläche liegt nicht mittig (oben Suchleiste, unten Panel): Kartenmitte so verschieben,
+        // dass die Route in der Mitte der freien Fläche sitzt.
+        let shiftY = Double(padding.top - padding.bottom) / 2 * usedMetersPerPoint
+        let shiftX = Double(padding.left - padding.right) / 2 * usedMetersPerPoint
+        let center = LatLon(midLat + shiftY / metersPerDegreeLat, midLon - shiftX / metersPerDegreeLon)
+        puckAnimation?.camera = nil
+        ease(center: center, zoom: zoom, heading: 0)
     }
 
     /** Animierte Kamerafahrt; nicht gesetzte Werte bleiben wie aktuell. */

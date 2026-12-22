@@ -2150,6 +2150,8 @@ final class AppModel: ObservableObject {
 
     /** Zoomstufe während der Navigation: nach Tempo oder fest. */
     private func navZoom(_ speedMps: Double) -> Double {
+        // Vor einer Abbiegung: so weit heraus, dass sie im Bild ist, beim Näherkommen wieder heran.
+        if navigationActive, navFlat, let turn = navTurnZoom { return turn }
         let base = settings.autoZoom ? NavZoom.forSpeed(speedMps) : 17
         // Kreuzungsansicht: eine Stufe näher heran.
         return junction != nil ? min(base + 1, 19) : base
@@ -2206,6 +2208,11 @@ final class AppModel: ObservableObject {
     private static let flatBeforeTurnMeters = 500.0
     /** Gerade flach (2D) wegen eines nahen Manövers — siehe `updateNavFlat`. */
     private var navFlat = false
+    /** Manöver, zu dem die flache Ansicht gehört (Wechsel nur, wenn es durchfahren ist). */
+    private var navFlatIndex: Int?
+    private var navFlatChangedAt = Date.distantPast
+    /** Zoom, bei dem die nächste Abbiegung ganz im Bild ist (nur in der flachen Ansicht). */
+    private var navTurnZoom: Double?
 
     /**
      * Kurz vor einem Manöver flach (≈ 15 s vorher, 150–500 m), sobald es durchfahren ist wieder 3D —
@@ -2214,15 +2221,45 @@ final class AppModel: ObservableObject {
      * Gilt nur für die Vektorkarte; die OSM-Karte ist ohnehin immer flach.
      */
     private func updateNavFlat(_ current: LatLon, _ tracker: RouteProgressTracker, speedMps: Double) {
+        navTurnZoom = nil
         guard let index = tracker.junctionManeuverIndex(current, passedMeters: 10), index > 0 else {
-            navFlat = false
+            setNavFlat(false, index: nil)
             return
         }
         let traveled = tracker.traveled(current)
-        let toGo = tracker.maneuverAlong(index) - traveled
+        let toGo = max(tracker.maneuverAlong(index) - traveled, 0)
         let window = min(max(speedMps * 15, 150), Self.flatBeforeTurnMeters)
-        let sincePrevious = traveled - tracker.maneuverAlong(index - 1)
-        navFlat = toGo <= window && sincePrevious >= 60
+        let held = Date().timeIntervalSince(navFlatChangedAt) >= 3
+        if navFlat {
+            // Flach bleibt flach, bis die Abbiegung durchfahren ist — Tempo- oder GPS-Schwankungen
+            // schalten nicht mehr hin und her (Nutzermeldung „wechselt immer“). Kommt gleich die
+            // nächste Abbiegung, bleibt die Karte flach statt kurz in 3D zu springen.
+            if navFlatIndex != index {
+                if toGo <= window + 150 {
+                    navFlatIndex = index
+                } else if held {
+                    setNavFlat(false, index: nil)
+                }
+            }
+        } else if toGo <= window, held, traveled - tracker.maneuverAlong(index - 1) >= 40 || toGo <= 60 {
+            setNavFlat(true, index: index)
+        }
+        if navFlat, settings.autoZoom { navTurnZoom = zoomShowing(meters: toGo + 40, at: current) }
+    }
+
+    private func setNavFlat(_ flat: Bool, index: Int?) {
+        navFlatIndex = index
+        guard flat != navFlat else { return }
+        navFlat = flat
+        navFlatChangedAt = Date()
+    }
+
+    /** Zoomstufe, bei der [meters] vor dem Pfeil (bis zum oberen Rand) ins Bild passen. */
+    private func zoomShowing(meters: Double, at point: LatLon) -> Double {
+        let room = Double(max(map.viewHeight * 0.5, 200))
+        let metersPerPoint = max(meters, 60) / room
+        let zoom = log2(cos(point.latitude * .pi / 180) * 2 * .pi * 6_378_137 / (512 * metersPerPoint))
+        return zoom.isFinite ? min(max(zoom, 14), 18.5) : 16
     }
 
     // MARK: - Favoriten

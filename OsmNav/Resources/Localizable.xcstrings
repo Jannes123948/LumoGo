@@ -3841,6 +3841,22 @@
         }
       }
     },
+    "Danke, dass du LumoGo verwendest – das hilft mir sehr!": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Danke, dass du LumoGo verwendest – das hilft mir sehr!"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Thank you for using LumoGo – it helps me a lot!"
+          }
+        }
+      }
+    },
     "Darstellung": {
       "localizations": {
         "de": {
@@ -4193,6 +4209,22 @@
         }
       }
     },
+    "Der Code entsteht im Gespräch mit Claude, einer KI von Anthropic: Jannes wünscht sich Funktionen, testet und gibt die Richtung vor, Claude schreibt den Code.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Der Code entsteht im Gespräch mit Claude, einer KI von Anthropic: Jannes wünscht sich Funktionen, testet und gibt die Richtung vor, Claude schreibt den Code."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The code is written in conversation with Claude, an AI by Anthropic: Jannes asks for features, tests them and sets the direction, Claude writes the code."
+          }
+        }
+      }
+    },
     "Der Knopf rechts auf der Karte blendet den Mini-Player unter der Navigationsleiste ein: Cover, Titel, Play/Pause, Lied vor/zurück und Spulen; Tippen auf Cover oder Titel öffnet den großen Player. Gesteuert wird die Musik-App von Apple (Apple Music und Lieder auf dem iPhone) — Spotify & Co. lassen sich unter iOS von anderen Apps aus nicht steuern. „Als Nächstes“ kennt LumoGo nur bei Alben/Playlists, die im großen Player gestartet wurden.": {
       "localizations": {
         "de": {
@@ -4269,6 +4301,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Design & colors"
+          }
+        }
+      }
+    },
+    "Design & Tests": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Design & Tests"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Design & testing"
           }
         }
       }
@@ -5661,6 +5709,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Fire station"
+          }
+        }
+      }
+    },
+    "Figur während der Navigation": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Figur während der Navigation"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Figure during navigation"
           }
         }
       }
@@ -7794,6 +7858,22 @@
         }
       }
     },
+    "Kartendaten © OpenStreetMap-Mitwirkende · Kacheln: OpenFreeMap · Routing: OSRM · Meiden: © openrouteservice.org by HeiGIT, Valhalla (FOSSGIS) · Suche: Photon, Nominatim, Overpass · Wetter: Open-Meteo · Verkehr: Autobahn GmbH des Bundes": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kartendaten © OpenStreetMap-Mitwirkende · Kacheln: OpenFreeMap · Routing: OSRM · Meiden: © openrouteservice.org by HeiGIT, Valhalla (FOSSGIS) · Suche: Photon, Nominatim, Overpass · Wetter: Open-Meteo · Verkehr: Autobahn GmbH des Bundes"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Map data © OpenStreetMap contributors · Tiles: OpenFreeMap · Routing: OSRM · Avoid: © openrouteservice.org by HeiGIT, Valhalla (FOSSGIS) · Search: Photon, Nominatim, Overpass · Weather: Open-Meteo · Traffic: Autobahn GmbH des Bundes"
+          }
+        }
+      }
+    },
     "Kartenfehler melden": {
       "localizations": {
         "de": {
@@ -8994,6 +9074,22 @@
         }
       }
     },
+    "Logo im Jahreszeiten-Look": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Logo im Jahreszeiten-Look"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Seasonal logo"
+          }
+        }
+      }
+    },
     "Los geht's.": {
       "localizations": {
         "de": {
@@ -9038,6 +9134,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "LumoGo"
+          }
+        }
+      }
+    },
+    "LumoGo ist ein privates Hobbyprojekt von Jannes Lars Horst – kostenlos, ohne Werbung und ohne Konto. Im Mittelpunkt steht eine Navi-App, die Spaß macht und einfach funktioniert.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "LumoGo ist ein privates Hobbyprojekt von Jannes Lars Horst – kostenlos, ohne Werbung und ohne Konto. Im Mittelpunkt steht eine Navi-App, die Spaß macht und einfach funktioniert."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "LumoGo is a private hobby project by Jannes Lars Horst – free, without ads and without an account. The focus is a navigation app that is fun and simply works."
           }
         }
       }
@@ -12068,6 +12180,22 @@
         }
       }
     },
+    "Programmierung": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Programmierung"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Coding"
+          }
+        }
+      }
+    },
     "Puffer": {
       "localizations": {
         "de": {
@@ -13012,18 +13140,34 @@
         }
       }
     },
-    "Schnee im Winter und im Advent, Feuerwerk an Silvester, Ostereier zu Ostern, Blüten im Frühling, Schmetterlinge im Sommer, Laub im Herbst und Kürbisse zu Halloween – leise über der Karte, nur ohne Navigation. Dazu ein Gruß an Feiertagen.": {
+    "Schnee & Co.": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Schnee im Winter und im Advent, Feuerwerk an Silvester, Ostereier zu Ostern, Blüten im Frühling, Schmetterlinge im Sommer, Laub im Herbst und Kürbisse zu Halloween – leise über der Karte, nur ohne Navigation. Dazu ein Gruß an Feiertagen."
+            "value": "Schnee & Co."
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Snow in winter and during Advent, fireworks on New Year's Eve, Easter eggs at Easter, blossoms in spring, butterflies in summer, leaves in autumn and pumpkins at Halloween – gently over the map, only when not navigating. Plus a greeting on holidays."
+            "value": "Snow & more"
+          }
+        }
+      }
+    },
+    "Schnee im Winter und im Advent, Feuerwerk an Silvester, Ostereier zu Ostern, Blüten im Frühling, Schmetterlinge im Sommer, Laub im Herbst und Kürbisse zu Halloween – über der Karte (ohne Navigation) und im Banner der Einstellungen. Die Figur der Jahreszeit (Schneemann, Strandkorb, Kürbis …) sitzt während der Navigation klein auf der unteren Leiste und wackelt mit den Bewegungen des iPhones. Das Logo ist im Winter verschneit (Schalter aus = immer das normale Logo). Dazu ein Gruß an Feiertagen.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Schnee im Winter und im Advent, Feuerwerk an Silvester, Ostereier zu Ostern, Blüten im Frühling, Schmetterlinge im Sommer, Laub im Herbst und Kürbisse zu Halloween – über der Karte (ohne Navigation) und im Banner der Einstellungen. Die Figur der Jahreszeit (Schneemann, Strandkorb, Kürbis …) sitzt während der Navigation klein auf der unteren Leiste und wackelt mit den Bewegungen des iPhones. Das Logo ist im Winter verschneit (Schalter aus = immer das normale Logo). Dazu ein Gruß an Feiertagen."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Snow in winter and during Advent, fireworks on New Year's Eve, Easter eggs at Easter, blossoms in spring, butterflies in summer, leaves in autumn and pumpkins for Halloween – over the map (without navigation) and in the settings banner. The seasonal figure (snowman, beach chair, pumpkin …) sits small on the bottom bar during navigation and wobbles with the iPhone's movements. The logo is snowy in winter (switch off = always the normal logo). Plus a greeting on holidays."
           }
         }
       }
@@ -14976,6 +15120,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Fuel stations nearby"
+          }
+        }
+      }
+    },
+    "Team": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Team"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Team"
           }
         }
       }
@@ -17953,6 +18113,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Avg. per trip"
+          }
+        }
+      }
+    },
+    "Über LumoGo": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Über LumoGo"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "About LumoGo"
           }
         }
       }

@@ -85,7 +85,7 @@ struct ContentView: View {
             .ignoresSafeArea()
 
             // Jahreszeiten-Deko (Schnee, Laub, Kürbisse …) über der Karte, unter allen Bedienelementen.
-            SeasonalOverlay(season: settings.seasonalDecor && !model.navigationActive ? Season.current() : nil)
+            SeasonalOverlay(season: settings.seasonalDecor && settings.seasonalParticles && !model.navigationActive ? Season.current() : nil)
                 .ignoresSafeArea()
                 .allowsHitTesting(false)
 
@@ -176,12 +176,23 @@ struct ContentView: View {
                         .transition(.opacity)
                 }
                 if model.navigationActive {
-                    if settings.newDesign {
-                        navColumn(NavDrawer(onHeadUp: { headUp = .headUp }, miniPlayerShown: $miniPlayerShown,
-                                            weatherPillShown: $weatherPillShown), width: width)
-                    } else {
-                        navColumn(NavBottomBar(), width: width)
+                    navColumn(Group {
+                        if settings.newDesign {
+                            NavDrawer(onHeadUp: { headUp = .headUp }, miniPlayerShown: $miniPlayerShown,
+                                      weatherPillShown: $weatherPillShown)
+                        } else {
+                            NavBottomBar()
+                        }
                     }
+                    // Figur der Jahreszeit sitzt klein auf der Leiste und wackelt mit dem iPhone.
+                    .overlay(alignment: .topTrailing) {
+                        if settings.seasonalDecor, settings.seasonalNavMascot {
+                            SeasonalMascot(season: Season.current(), fontSize: 26)
+                                .fixedSize()
+                                .offset(x: -22, y: -30)
+                                .allowsHitTesting(false)
+                        }
+                    }, width: width)
                 } else if model.notePicking {
                     NotePickCard()
                 } else if !model.waypoints.isEmpty {
@@ -572,14 +583,6 @@ extension View {
 }
 
 /** Jahreszeiten-Deko als SwiftUI-Ansicht (`SeasonalEffectView`, CAEmitterLayer). */
-struct SeasonalOverlay: UIViewRepresentable {
-    let season: Season?
-
-    func makeUIView(context: Context) -> SeasonalEffectView { SeasonalEffectView() }
-
-    func updateUIView(_ view: SeasonalEffectView, context: Context) { view.set(season) }
-}
-
 /** Begrenzt die angebotene Höhe, ohne (wie `.frame(maxHeight:)`) selbst größer als der Inhalt zu werden. */
 struct CappedHeight: Layout {
     let cap: CGFloat
