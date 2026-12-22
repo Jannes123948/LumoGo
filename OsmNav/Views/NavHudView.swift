@@ -260,6 +260,8 @@ struct SpeedIndicator: View {
             if settings.showSpeedLimit, let limit = model.speedLimit {
                 SpeedLimitSign(limit: limit)
                     .transition(.scale.combined(with: .opacity))
+                    // Falsches Limit? Antippen → in Ruhe korrigieren (OpenStreetMap).
+                    .onTapGesture { if settings.osmSpeedFix { model.speedSignTapped() } }
             }
             if settings.showCurrentSpeed, let kmh = model.speedKmh {
                 VStack(spacing: -2) {

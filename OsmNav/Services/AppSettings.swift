@@ -246,6 +246,10 @@ final class AppSettings: ObservableObject {
     @Published var newDesign: Bool { didSet { defaults.set(newDesign, forKey: "new_design") } }
     /** Jahreszeiten-Deko über der Karte (`Map/SeasonalDecor.swift`). */
     @Published var seasonalDecor: Bool { didSet { defaults.set(seasonalDecor, forKey: "seasonal_decor") } }
+    /** OpenStreetMap: „Kartenfehler melden“, Hinweise auf der Karte, Tempolimit korrigieren (`Views/OsmViews.swift`). */
+    @Published var osmReport: Bool { didSet { defaults.set(osmReport, forKey: "osm_report") } }
+    @Published var osmNotesOnMap: Bool { didSet { defaults.set(osmNotesOnMap, forKey: "osm_notes_map") } }
+    @Published var osmSpeedFix: Bool { didSet { defaults.set(osmSpeedFix, forKey: "osm_speed_fix") } }
 
     // Navigation
     @Published var keepScreenOn: Bool { didSet { defaults.set(keepScreenOn, forKey: "keep_screen_on") } }
@@ -483,6 +487,9 @@ final class AppSettings: ObservableObject {
         liquidGlass = defaults.object(forKey: LiquidGlass.settingsKey) as? Bool ?? true
         newDesign = defaults.object(forKey: "new_design") as? Bool ?? false
         seasonalDecor = defaults.object(forKey: "seasonal_decor") as? Bool ?? true
+        osmReport = defaults.object(forKey: "osm_report") as? Bool ?? true
+        osmNotesOnMap = defaults.object(forKey: "osm_notes_map") as? Bool ?? true
+        osmSpeedFix = defaults.object(forKey: "osm_speed_fix") as? Bool ?? true
         keepScreenOn = defaults.object(forKey: "keep_screen_on") as? Bool ?? true
         autoZoom = defaults.object(forKey: "auto_zoom") as? Bool ?? true
         laneGuidance = defaults.object(forKey: "lane_guidance") as? Bool ?? true
@@ -650,6 +657,9 @@ final class AppSettings: ObservableObject {
         liquidGlass = true
         newDesign = false
         seasonalDecor = true
+        osmReport = true
+        osmNotesOnMap = true
+        osmSpeedFix = true
         keepScreenOn = true
         autoZoom = true
         laneGuidance = true

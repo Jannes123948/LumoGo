@@ -1217,6 +1217,22 @@
         }
       }
     },
+    "Abmelden": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Abmelden"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sign out"
+          }
+        }
+      }
+    },
     "Abschnitt %lld/%lld · %@": {
       "localizations": {
         "de": {
@@ -1745,6 +1761,22 @@
         }
       }
     },
+    "An OpenStreetMap senden": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "An OpenStreetMap senden"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Send to OpenStreetMap"
+          }
+        }
+      }
+    },
     "Angekommen": {
       "localizations": {
         "de": {
@@ -1757,6 +1789,54 @@
           "stringUnit": {
             "state": "translated",
             "value": "Arrived"
+          }
+        }
+      }
+    },
+    "Angemeldet": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Angemeldet"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Signed in"
+          }
+        }
+      }
+    },
+    "Angezeigt: %@": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Angezeigt: %@"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Shown: %@"
+          }
+        }
+      }
+    },
+    "Angezeigt: %@ · %@": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Angezeigt: %@ · %@"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Shown: %@ · %@"
           }
         }
       }
@@ -1857,6 +1937,22 @@
         }
       }
     },
+    "Ankunft teilen": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ankunft teilen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Share arrival"
+          }
+        }
+      }
+    },
     "Ankunftszeit": {
       "localizations": {
         "de": {
@@ -1885,6 +1981,38 @@
           "stringUnit": {
             "state": "translated",
             "value": "Share arrival time"
+          }
+        }
+      }
+    },
+    "Anmeldung abgebrochen.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Anmeldung abgebrochen."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sign-in cancelled."
+          }
+        }
+      }
+    },
+    "Anonym": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Anonym"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Anonymous"
           }
         }
       }
@@ -2061,6 +2189,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Response could not be processed"
+          }
+        }
+      }
+    },
+    "Antwort von OpenStreetMap nicht lesbar.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Antwort von OpenStreetMap nicht lesbar."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Could not read the OpenStreetMap response."
           }
         }
       }
@@ -2417,6 +2561,22 @@
         }
       }
     },
+    "Auf openstreetmap.org öffnen": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Auf openstreetmap.org öffnen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Open on openstreetmap.org"
+          }
+        }
+      }
+    },
     "Auf-/Ausfahrt gesperrt": {
       "localizations": {
         "de": {
@@ -2541,6 +2701,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "From the calendar"
+          }
+        }
+      }
+    },
+    "Aus der Liste entfernen": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aus der Liste entfernen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Remove from list"
           }
         }
       }
@@ -3313,6 +3489,22 @@
         }
       }
     },
+    "Bitte zuerst mit OpenStreetMap anmelden.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bitte zuerst mit OpenStreetMap anmelden."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Please sign in to OpenStreetMap first."
+          }
+        }
+      }
+    },
     "Blau": {
       "localizations": {
         "de": {
@@ -3569,6 +3761,22 @@
         }
       }
     },
+    "Client-ID": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Client-ID"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Client ID"
+          }
+        }
+      }
+    },
     "Danach werden Suchdaten und Straßennetz automatisch geladen. Mehrere Pakete laden nacheinander. Die App muss offen bleiben — sonst pausiert iOS den Download.": {
       "localizations": {
         "de": {
@@ -3597,6 +3805,38 @@
           "stringUnit": {
             "state": "translated",
             "value": "Afterwards, search data and the road network for offline routing are downloaded. Keep the app open meanwhile — otherwise iOS pauses the download."
+          }
+        }
+      }
+    },
+    "Danke! Hinweis #%lld ist gemeldet.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Danke! Hinweis #%lld ist gemeldet."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Thanks! Note #%lld has been reported."
+          }
+        }
+      }
+    },
+    "Danke! Tempolimit geändert (Änderungssatz %lld).": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Danke! Tempolimit geändert (Änderungssatz %lld)."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Thanks! Speed limit changed (changeset %lld)."
           }
         }
       }
@@ -3985,6 +4225,22 @@
         }
       }
     },
+    "Der Weg wurde inzwischen von jemand anderem geändert. Bitte noch einmal versuchen.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Der Weg wurde inzwischen von jemand anderem geändert. Bitte noch einmal versuchen."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Someone else changed this way in the meantime. Please try again."
+          }
+        }
+      }
+    },
     "Der Zugriff auf Musik ist aus. In den iPhone-Einstellungen unter LumoGo → „Medien & Apple Music“ erlauben.": {
       "localizations": {
         "de": {
@@ -4061,6 +4317,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Tue"
+          }
+        }
+      }
+    },
+    "Die Anmeldung richtest du unter „Mehr → OpenStreetMap“ ein (Client-ID).": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Die Anmeldung richtest du unter „Mehr → OpenStreetMap“ ein (Client-ID)."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Set up sign-in under “More → OpenStreetMap” (client ID)."
           }
         }
       }
@@ -5633,6 +5905,22 @@
         }
       }
     },
+    "Für die Anmeldung fehlt noch die Client-ID (OpenStreetMap-Einstellungen).": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Für die Anmeldung fehlt noch die Client-ID (OpenStreetMap-Einstellungen)."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The client ID for signing in is still missing (OpenStreetMap settings)."
+          }
+        }
+      }
+    },
     "Für die aktuelle Route liegen keine Verkehrsmeldungen vor.": {
       "localizations": {
         "de": {
@@ -5677,6 +5965,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "There are no traffic reports for this route."
+          }
+        }
+      }
+    },
+    "Für diese Stelle ist kein OSM-Weg bekannt.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Für diese Stelle ist kein OSM-Weg bekannt."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No OSM way is known for this spot."
           }
         }
       }
@@ -5841,6 +6145,22 @@
         }
       }
     },
+    "Gefahr": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gefahr"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hazard"
+          }
+        }
+      }
+    },
     "Gefahren": {
       "localizations": {
         "de": {
@@ -5981,6 +6301,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Delete learned routes"
+          }
+        }
+      }
+    },
+    "Gemerkt – nach der Fahrt unter „OpenStreetMap“ korrigieren.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gemerkt – nach der Fahrt unter „OpenStreetMap“ korrigieren."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Saved – correct it after the trip under “OpenStreetMap”."
           }
         }
       }
@@ -6269,6 +6605,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Applies to offline routing AND offline search. Map tiles: done in seconds, even for large areas, search with addresses and streets; routing without turn restrictions and real speed limits (speed by road type, 50 in towns). Overpass: more accurate routing data, search only with named places (no addresses), but the server is often overloaded — if one source fails, the other is tried automatically. Bike and foot paths off: roads only, smaller and faster, enough for driving; on: also tracks, cycle and foot paths for cycling or walking. Applies to newly loaded routing data (pack menu → “Update routing data”)."
+          }
+        }
+      }
+    },
+    "Gilt in beiden Fahrtrichtungen": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gilt in beiden Fahrtrichtungen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Applies in both directions"
           }
         }
       }
@@ -6562,6 +6914,22 @@
         }
       }
     },
+    "Head-up": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Head-up"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Head-up"
+          }
+        }
+      }
+    },
     "Head-up-Anzeige": {
       "localizations": {
         "de": {
@@ -6786,6 +7154,22 @@
         }
       }
     },
+    "Hinweis #%lld": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hinweis #%lld"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Note #%lld"
+          }
+        }
+      }
+    },
     "Hinweis schließen": {
       "localizations": {
         "de": {
@@ -6798,6 +7182,38 @@
           "stringUnit": {
             "state": "translated",
             "value": "Dismiss"
+          }
+        }
+      }
+    },
+    "Hinweise": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hinweise"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Notes"
+          }
+        }
+      }
+    },
+    "Hinweise auf der Karte": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hinweise auf der Karte"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Notes on the map"
           }
         }
       }
@@ -7330,6 +7746,22 @@
         }
       }
     },
+    "Karte verschieben, bis der Pin auf der Stelle sitzt.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Karte verschieben, bis der Pin auf der Stelle sitzt."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Move the map until the pin is on the spot."
+          }
+        }
+      }
+    },
     "Karte, Suchdaten und Straßennetz dieses Pakets werden entfernt.": {
       "localizations": {
         "de": {
@@ -7358,6 +7790,54 @@
           "stringUnit": {
             "state": "translated",
             "value": "Map view %@"
+          }
+        }
+      }
+    },
+    "Kartenfehler melden": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kartenfehler melden"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Report map error"
+          }
+        }
+      }
+    },
+    "Kartenfehler merken": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kartenfehler merken"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Save map error"
+          }
+        }
+      }
+    },
+    "Kartenfehler – später melden": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kartenfehler – später melden"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Map error – report later"
           }
         }
       }
@@ -7954,6 +8434,38 @@
         }
       }
     },
+    "Kommentar": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kommentar"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Comment"
+          }
+        }
+      }
+    },
+    "Kommentieren": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kommentieren"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Comment"
+          }
+        }
+      }
+    },
     "Kommst du mit dem Auto am Ziel an (oder beendest die Navigation kurz davor), merkt sich LumoGo, wo es steht: Auto-Symbol auf der Karte und Auto-Knopf links — mit Adresse, Notiz, Parkzeit-Erinnerung und „Zu Fuß hinführen“.": {
       "localizations": {
         "de": {
@@ -8078,6 +8590,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Turn off Fully Offline?"
+          }
+        }
+      }
+    },
+    "Konto": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Konto"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Account"
           }
         }
       }
@@ -8914,6 +9442,22 @@
         }
       }
     },
+    "Melden": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Melden"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Report"
+          }
+        }
+      }
+    },
     "Meldungen": {
       "localizations": {
         "de": {
@@ -8958,6 +9502,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Reports on the map"
+          }
+        }
+      }
+    },
+    "Meldungen gehen als öffentlicher Hinweis an die OpenStreetMap-Gemeinschaft (ohne Anmeldung anonym). Freiwillige prüfen sie und korrigieren die Karte. Hinweise anderer erscheinen ab Stadtteil-Zoom als Sprechblasen.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Meldungen gehen als öffentlicher Hinweis an die OpenStreetMap-Gemeinschaft (ohne Anmeldung anonym). Freiwillige prüfen sie und korrigieren die Karte. Hinweise anderer erscheinen ab Stadtteil-Zoom als Sprechblasen."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reports go to the OpenStreetMap community as public notes (anonymous without signing in). Volunteers check them and fix the map. Other people's notes appear as speech bubbles from district zoom on."
           }
         }
       }
@@ -9054,6 +9614,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "With house numbers and small paths; search and routing barely need to download anything afterwards."
+          }
+        }
+      }
+    },
+    "Mit OpenStreetMap anmelden": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mit OpenStreetMap anmelden"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sign in with OpenStreetMap"
           }
         }
       }
@@ -9891,6 +10467,22 @@
         }
       }
     },
+    "Nicht angemeldet": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nicht angemeldet"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Not signed in"
+          }
+        }
+      }
+    },
     "Nicht in iCloud angemeldet – iPhone-Einstellungen → Apple-Konto.": {
       "extractionState": "stale",
       "localizations": {
@@ -10116,6 +10708,22 @@
         }
       }
     },
+    "Noch nichts gemerkt.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Noch nichts gemerkt."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nothing saved yet."
+          }
+        }
+      }
+    },
     "Norden oben": {
       "localizations": {
         "de": {
@@ -10256,6 +10864,38 @@
           "stringUnit": {
             "state": "translated",
             "value": "Car profile and online only. The route’s path comes from the Valhalla server (FOSSGIS); turn instructions are calculated by OSRM as usual. If a toll or ferry can’t be avoided, the app tells you. Without internet (offline routing) “Avoid” is not applied. On long routes the result can deviate from the ideal path in places. GPX tours are excluded. Also available in the route panel below the profile."
+          }
+        }
+      }
+    },
+    "Nur für Tempolimit-Korrekturen und Kommentare nötig. Einmalig auf openstreetmap.org unter „Meine Einstellungen → OAuth 2-Anwendungen“ eine Anwendung registrieren: Name „LumoGo“, Weiterleitungs-URL „lumogo://osm-oauth“, „Vertrauliche Anwendung“ aus, Rechte „Benutzereinstellungen lesen“, „Karte bearbeiten“ und „Hinweise bearbeiten“. Die angezeigte Client-ID hier eintragen. Der Testserver braucht eine eigene Registrierung auf master.apis.dev.openstreetmap.org.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nur für Tempolimit-Korrekturen und Kommentare nötig. Einmalig auf openstreetmap.org unter „Meine Einstellungen → OAuth 2-Anwendungen“ eine Anwendung registrieren: Name „LumoGo“, Weiterleitungs-URL „lumogo://osm-oauth“, „Vertrauliche Anwendung“ aus, Rechte „Benutzereinstellungen lesen“, „Karte bearbeiten“ und „Hinweise bearbeiten“. Die angezeigte Client-ID hier eintragen. Der Testserver braucht eine eigene Registrierung auf master.apis.dev.openstreetmap.org."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Only needed for speed limit corrections and comments. Register an application once on openstreetmap.org under “My Settings → OAuth 2 applications”: name “LumoGo”, redirect URL “lumogo://osm-oauth”, “Confidential application” off, permissions “Read user preferences”, “Modify the map” and “Modify notes”. Enter the client ID shown here. The test server needs its own registration on master.apis.dev.openstreetmap.org."
+          }
+        }
+      }
+    },
+    "Nur ändern, was du selbst vor Ort gesehen hast (Schild). Die Änderung ist sofort öffentlich in OpenStreetMap sichtbar.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nur ändern, was du selbst vor Ort gesehen hast (Schild). Die Änderung ist sofort öffentlich in OpenStreetMap sichtbar."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Only change what you have seen on site yourself (sign). The change is publicly visible in OpenStreetMap right away."
           }
         }
       }
@@ -10676,6 +11316,22 @@
         }
       }
     },
+    "OpenStreetMap": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "OpenStreetMap"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "OpenStreetMap"
+          }
+        }
+      }
+    },
     "OpenStreetMap (klassisch)": {
       "localizations": {
         "de": {
@@ -10688,6 +11344,38 @@
           "stringUnit": {
             "state": "translated",
             "value": "OpenStreetMap (classic)"
+          }
+        }
+      }
+    },
+    "OpenStreetMap meldet Fehler %lld: %@": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "OpenStreetMap meldet Fehler %lld: %@"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "OpenStreetMap reports error %lld: %@"
+          }
+        }
+      }
+    },
+    "OpenStreetMap-Konto": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "OpenStreetMap-Konto"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "OpenStreetMap account"
           }
         }
       }
@@ -11716,6 +12404,22 @@
         }
       }
     },
+    "Richtiges Tempolimit": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Richtiges Tempolimit"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Correct speed limit"
+          }
+        }
+      }
+    },
     "Rot": {
       "localizations": {
         "de": {
@@ -12512,6 +13216,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Very large pack — the free tile server may get stuck. For whole states, better choose max. zoom 14."
+          }
+        }
+      }
+    },
+    "Senden": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Senden"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Send"
           }
         }
       }
@@ -13572,6 +14292,22 @@
         }
       }
     },
+    "Stimmt während der Fahrt das Tempolimit-Schild nicht, tippe darauf: Die Stelle landet hier, und du korrigierst sie in Ruhe nach der Fahrt. Im Stand öffnet sich das Formular sofort.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stimmt während der Fahrt das Tempolimit-Schild nicht, tippe darauf: Die Stelle landet hier, und du korrigierst sie in Ruhe nach der Fahrt. Im Stand öffnet sich das Formular sofort."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "If the speed limit sign is wrong while driving, tap it: the spot is saved here and you can correct it calmly after the trip. When stationary, the form opens right away."
+          }
+        }
+      }
+    },
     "Stockender Verkehr": {
       "localizations": {
         "de": {
@@ -13584,6 +14320,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Slow traffic"
+          }
+        }
+      }
+    },
+    "Straße ohne Namen": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Straße ohne Namen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Unnamed road"
           }
         }
       }
@@ -14308,6 +15060,54 @@
         }
       }
     },
+    "Tempolimit falsch": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tempolimit falsch"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wrong speed limit"
+          }
+        }
+      }
+    },
+    "Tempolimit korrigieren": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tempolimit korrigieren"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Correct speed limit"
+          }
+        }
+      }
+    },
+    "Tempolimit „%@“ wird auf %@ gesetzt – öffentlich unter deinem OSM-Namen.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tempolimit „%@“ wird auf %@ gesetzt – öffentlich unter deinem OSM-Namen."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Speed limit “%@” will be set to %@ – publicly under your OSM name."
+          }
+        }
+      }
+    },
     "Tempolimit-Schild anzeigen": {
       "localizations": {
         "de": {
@@ -14320,6 +15120,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Show speed limit sign"
+          }
+        }
+      }
+    },
+    "Tempolimits zum Prüfen": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tempolimits zum Prüfen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Speed limits to check"
           }
         }
       }
@@ -14368,6 +15184,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Appointments with a location: tapping sets the destination and plans the arrival for the start time."
+          }
+        }
+      }
+    },
+    "Testserver verwenden": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Testserver verwenden"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Use test server"
           }
         }
       }
@@ -14768,6 +15600,38 @@
           "stringUnit": {
             "state": "translated",
             "value": "Nearby search failed."
+          }
+        }
+      }
+    },
+    "Unbegrenzt": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Unbegrenzt"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Unlimited"
+          }
+        }
+      }
+    },
+    "Unbekannt": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Unbekannt"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Unknown"
           }
         }
       }
@@ -15348,6 +16212,22 @@
         }
       }
     },
+    "Was stimmt hier nicht?": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Was stimmt hier nicht?"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "What's wrong here?"
+          }
+        }
+      }
+    },
     "Weitere Aktionen": {
       "localizations": {
         "de": {
@@ -15408,6 +16288,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "White"
+          }
+        }
+      }
+    },
+    "Weniger": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Weniger"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Less"
           }
         }
       }
@@ -15652,6 +16548,22 @@
         }
       }
     },
+    "Wird anonym und öffentlich auf openstreetmap.org veröffentlicht.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wird anonym und öffentlich auf openstreetmap.org veröffentlicht."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Will be published anonymously and publicly on openstreetmap.org."
+          }
+        }
+      }
+    },
     "Wird geladen …": {
       "localizations": {
         "de": {
@@ -15664,6 +16576,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Loading …"
+          }
+        }
+      }
+    },
+    "Wird unter deinem OSM-Namen veröffentlicht.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wird unter deinem OSM-Namen veröffentlicht."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Will be published under your OSM name."
           }
         }
       }
@@ -16853,6 +17781,22 @@
         }
       }
     },
+    "Änderung an OpenStreetMap senden?": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Änderung an OpenStreetMap senden?"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Send change to OpenStreetMap?"
+          }
+        }
+      }
+    },
     "Öffne ${command}": {
       "localizations": {
         "de": {
@@ -17265,6 +18209,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "“Nearby” → fuel station then shows current prices (10 km, Germany only). Without a key: fuel stations from OpenStreetMap without prices. The demo key returns real fuel stations but made-up prices. Data: Tankerkönig / MTS-K, license CC BY 4.0."
+          }
+        }
+      }
+    },
+    "„Kartenfehler melden“ anbieten": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "„Kartenfehler melden“ anbieten"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Offer “Report map error”"
           }
         }
       }

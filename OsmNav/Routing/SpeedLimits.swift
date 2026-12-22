@@ -67,6 +67,11 @@ final class SpeedLimitMap {
         let limit: SpeedLimit?
         var tunnel = false
         var motorway = false
+        /** OSM-Weg (für „Tempolimit korrigieren“). */
+        var wayId: Int64? = nil
+        var wayName: String? = nil
+        /** Abschnitt läuft in Wegrichtung (für `maxspeed:forward`/`:backward`). */
+        var forward = true
     }
 
     /** Autobahn-Ausfahrt, -Kreuz/-Dreieck oder Rasthof-Abzweig auf der Route. */
@@ -219,10 +224,12 @@ final class SpeedLimitMap {
                     let n1 = way.nodes[j], n2 = way.nodes[j + 1]
                     let p1 = way.points[j], p2 = way.points[j + 1]
                     if wanted.contains(PairKey(n1, n2)) {
-                        found[PairKey(n1, n2)] = Segment(a: p1, b: p2, limit: way.forward, tunnel: way.tunnel, motorway: way.motorway)
+                        found[PairKey(n1, n2)] = Segment(a: p1, b: p2, limit: way.forward, tunnel: way.tunnel, motorway: way.motorway,
+                                                         wayId: way.id, wayName: way.name, forward: true)
                     }
                     if wanted.contains(PairKey(n2, n1)) {
-                        found[PairKey(n2, n1)] = Segment(a: p2, b: p1, limit: way.backward, tunnel: way.tunnel, motorway: way.motorway)
+                        found[PairKey(n2, n1)] = Segment(a: p2, b: p1, limit: way.backward, tunnel: way.tunnel, motorway: way.motorway,
+                                                         wayId: way.id, wayName: way.name, forward: false)
                     }
                 }
             }
@@ -267,6 +274,8 @@ final class SpeedLimitMap {
     }
 
     private struct WayInfo {
+        let id: Int64?
+        let name: String?
         let nodes: [Int64]
         let points: [LatLon]
         let forward: SpeedLimit?
@@ -319,7 +328,8 @@ final class SpeedLimitMap {
                 ?? SpeedLimit.parse(tags["source:maxspeed"])
                 ?? SpeedLimit.parse(tags["zone:maxspeed"])
             let tunnel = tags["tunnel"].map { $0 != "no" } ?? false
-            ways.append(WayInfo(nodes: nodes, points: points,
+            ways.append(WayInfo(id: (el["id"] as? NSNumber)?.int64Value, name: tags["name"] ?? tags["ref"],
+                                nodes: nodes, points: points,
                                 forward: SpeedLimit.parse(tags["maxspeed:forward"]) ?? general,
                                 backward: SpeedLimit.parse(tags["maxspeed:backward"]) ?? general,
                                 tunnel: tunnel, motorway: tags["highway"] == "motorway"))

@@ -146,6 +146,11 @@ final class MapController: NSObject, MLNMapViewDelegate, UIGestureRecognizerDele
     private var trafficPois: [AutobahnPoi] = []
     /** Tipp auf eine Verkehrsmeldung oder Ladesäule/Parkplatz (ID). */
     var onTrafficTap: ((String) -> Void)?
+    /** Karte steht still: sichtbarer Ausschnitt (Süd, West, Nord, Ost) und Zoom — für OSM-Hinweise. */
+    var onRegionIdle: ((Double, Double, Double, Double, Double) -> Void)?
+
+    /** Kartenmitte (Pin beim „Kartenfehler melden“). */
+    var centerPoint: LatLon? { mapView.map { LatLon($0.centerCoordinate) } }
 
     /**
      * Bildrate der Karte (30/60, Einstellung „Bildrate“). MapLibre wählt sonst selbst.
@@ -282,6 +287,8 @@ final class MapController: NSObject, MLNMapViewDelegate, UIGestureRecognizerDele
 
     func mapView(_ mapView: MLNMapView, regionDidChangeAnimated animated: Bool) {
         onDirectionChange?(mapView.direction)
+        let bounds = mapView.visibleCoordinateBounds
+        onRegionIdle?(bounds.sw.latitude, bounds.sw.longitude, bounds.ne.latitude, bounds.ne.longitude, mapView.zoomLevel)
     }
 
     @objc private func handleLongPress(_ gesture: UILongPressGestureRecognizer) {

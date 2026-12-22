@@ -59,6 +59,9 @@ struct SettingsView: View {
                         SettingsRow(title: "Tempolimit", symbol: "gauge.medium", color: .red,
                                     value: settings.showSpeedLimit ? (settings.speedWarning ? String(localized: "Mit Warnung") : String(localized: "An")) : String(localized: "Aus"))
                     }
+                    NavigationLink { OsmHubView() } label: {
+                        SettingsRow(title: "OpenStreetMap", symbol: "exclamationmark.bubble.fill", color: .teal)
+                    }
                     NavigationLink { SearchSettingsPage() } label: {
                         SettingsRow(title: "Suche & Orte", symbol: "magnifyingglass", color: .purple)
                     }

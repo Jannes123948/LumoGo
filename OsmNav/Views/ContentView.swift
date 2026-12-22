@@ -1,7 +1,7 @@
 import SwiftUI
 
 enum ActiveSheet: String, Identifiable {
-    case settings, favorites, nearby, trips, offline, alongRoute, weather, parking, arrivalPlanner, markers, music, traffic
+    case settings, favorites, nearby, trips, offline, alongRoute, weather, parking, arrivalPlanner, markers, music, traffic, osm
     var id: String { rawValue }
 }
 
@@ -176,7 +176,14 @@ struct ContentView: View {
                         .transition(.opacity)
                 }
                 if model.navigationActive {
-                    navColumn(NavBottomBar(), width: width)
+                    if settings.newDesign {
+                        navColumn(NavDrawer(onHeadUp: { headUp = .headUp }, miniPlayerShown: $miniPlayerShown,
+                                            weatherPillShown: $weatherPillShown), width: width)
+                    } else {
+                        navColumn(NavBottomBar(), width: width)
+                    }
+                } else if model.notePicking {
+                    NotePickCard()
                 } else if !model.waypoints.isEmpty {
                     // Höchstens gut die Hälfte des Bildschirms, damit die Route sichtbar bleibt; das
                     // Panel bekommt seinen Platz vor den Kartenknöpfen (die weichen, siehe leftButtons).
@@ -193,6 +200,11 @@ struct ContentView: View {
             }
             .padding(.horizontal, 12)
             .padding(.vertical, 8)
+
+            // „Kartenfehler melden“: Pin in der Bildmitte (= Kartenmitte).
+            if model.notePicking, !model.navigationActive {
+                NotePickPin()
+            }
 
             // Querformat in der Navigation: Knöpfe und Rastanlagen rechts neben der Navi-Spalte.
             if landscapeNav {
@@ -296,6 +308,9 @@ struct ContentView: View {
         }
         .onChange(of: settings.parkingMemory) { _ in model.parkingSettingChanged() }
         .onChange(of: settings.favoritesOnMap) { _ in model.refreshFavoriteMarkers() }
+        .onChange(of: settings.osmNotesOnMap) { _ in model.reloadOsmNotes() }
+        // OSM-Hinweise nur ohne Navigation auf der Karte.
+        .onChange(of: model.navigationActive) { _ in model.refreshFavoriteMarkers() }
         // Widget, Live-Aktivität (lumogo://…) und Siri-Kurzbefehle.
         .onOpenURL { model.handle($0) }
         .onChange(of: model.requestedSheet) { request in
@@ -317,6 +332,7 @@ struct ContentView: View {
             case .markers: MarkersSheet()
             case .music: MusicSheet()
             case .traffic: TrafficSheet()
+            case .osm: OsmSheet()
             }
         }
         .sheet(item: $model.poiSelection) { _ in
@@ -324,6 +340,12 @@ struct ContentView: View {
         }
         .sheet(item: $model.pendingFavorite) { pending in
             FavoriteNameSheet(pending: pending)
+        }
+        .sheet(item: $model.selectedNote) { note in
+            NoteSheet(note: note)
+        }
+        .sheet(item: $model.speedFixEditor) { fix in
+            SpeedFixSheet(fix: fix)
         }
         .confirmationDialog(model.selectedMarker?.title ?? "", isPresented: Binding(get: { model.selectedMarker != nil }, set: { if !$0 { model.selectedMarker = nil } }), titleVisibility: .visible, presenting: model.selectedMarker) { marker in
             Button("Hierhin navigieren") {
@@ -368,6 +390,10 @@ struct ContentView: View {
                 MapButton(symbol: "mappin.and.ellipse") { sheet = .markers }
                     .accessibilityLabel("Markierungen")
                 MapButton(symbol: "icloud.and.arrow.down") { sheet = .offline }
+            }
+            if settings.osmReport || settings.osmNotesOnMap || settings.osmSpeedFix {
+                MapButton(symbol: "exclamationmark.bubble.fill") { sheet = .osm }
+                    .accessibilityLabel("OpenStreetMap")
             }
             MapButton(symbol: "gearshape.fill") { sheet = .settings }
     }

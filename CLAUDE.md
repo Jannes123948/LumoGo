@@ -55,6 +55,8 @@ sind dort aufgegangen (die alten Intents gibt es noch für die Kurzbefehle-App).
 | Neues Design (Beta) | `Views/NewDesign.swift` (`MoreMapMenu`, `CompactRoutePanel`, `CompactWaypointsCard`, `InfoChip`), Schalter `newDesign` (Einstellungen → Aussehen) |
 | Jahreszeiten-Deko | `Map/SeasonalDecor.swift` (`Season`, `SeasonalEffectView` = CAEmitterLayer, auch in der iOS-12-Kopie), `SeasonalOverlay` in `ContentView`, Schalter `seasonalDecor` (Design & Farben) |
 | 3D nach der Kreuzung | `AppModel.updateNavFlat` (flach nur ≈ 15 s vor dem Manöver, nach 60 m wieder 3D) |
+| OpenStreetMap (Hinweise, Melden, Tempolimit korrigieren) | `Network/OsmApi.swift` (Rückruf-API, gleich in der iOS-12-Kopie: Notes, OAuth2-PKCE über `ASWebAuthenticationSession`, Schlüsselbund, `setMaxspeed` = Änderungssatz öffnen/Weg hochladen/schließen, `SpeedFixStore`), `Views/OsmViews.swift` (`OsmHubView`, `NoteSheet`, `NotePickCard`, `SpeedFixSheet`), `AppModel` „MARK: - OpenStreetMap“; Weg-ID kommt aus `SpeedLimitMap.Segment.wayId`. **Client-ID** gibt der Nutzer selbst ein (eigene OAuth-App auf openstreetmap.org, Weiterleitung `lumogo://osm-oauth`) |
+| Navi-Leiste zum Hochwischen (neues Design) | `NavDrawer` in `NewDesign.swift`: Melden (Blitzer/Baustelle/Gefahr/Kartenfehler merken/Tempolimit falsch) + Aktionen |
 | Einstellungen als Menüs | `Views/SettingsView.swift`: Navigation, Karte, Design & Farben, Suche & Orte sind Hubs mit Unterseiten. **Nur „Sprachausgabe“ und „Tempolimit“ sind noch einseitig.** |
 
 ## Bekannte Eigenheiten / Fallstricke

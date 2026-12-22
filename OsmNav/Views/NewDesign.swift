@@ -72,6 +72,9 @@ struct MoreMapMenu: View {
             }
             Section {
                 Button { open(.offline) } label: { Label("Offline-Karten", systemImage: "icloud.and.arrow.down") }
+                if settings.osmReport || settings.osmNotesOnMap || settings.osmSpeedFix {
+                    Button { open(.osm) } label: { Label("OpenStreetMap", systemImage: "exclamationmark.bubble.fill") }
+                }
                 Button { open(.settings) } label: { Label("Einstellungen", systemImage: "gearshape.fill") }
             }
         } label: {
@@ -309,5 +312,126 @@ struct CompactRoutePanel: View {
             .accessibilityLabel("Weitere Aktionen")
         }
         .controlSize(.large)
+    }
+}
+
+// MARK: - Navigation (neues Design): Leiste zum Hochwischen
+
+/**
+ * Untere Navi-Leiste mit Griff: hochwischen (oder Griff antippen) öffnet ein Feld mit großen Knöpfen —
+ * Melden (Blitzer, Baustelle, Gefahr, Kartenfehler merken, Tempolimit falsch) und Aktionen (Auf der
+ * Route suchen, Ankunft teilen, Ansagen, HUD, Musik, Wetter). Runterwischen schließt es wieder.
+ */
+struct NavDrawer: View {
+    @EnvironmentObject private var model: AppModel
+    @EnvironmentObject private var settings: AppSettings
+    let onHeadUp: () -> Void
+    @Binding var miniPlayerShown: Bool
+    @Binding var weatherPillShown: Bool
+    @State private var expanded = false
+
+    private struct Action: Identifiable {
+        let id: String
+        let title: String
+        let symbol: String
+        let tint: Color
+        let run: () -> Void
+    }
+
+    private var reportActions: [Action] {
+        var list = [
+            Action(id: "camera", title: L("Blitzer"), symbol: "camera.fill", tint: .red) { _ = model.addMarker(.speedCamera) },
+            Action(id: "works", title: L("Baustelle"), symbol: "hammer.fill", tint: .orange) { _ = model.addMarker(.roadworks) },
+            Action(id: "danger", title: L("Gefahr"), symbol: "exclamationmark.triangle.fill", tint: .yellow) { _ = model.addMarker(.danger) },
+            Action(id: "mapbug", title: L("Kartenfehler merken"), symbol: "exclamationmark.bubble.fill", tint: .teal) {
+                _ = model.addMarker(.note, note: L("Kartenfehler – später melden"))
+            },
+        ]
+        if settings.osmSpeedFix, model.speedLimit != nil {
+            list.append(Action(id: "speed", title: L("Tempolimit falsch"), symbol: "gauge.medium", tint: .red) { model.speedSignTapped() })
+        }
+        return list
+    }
+
+    private var moreActions: [Action] {
+        var list = [
+            Action(id: "along", title: L("Auf der Route"), symbol: "magnifyingglass", tint: .blue) { model.openAlongRoute() },
+            Action(id: "share", title: L("Ankunft teilen"), symbol: "square.and.arrow.up", tint: .blue) { model.shareEta() },
+            Action(id: "voice", title: settings.voiceEnabled ? L("Ansagen aus") : L("Ansagen an"),
+                   symbol: settings.voiceEnabled ? "speaker.slash.fill" : "speaker.wave.2.fill", tint: .purple) { settings.voiceEnabled.toggle() },
+            Action(id: "hud", title: L("Head-up"), symbol: "rectangle.on.rectangle", tint: .green) { onHeadUp() },
+        ]
+        if settings.musicButton {
+            list.append(Action(id: "music", title: L("Musik"), symbol: "music.note", tint: .pink) { miniPlayerShown.toggle() })
+        }
+        if settings.weatherButton {
+            list.append(Action(id: "weather", title: L("Wetter"), symbol: "cloud.sun.fill", tint: .cyan) { weatherPillShown.toggle() })
+        }
+        return list
+    }
+
+    var body: some View {
+        VStack(spacing: 8) {
+            if expanded {
+                VStack(alignment: .leading, spacing: 10) {
+                    Text("Melden").font(.caption.weight(.semibold)).foregroundStyle(settings.hudText.opacity(0.8))
+                    grid(reportActions)
+                    Text("Mehr").font(.caption.weight(.semibold)).foregroundStyle(settings.hudText.opacity(0.8))
+                    grid(moreActions)
+                }
+                .padding(14)
+                .glassPanel(tint: settings.hudBackground.opacity(settings.hudOpacity))
+                .transition(.move(edge: .bottom).combined(with: .opacity))
+            }
+            NavBottomBar()
+                .overlay(alignment: .top) {
+                    Capsule()
+                        .fill(settings.hudText.opacity(0.45))
+                        .frame(width: 40, height: 5)
+                        .padding(.top, 6)
+                        .frame(maxWidth: .infinity, minHeight: 22, alignment: .top)
+                        .contentShape(Rectangle())
+                        .onTapGesture { withAnimation(.spring(response: 0.3)) { expanded.toggle() } }
+                        .accessibilityLabel(expanded ? "Weniger" : "Mehr")
+                        .accessibilityAddTraits(.isButton)
+                }
+        }
+        .gesture(
+            DragGesture(minimumDistance: 12).onEnded { value in
+                withAnimation(.spring(response: 0.3)) {
+                    if value.translation.height < -25 { expanded = true }
+                    if value.translation.height > 25 { expanded = false }
+                }
+            }
+        )
+        .onChange(of: model.navigationActive) { if !$0 { expanded = false } }
+    }
+
+    private func grid(_ actions: [Action]) -> some View {
+        LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 8), count: 4), spacing: 8) {
+            ForEach(actions) { action in
+                Button {
+                    action.run()
+                    withAnimation(.spring(response: 0.3)) { expanded = false }
+                } label: {
+                    VStack(spacing: 5) {
+                        Image(systemName: action.symbol)
+                            .font(.system(size: 20, weight: .semibold))
+                            .foregroundStyle(.white)
+                            .frame(width: 48, height: 48)
+                            .background(action.tint, in: Circle())
+                        Text(verbatim: action.title)
+                            .font(.caption2.weight(.semibold))
+                            .foregroundStyle(settings.hudText)
+                            .lineLimit(2)
+                            .multilineTextAlignment(.center)
+                            .minimumScaleFactor(0.8)
+                    }
+                    .frame(maxWidth: .infinity)
+                    .contentShape(Rectangle())
+                }
+                .buttonStyle(.plain)
+            }
+        }
     }
 }
