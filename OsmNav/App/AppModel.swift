@@ -1100,8 +1100,18 @@ final class AppModel: ObservableObject {
             symbolRotation: hud.icon.rotationDegrees,
             etaText: hud.etaText,
             remainingText: hud.summaryText,
-            arrived: false
+            arrived: false,
+            progress: settings.islandProgress ? liveActivityProgress() : nil,
+            speedLimit: settings.islandSpeedLimit ? speedLimit?.kmhValue : nil,
+            roundaboutExit: settings.islandRoundaboutExit ? hud.icon.roundaboutExit : nil
         )
+    }
+
+    /** Zurückgelegter Anteil der Strecke (Fortschrittsbalken in der Dynamic Island). */
+    private func liveActivityProgress() -> Double? {
+        guard let tracker, let total = lastRoute?.distance, total > 0, let position = currentPosition else { return nil }
+        let remaining = tracker.remainingDistance(tracker.snapToRoute(position))
+        return min(max(1 - remaining / total, 0), 1)
     }
 
     /** „Beenden“-Knopf: wie [stopNavigation], merkt aber den Parkplatz, wenn man schon am Ziel ist. */

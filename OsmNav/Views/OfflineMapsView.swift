@@ -171,6 +171,8 @@ struct OfflineMapsView: View {
 private struct PackRow: View {
     @ObservedObject private var manager = OfflineMapsManager.shared
     let pack: OfflinePackInfo
+    @State private var renaming = false
+    @State private var newName = ""
 
     var body: some View {
         VStack(alignment: .leading, spacing: 4) {
@@ -190,10 +192,21 @@ private struct PackRow: View {
                     }
                     Button("Suchdaten aktualisieren") { manager.refreshSearchData(pack.context, fresh: true) }
                     Button(pack.hasRouting ? "Routing-Daten aktualisieren" : "Routing-Daten laden") { manager.refreshRoutingData(pack.context, fresh: true) }
+                    Button {
+                        newName = pack.context.name
+                        renaming = true
+                    } label: {
+                        Label("Umbenennen", systemImage: "pencil")
+                    }
                     Button("Löschen", role: .destructive) { manager.delete(pack) }
                 } label: {
                     Image(systemName: "ellipsis.circle")
                 }
+            }
+            .alert("Paket umbenennen", isPresented: $renaming) {
+                TextField("Name", text: $newName)
+                Button("Umbenennen") { manager.rename(pack, to: newName) }
+                Button("Abbrechen", role: .cancel) {}
             }
             Text("Zoom \(pack.context.minZoom)–\(pack.context.maxZoom) · \(ByteCountFormatter.string(fromByteCount: Int64(pack.bytes), countStyle: .file)) · \(pack.placesCount.formatted()) Orte & Adressen offline suchbar")
                 .font(.caption).foregroundStyle(.secondary)

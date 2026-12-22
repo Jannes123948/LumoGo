@@ -4,7 +4,8 @@ import MapLibre
 /** Metadaten eines Offline-Kartenpakets — liegen als `context` direkt im MapLibre-Paket. */
 struct OfflinePackContext: Codable {
     let id: String
-    let name: String
+    /** Anzeigename — lässt sich umbenennen (`OfflineMapsManager.rename`). */
+    var name: String
     let boundingBox: BoundingBox
     let minZoom: Int
     let maxZoom: Int
@@ -423,6 +424,21 @@ final class OfflineMapsManager: ObservableObject {
             Task { @MainActor in
                 self?.refresh()
                 self?.startNextPack()
+            }
+        }
+    }
+
+    /** Paket umbenennen: der Name steht im MapLibre-Kontext des Pakets. */
+    func rename(_ info: OfflinePackInfo, to newName: String) {
+        let name = newName.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !name.isEmpty, name != info.context.name, let pack = findPack(info.id) else { return }
+        var ctx = info.context
+        ctx.name = String(name.prefix(80))
+        guard let data = try? JSONEncoder().encode(ctx) else { return }
+        pack.setContext(data) { [weak self] error in
+            Task { @MainActor in
+                if let error { self?.lastMessage = error.localizedDescription }
+                self?.refresh()
             }
         }
     }

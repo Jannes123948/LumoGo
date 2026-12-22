@@ -16,6 +16,10 @@ struct NavActivityAttributes: ActivityAttributes {
         var etaText: String
         var remainingText: String
         var arrived: Bool
+        /** Dynamic Island: zurückgelegter Anteil der Strecke (0…1), Tempolimit, Kreisel-Ausfahrt. */
+        var progress: Double? = nil
+        var speedLimit: Int? = nil
+        var roundaboutExit: Int? = nil
     }
 
     var destinationName: String

@@ -330,6 +330,10 @@ final class AppSettings: ObservableObject {
 
     /** Navigation auf Sperrbildschirm + Dynamic Island (Live-Aktivität). */
     @Published var liveActivityEnabled: Bool { didSet { defaults.set(liveActivityEnabled, forKey: "live_activity") } }
+    /** Dynamic Island (aufgezogen): Fortschrittsbalken, Tempolimit-Schild, Ausfahrtsnummer im Kreisverkehr. */
+    @Published var islandProgress: Bool { didSet { defaults.set(islandProgress, forKey: "island_progress") } }
+    @Published var islandSpeedLimit: Bool { didSet { defaults.set(islandSpeedLimit, forKey: "island_speed_limit") } }
+    @Published var islandRoundaboutExit: Bool { didSet { defaults.set(islandRoundaboutExit, forKey: "island_roundabout_exit") } }
     /** Nach dem Teilen der Ankunftszeit erinnern, wenn sie sich um > 5 min verschiebt. */
     @Published var etaSharePrompt: Bool { didSet { defaults.set(etaSharePrompt, forKey: "eta_share_prompt") } }
     /** „Auf der Route suchen“: wie weit voraus (km) und wie weit neben der Route (m). */
@@ -539,6 +543,9 @@ final class AppSettings: ObservableObject {
         duckMusic = defaults.object(forKey: "duck_music") as? Bool ?? true
         showOpenStatus = defaults.object(forKey: "show_open_status") as? Bool ?? true
         liveActivityEnabled = defaults.object(forKey: "live_activity") as? Bool ?? true
+        islandProgress = defaults.object(forKey: "island_progress") as? Bool ?? true
+        islandSpeedLimit = defaults.object(forKey: "island_speed_limit") as? Bool ?? true
+        islandRoundaboutExit = defaults.object(forKey: "island_roundabout_exit") as? Bool ?? true
         etaSharePrompt = defaults.object(forKey: "eta_share_prompt") as? Bool ?? true
         recordTracks = defaults.object(forKey: "record_tracks") as? Bool ?? true
         navWidgetEnabled = defaults.object(forKey: "nav_widget") as? Bool ?? true
@@ -712,6 +719,9 @@ final class AppSettings: ObservableObject {
         duckMusic = true
         showOpenStatus = true
         liveActivityEnabled = true
+        islandProgress = true
+        islandSpeedLimit = true
+        islandRoundaboutExit = true
         etaSharePrompt = true
         recordTracks = true
         navWidgetEnabled = true

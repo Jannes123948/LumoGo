@@ -859,6 +859,14 @@ private struct NavigationSettingsPage: View {
                 NavigationLink { LockScreenSettingsPage() } label: {
                     SettingsRow(title: "Sperrbildschirm & Siri", symbol: "lock.iphone", color: .purple)
                 }
+                // Nur auf iPhones mit Dynamic Island; sonst bleibt die Live-Aktivität auf dem Sperrbildschirm
+                // (Schalter unter „Sperrbildschirm & Siri“).
+                if DeviceInfo.hasDynamicIsland {
+                    NavigationLink { DynamicIslandSettingsPage() } label: {
+                        SettingsRow(title: "Dynamic Island", symbol: "capsule.fill", color: .black,
+                                    value: settings.liveActivityEnabled ? String(localized: "An") : String(localized: "Aus"))
+                    }
+                }
             } header: {
                 Text("Während der Fahrt")
             }
@@ -1198,6 +1206,37 @@ private struct TrafficSettingsPage: View {
         }
         .navigationTitle("Verkehrslage")
         .onChange(of: signature) { _ in model.trafficSettingsChanged() }
+    }
+}
+
+private struct DynamicIslandSettingsPage: View {
+    @EnvironmentObject private var settings: AppSettings
+
+    var body: some View {
+        Form {
+            Section {
+                HStack {
+                    Label("Dein iPhone", systemImage: "iphone")
+                    Spacer()
+                    Text(verbatim: DeviceInfo.modelName).foregroundStyle(.secondary)
+                }
+                SettingToggle("Sperrbildschirm & Dynamic Island", symbol: "lock.iphone", color: .indigo, isOn: $settings.liveActivityEnabled)
+            } footer: {
+                Text("Während der Navigation zeigt die Dynamic Island (iPhone 14 Pro und neuer) links den Abbiege-Pfeil und rechts die Entfernung; lange drücken zieht sie auf. Ohne Dynamic Island erscheint dasselbe auf dem Sperrbildschirm. Braucht in den iPhone-Einstellungen → LumoGo „Live-Aktivitäten“.")
+            }
+            if settings.liveActivityEnabled {
+                Section {
+                    SettingToggle("Fortschrittsbalken der Strecke", symbol: "chart.bar.fill", color: .cyan, isOn: $settings.islandProgress)
+                    SettingToggle("Tempolimit", symbol: "gauge.medium", color: .red, isOn: $settings.islandSpeedLimit)
+                    SettingToggle("Ausfahrt im Kreisverkehr", symbol: "arrow.triangle.2.circlepath", color: .orange, isOn: $settings.islandRoundaboutExit)
+                } header: {
+                    Text("Aufgezogene Dynamic Island")
+                } footer: {
+                    Text("Änderungen gelten ab der nächsten Aktualisierung während der Fahrt.")
+                }
+            }
+        }
+        .navigationTitle("Dynamic Island")
     }
 }
 

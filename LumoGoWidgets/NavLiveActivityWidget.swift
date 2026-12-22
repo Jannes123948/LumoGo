@@ -29,11 +29,23 @@ struct NavLiveActivityWidget: Widget {
                         .font(.title2.weight(.bold)).monospacedDigit()
                 }
                 DynamicIslandExpandedRegion(.bottom) {
-                    VStack(spacing: 2) {
+                    VStack(spacing: 6) {
                         Text(state.arrived ? context.attributes.destinationName : state.instruction)
                             .font(.subheadline.weight(.medium)).lineLimit(2).multilineTextAlignment(.center)
                         if !state.arrived {
-                            Text(state.remainingText).font(.caption).foregroundStyle(.secondary)
+                            HStack(spacing: 10) {
+                                if let limit = state.speedLimit {
+                                    IslandSpeedSign(limit: limit)
+                                }
+                                VStack(alignment: .leading, spacing: 3) {
+                                    if let progress = state.progress {
+                                        ProgressView(value: progress)
+                                            .tint(Brand.glow)
+                                    }
+                                    Text(state.remainingText).font(.caption).foregroundStyle(.secondary).lineLimit(1)
+                                }
+                            }
+                            .padding(.horizontal, 6)
                         }
                     }
                 }
@@ -86,5 +98,30 @@ private struct ManeuverSymbol: View {
         Image(systemName: state.arrived ? "flag.checkered" : state.symbolName)
             .font(.system(size: size, weight: .bold))
             .rotationEffect(.degrees(state.arrived ? 0 : state.symbolRotation))
+            // Kreisverkehr: Nummer der Ausfahrt klein daneben.
+            .overlay(alignment: .bottomTrailing) {
+                if !state.arrived, let exit = state.roundaboutExit, size >= 20 {
+                    Text(verbatim: "\(exit)")
+                        .font(.system(size: size * 0.38, weight: .heavy))
+                        .padding(.horizontal, 3)
+                        .background(Brand.glow, in: Capsule())
+                        .foregroundStyle(.black)
+                        .offset(x: size * 0.2, y: size * 0.1)
+                }
+            }
+    }
+}
+
+/** Kleines Tempolimit-Schild für die aufgezogene Dynamic Island. */
+private struct IslandSpeedSign: View {
+    let limit: Int
+
+    var body: some View {
+        Text(verbatim: "\(limit)")
+            .font(.system(size: limit >= 100 ? 11 : 13, weight: .bold))
+            .foregroundStyle(.black)
+            .frame(width: 30, height: 30)
+            .background(Circle().fill(.white))
+            .overlay(Circle().strokeBorder(.red, lineWidth: 3.5))
     }
 }

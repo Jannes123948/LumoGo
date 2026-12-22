@@ -2593,6 +2593,22 @@
         }
       }
     },
+    "Aufgezogene Dynamic Island": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aufgezogene Dynamic Island"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Expanded Dynamic Island"
+          }
+        }
+      }
+    },
     "Aufnahme läuft …": {
       "localizations": {
         "de": {
@@ -2749,6 +2765,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Exit %@"
+          }
+        }
+      }
+    },
+    "Ausfahrt im Kreisverkehr": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ausfahrt im Kreisverkehr"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Roundabout exit"
           }
         }
       }
@@ -4113,6 +4145,22 @@
         }
       }
     },
+    "Dein iPhone": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dein iPhone"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your iPhone"
+          }
+        }
+      }
+    },
     "Deine Ausfahrt": {
       "localizations": {
         "de": {
@@ -4765,6 +4813,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Average speed in km/h"
+          }
+        }
+      }
+    },
+    "Dynamic Island": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dynamic Island"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dynamic Island"
           }
         }
       }
@@ -5757,6 +5821,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Airfield"
+          }
+        }
+      }
+    },
+    "Fortschrittsbalken der Strecke": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fortschrittsbalken der Strecke"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Route progress bar"
           }
         }
       }
@@ -11684,6 +11764,22 @@
         }
       }
     },
+    "Paket umbenennen": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Paket umbenennen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rename package"
+          }
+        }
+      }
+    },
     "Park": {
       "localizations": {
         "de": {
@@ -15684,6 +15780,22 @@
         }
       }
     },
+    "Umbenennen": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Umbenennen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rename"
+          }
+        }
+      }
+    },
     "Umfahrung gerade nicht möglich.": {
       "localizations": {
         "de": {
@@ -16836,6 +16948,22 @@
         }
       }
     },
+    "Während der Navigation zeigt die Dynamic Island (iPhone 14 Pro und neuer) links den Abbiege-Pfeil und rechts die Entfernung; lange drücken zieht sie auf. Ohne Dynamic Island erscheint dasselbe auf dem Sperrbildschirm. Braucht in den iPhone-Einstellungen → LumoGo „Live-Aktivitäten“.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Während der Navigation zeigt die Dynamic Island (iPhone 14 Pro und neuer) links den Abbiege-Pfeil und rechts die Entfernung; lange drücken zieht sie auf. Ohne Dynamic Island erscheint dasselbe auf dem Sperrbildschirm. Braucht in den iPhone-Einstellungen → LumoGo „Live-Aktivitäten“."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "During navigation the Dynamic Island (iPhone 14 Pro and newer) shows the turn arrow on the left and the distance on the right; long-press to expand it. Without a Dynamic Island the same appears on the Lock Screen. Requires “Live Activities” in iPhone Settings → LumoGo."
+          }
+        }
+      }
+    },
     "Während der Navigation öffnet der Knopf rechts eine schwarze Anzeige mit Pfeil, Entfernung und Tempo. Nachts das iPhone flach aufs Armaturenbrett legen (Oberkante zur Scheibe): Gespiegelt ist die Spiegelung in der Windschutzscheibe richtig herum lesbar. Antippen zeigt die Knöpfe.": {
       "localizations": {
         "de": {
@@ -17953,6 +18081,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Send change to OpenStreetMap?"
+          }
+        }
+      }
+    },
+    "Änderungen gelten ab der nächsten Aktualisierung während der Fahrt.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Änderungen gelten ab der nächsten Aktualisierung während der Fahrt."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Changes apply from the next update while driving."
           }
         }
       }
