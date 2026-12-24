@@ -337,6 +337,8 @@ struct ContentView: View {
                 .onDisappear { TouchWatcher.lastTouch = Date() }
         }
         .onChange(of: settings.rainRadar) { _ in model.rainRadarSettingChanged() }
+        .onChange(of: settings.rainRadarGermany) { _ in model.rainRadarAreaChanged() }
+        .onChange(of: settings.rainRadarRadius) { _ in model.rainRadarAreaChanged() }
         .onChange(of: settings.parkingMemory) { _ in model.parkingSettingChanged() }
         .onChange(of: settings.seasonalAppIcon) { on in SeasonalAppIcon.update(enabled: on && settings.seasonalDecor) }
         .onChange(of: settings.seasonalDecor) { on in SeasonalAppIcon.update(enabled: on && settings.seasonalAppIcon) }

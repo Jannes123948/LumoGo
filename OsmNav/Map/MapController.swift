@@ -148,7 +148,7 @@ final class MapController: NSObject, MLNMapViewDelegate, UIGestureRecognizerDele
     var onFavoriteTap: ((String) -> Void)?
     private var trafficEvents: [TrafficEvent] = []
     private var trafficPois: [AutobahnPoi] = []
-    private var rainRadar: UIImage?
+    private var rainRadar: (image: UIImage, bounds: BoundingBox)?
     private static let rainSourceId = "rain-radar-source"
     private static let rainLayerId = "rain-radar-layer"
     /** Tipp auf eine Verkehrsmeldung oder Ladesäule/Parkplatz (ID). */
@@ -882,20 +882,20 @@ final class MapController: NSObject, MLNMapViewDelegate, UIGestureRecognizerDele
     }
 
     /** Regenradar-Bild unter Route und Symbolen; nil = ausblenden. */
-    func setRainRadar(_ image: UIImage?) {
-        rainRadar = image
+    func setRainRadar(_ radar: (image: UIImage, bounds: BoundingBox)?) {
+        rainRadar = radar
         guard let style else { return }
         if let layer = style.layer(withIdentifier: Self.rainLayerId) { style.removeLayer(layer) }
         if let source = style.source(withIdentifier: Self.rainSourceId) { style.removeSource(source) }
-        guard let image, let above = style.layer(withIdentifier: Self.tourLayerId) else { return }
-        let b = RainRadarClient.bounds
+        guard let radar, let above = style.layer(withIdentifier: Self.tourLayerId) else { return }
+        let b = radar.bounds
         let quad = MLNCoordinateQuad(
             topLeft: CLLocationCoordinate2D(latitude: b.north, longitude: b.west),
             bottomLeft: CLLocationCoordinate2D(latitude: b.south, longitude: b.west),
             bottomRight: CLLocationCoordinate2D(latitude: b.south, longitude: b.east),
             topRight: CLLocationCoordinate2D(latitude: b.north, longitude: b.east)
         )
-        let source = MLNImageSource(identifier: Self.rainSourceId, coordinateQuad: quad, image: image)
+        let source = MLNImageSource(identifier: Self.rainSourceId, coordinateQuad: quad, image: radar.image)
         style.addSource(source)
         let layer = MLNRasterStyleLayer(identifier: Self.rainLayerId, source: source)
         layer.rasterOpacity = NSExpression(forConstantValue: 0.55)

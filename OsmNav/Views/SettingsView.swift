@@ -328,8 +328,22 @@ private struct MapStyleSettingsPage: View {
             }
             Section {
                 SettingToggle("Regenradar", symbol: "cloud.rain.fill", color: .blue, isOn: $settings.rainRadar)
+                if settings.rainRadar {
+                    SettingToggle("Ganz Deutschland", symbol: "map.fill", color: .teal, isOn: $settings.rainRadarGermany)
+                    if !settings.rainRadarGermany {
+                        VStack(alignment: .leading, spacing: 4) {
+                            HStack {
+                                Text("Umkreis")
+                                Spacer()
+                                Text(verbatim: "\(Int(settings.rainRadarRadius)) km").foregroundStyle(.secondary).monospacedDigit()
+                            }
+                            Slider(value: $settings.rainRadarRadius, in: 25...200, step: 5)
+                                .accessibilityLabel("Umkreis")
+                        }
+                    }
+                }
             } footer: {
-                Text("Regen der letzten Minuten als Farbe auf der Karte, alle 5 Minuten neu. Nur Deutschland und nur online; das erste Bild kann bis zu einer Minute dauern. Quelle: Deutscher Wetterdienst.")
+                Text("Regen der letzten Minuten als Farbe auf der Karte. Alle 5 Minuten kommt ein neues Bild, das Laden dauert meist 10 bis 40 Sekunden. Umkreis: rund um deinen Standort, die Karte wandert beim Fahren mit; dafür geht der ungefähre Standort an den Wetterdienst. Nur Deutschland und nur online. Quelle: Deutscher Wetterdienst.")
             }
             if settings.mapEngine == .osm {
                 Section {

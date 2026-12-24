@@ -4193,6 +4193,22 @@
         }
       }
     },
+    "Das Regenradar gibt es nur für Deutschland.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Das Regenradar gibt es nur für Deutschland."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The rain radar is only available for Germany."
+          }
+        }
+      }
+    },
     "Das ist keine LumoGo-Sicherung.": {
       "localizations": {
         "de": {
@@ -6685,6 +6701,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "GPX tours from Komoot, Strava, Outdooractive & co. are followed with voice guidance; the original track appears dashed on the map."
+          }
+        }
+      }
+    },
+    "Ganz Deutschland": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ganz Deutschland"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "All of Germany"
           }
         }
       }
@@ -13412,18 +13444,18 @@
         }
       }
     },
-    "Regen der letzten Minuten als Farbe auf der Karte, alle 5 Minuten neu. Nur Deutschland und nur online; das erste Bild kann bis zu einer Minute dauern. Quelle: Deutscher Wetterdienst.": {
+    "Regen der letzten Minuten als Farbe auf der Karte. Alle 5 Minuten kommt ein neues Bild, das Laden dauert meist 10 bis 40 Sekunden. Umkreis: rund um deinen Standort, die Karte wandert beim Fahren mit; dafür geht der ungefähre Standort an den Wetterdienst. Nur Deutschland und nur online. Quelle: Deutscher Wetterdienst.": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Regen der letzten Minuten als Farbe auf der Karte, alle 5 Minuten neu. Nur Deutschland und nur online; das erste Bild kann bis zu einer Minute dauern. Quelle: Deutscher Wetterdienst."
+            "value": "Regen der letzten Minuten als Farbe auf der Karte. Alle 5 Minuten kommt ein neues Bild, das Laden dauert meist 10 bis 40 Sekunden. Umkreis: rund um deinen Standort, die Karte wandert beim Fahren mit; dafür geht der ungefähre Standort an den Wetterdienst. Nur Deutschland und nur online. Quelle: Deutscher Wetterdienst."
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Recent rain as colours on the map, refreshed every 5 minutes. Germany only and online only; the first image can take up to a minute. Source: Deutscher Wetterdienst."
+            "value": "Recent rain as colours on the map. A new image arrives every 5 minutes, loading usually takes 10 to 40 seconds. Radius: around your location, the area moves with you while driving; for this your approximate location is sent to the weather service. Germany only and online only. Source: Deutscher Wetterdienst."
           }
         }
       }
@@ -16880,6 +16912,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Detour taken."
+          }
+        }
+      }
+    },
+    "Umkreis": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Umkreis"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Radius"
           }
         }
       }

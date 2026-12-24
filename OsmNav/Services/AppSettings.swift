@@ -228,6 +228,9 @@ final class AppSettings: ObservableObject {
     @Published var vehicleWeight: Double { didSet { defaults.set(vehicleWeight, forKey: "vehicle_weight") } }
     /** Regenradar (Deutscher Wetterdienst) auf der Karte. */
     @Published var rainRadar: Bool { didSet { defaults.set(rainRadar, forKey: "rain_radar") } }
+    /** Radar für ganz Deutschland statt nur im Umkreis [rainRadarRadius] (km) um den Standort. */
+    @Published var rainRadarGermany: Bool { didSet { defaults.set(rainRadarGermany, forKey: "rain_radar_germany") } }
+    @Published var rainRadarRadius: Double { didSet { defaults.set(rainRadarRadius, forKey: "rain_radar_radius") } }
     /** Kontakte mit Adresse in der Suche (fragt beim Einschalten nach der Erlaubnis). */
     @Published var contactSearch: Bool { didSet { defaults.set(contactSearch, forKey: "contact_search") } }
     /** Eigene Listen („Urlaub 2027“) mit Route durch alle Orte. */
@@ -515,6 +518,8 @@ final class AppSettings: ObservableObject {
         vehicleLength = defaults.object(forKey: "vehicle_length") as? Double ?? 7.0
         vehicleWeight = defaults.object(forKey: "vehicle_weight") as? Double ?? 3.5
         rainRadar = defaults.object(forKey: "rain_radar") as? Bool ?? false
+        rainRadarGermany = defaults.object(forKey: "rain_radar_germany") as? Bool ?? false
+        rainRadarRadius = defaults.object(forKey: "rain_radar_radius") as? Double ?? 75
         contactSearch = defaults.object(forKey: "contact_search") as? Bool ?? false
         placeListsEnabled = defaults.object(forKey: "place_lists") as? Bool ?? true
         tripSpeedChart = defaults.object(forKey: "trip_speed_chart") as? Bool ?? true
@@ -715,6 +720,8 @@ final class AppSettings: ObservableObject {
         vehicleLength = 7.0
         vehicleWeight = 3.5
         rainRadar = false
+        rainRadarGermany = false
+        rainRadarRadius = 75
         contactSearch = false
         placeListsEnabled = true
         tripSpeedChart = true
