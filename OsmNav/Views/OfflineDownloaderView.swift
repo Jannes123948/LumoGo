@@ -487,6 +487,8 @@ private struct PackCard: View {
     let routingBytes: Int64
     let onDelete: () -> Void
     @ObservedObject private var manager = OfflineMapsManager.shared
+    @State private var renaming = false
+    @State private var newName = ""
 
     var body: some View {
         let queued = manager.isQueued(pack.id)
@@ -551,6 +553,11 @@ private struct PackCard: View {
                 }
             }
         }
+        .alert("Paket umbenennen", isPresented: $renaming) {
+            TextField("Name", text: $newName)
+            Button("Umbenennen") { manager.rename(pack, to: newName) }
+            Button("Abbrechen", role: .cancel) {}
+        }
     }
 
     private var menu: some View {
@@ -568,6 +575,12 @@ private struct PackCard: View {
                 Button("Suche & Routing aktualisieren") { manager.refreshAllData(pack.context, fresh: true) }
                 Button("Suchdaten aktualisieren") { manager.refreshSearchData(pack.context, fresh: true) }
                 Button(pack.hasRouting ? "Routing-Daten aktualisieren" : "Routing-Daten laden") { manager.refreshRoutingData(pack.context, fresh: true) }
+            }
+            Button {
+                newName = pack.context.name
+                renaming = true
+            } label: {
+                Label("Umbenennen", systemImage: "pencil")
             }
             Button("Löschen", role: .destructive, action: onDelete)
         } label: {
