@@ -12900,18 +12900,18 @@
         }
       }
     },
-    "Pfeil flüssig: gleitet zwischen den GPS-Punkten, statt zu springen; die Karte fährt gleichmäßig mit. Pfeil unten: mehr Strecke voraus im Blick (wie Google Maps). Straßenname ohne Navigation: unter dem Pfeil, solange die Karte dir folgt (kommt mit dem Einrasten auf die Straße, offline aus den Routing-Daten). Abbiegepfeil: weißer Pfeil auf der Straße am nächsten Manöver. Autobahn-Leiste: auf der Autobahn die nächsten Ausfahrten und Rastanlagen mit Entfernung, deine Ausfahrt hervorgehoben (OpenStreetMap, nur online berechnete Auto-Routen).": {
+    "Pfeil flüssig: gleitet zwischen den GPS-Punkten, statt zu springen; die Karte fährt gleichmäßig mit. Pfeil unten: mehr Strecke voraus im Blick (wie Google Maps). Straßenname ohne Navigation: unten zwischen den Knöpfen, solange die Karte dir folgt (kommt mit dem Einrasten auf die Straße, offline aus den Routing-Daten). Abbiegepfeil: weißer Pfeil auf der Straße am nächsten Manöver. Autobahn-Leiste: auf der Autobahn die nächsten Ausfahrten und Rastanlagen mit Entfernung, deine Ausfahrt hervorgehoben (OpenStreetMap, nur online berechnete Auto-Routen).": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Pfeil flüssig: gleitet zwischen den GPS-Punkten, statt zu springen; die Karte fährt gleichmäßig mit. Pfeil unten: mehr Strecke voraus im Blick (wie Google Maps). Straßenname ohne Navigation: unter dem Pfeil, solange die Karte dir folgt (kommt mit dem Einrasten auf die Straße, offline aus den Routing-Daten). Abbiegepfeil: weißer Pfeil auf der Straße am nächsten Manöver. Autobahn-Leiste: auf der Autobahn die nächsten Ausfahrten und Rastanlagen mit Entfernung, deine Ausfahrt hervorgehoben (OpenStreetMap, nur online berechnete Auto-Routen)."
+            "value": "Pfeil flüssig: gleitet zwischen den GPS-Punkten, statt zu springen; die Karte fährt gleichmäßig mit. Pfeil unten: mehr Strecke voraus im Blick (wie Google Maps). Straßenname ohne Navigation: unten zwischen den Knöpfen, solange die Karte dir folgt (kommt mit dem Einrasten auf die Straße, offline aus den Routing-Daten). Abbiegepfeil: weißer Pfeil auf der Straße am nächsten Manöver. Autobahn-Leiste: auf der Autobahn die nächsten Ausfahrten und Rastanlagen mit Entfernung, deine Ausfahrt hervorgehoben (OpenStreetMap, nur online berechnete Auto-Routen)."
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Smooth arrow: glides between GPS points instead of jumping; the map follows evenly. Arrow at the bottom: more of the road ahead in view (like Google Maps). Street name without navigation: below the arrow while the map follows you (comes with snapping to the road, offline from the routing data). Turn arrow: white arrow on the road at the next maneuver. Motorway bar: on the motorway, the next exits and rest areas with distance, your exit highlighted (OpenStreetMap, only for car routes calculated online)."
+            "value": "Smooth arrow: glides between GPS points instead of jumping; the map follows evenly. Arrow at the bottom: more of the road ahead in view (like Google Maps). Street name without navigation: at the bottom between the buttons while the map follows you (comes with snapping to the road, offline from the routing data). Turn arrow: white arrow on the road at the next maneuver. Motorway bar: on the motorway, the next exits and rest areas with distance, your exit highlighted (OpenStreetMap, only for car routes calculated online)."
           }
         }
       }

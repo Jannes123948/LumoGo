@@ -292,7 +292,7 @@ final class AppSettings: ObservableObject {
     @Published var navPuckLow: Bool { didSet { defaults.set(navPuckLow, forKey: "nav_puck_low") } }
     /** Namensleiste der aktuellen Straße unten in der Navigation. */
     @Published var showRoadName: Bool { didSet { defaults.set(showRoadName, forKey: "show_road_name") } }
-    /** Namensleiste auch ohne Navigation (unter dem Pfeil, solange die Karte folgt). */
+    /** Namensleiste auch ohne Navigation (unten zwischen den Knöpfen, solange die Karte folgt). */
     @Published var roadNameFreeMode: Bool { didSet { defaults.set(roadNameFreeMode, forKey: "road_name_free") } }
     @Published var autoReroute: Bool { didSet { defaults.set(autoReroute, forKey: "auto_reroute") } }
     /** Kehrtwende bei der Neuberechnung erlaubt; aus = die neue Route führt in Fahrtrichtung weiter. */

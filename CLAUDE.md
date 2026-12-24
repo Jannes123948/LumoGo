@@ -72,6 +72,7 @@ sind dort aufgegangen (die alten Intents gibt es noch für die Kurzbefehle-App).
 | Kontakte in der Suche | `Services/ContactSearch.swift`, `AppModel.selectContact` (nur die Adresse geht an die Suche, nie der Name), Schalter `contactSearch` (Standard aus, fragt nach Erlaubnis) |
 | Listen | `PlaceListStore` (`Stores.swift`), Listen-Ansicht, `AppModel.loadPlaceList`, in der Datensicherung, Schalter `placeListsEnabled` |
 | Tempo-Verlauf, Jahresrückblick | `Model/YearReview.swift` (`SpeedProfile`, `YearReview`), `TrackPoint.limit` (alte Fahrten haben keins), Fahrtenbuch fasst jetzt 1000 Fahrten, Schalter `tripSpeedChart`, `yearReview` |
+| Straßenname ohne Navigation | unten zwischen den Knöpfen (`freeRoadName` in `ContentView`), **nicht** unter dem Pfeil in der Bildmitte (Nutzermeldung) |
 | Nutzungsregeln der Dienste | Nominatim **nie** beim Tippen (`SearchFetcher.search(typing:)`), OpenFreeMap höchstens 4 parallele Downloads, **kein** Tankerkönig-Schlüssel im Code (auch kein Demo-Schlüssel, verboten auf GitHub), Lizenztexte in `App/Licenses.swift`. Offen: OpenFreeMap erlaubt je Offline-Download nur 3000 Kacheln/50 MB |
 | Einstellungen als Menüs | `Views/SettingsView.swift`: Navigation, Karte, Design & Farben, Suche & Orte sind Hubs mit Unterseiten. **Nur „Sprachausgabe“ und „Tempolimit“ sind noch einseitig.** |
 

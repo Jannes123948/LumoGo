@@ -21,9 +21,9 @@ struct ContentView: View {
     /** Pfeil steht fest unten im Bild → Namensleiste direkt darunter; sonst über der Ankunftsleiste. */
     private var roadNameUnderPuck: Bool { settings.navPuckLow && model.followEnabled }
 
-    /** Namensleiste ohne Navigation: nur solange die Karte dem Pfeil folgt (Pfeil in der Bildmitte). */
+    /** Namensleiste ohne Navigation: nur solange die Karte dem Pfeil folgt. */
     private var freeRoadName: String? {
-        guard !model.navigationActive, settings.roadNameFreeMode, model.followEnabled, model.waypoints.isEmpty,
+        guard !model.navigationActive, !model.notePicking, settings.roadNameFreeMode, model.followEnabled, model.waypoints.isEmpty,
               !model.showSearchResults else { return nil }
         return model.freeRoadName
     }
@@ -264,17 +264,17 @@ struct ContentView: View {
                 .transition(.opacity)
             }
 
-            // Ohne Navigation steht der Pfeil beim Folgen in der Bildmitte.
+            // Ohne Navigation steht der Pfeil in der Bildmitte — das Schild dort störte (Nutzermeldung),
+            // deshalb unten zwischen den Knöpfen, auf Höhe des untersten (48 pt).
             if let road = freeRoadName {
-                GeometryReader { geo in
-                    RoadNamePill(name: road)
-                        .frame(maxWidth: geo.size.width - 120)
-                        .fixedSize(horizontal: false, vertical: true)
-                        .position(x: geo.size.width / 2, y: geo.size.height / 2 + MapController.puckLabelOffset + 18)
-                }
-                .ignoresSafeArea()
-                .allowsHitTesting(false)
-                .transition(.opacity)
+                RoadNamePill(name: road)
+                    .fixedSize(horizontal: false, vertical: true)
+                    .frame(height: 48)
+                    .padding(.horizontal, 90)
+                    .padding(.bottom, 8)
+                    .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .bottom)
+                    .allowsHitTesting(false)
+                    .transition(.opacity)
             }
 
             if let toast = model.toast {
