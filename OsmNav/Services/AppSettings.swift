@@ -509,7 +509,7 @@ final class AppSettings: ObservableObject {
         seasonalNavMascot = defaults.object(forKey: "seasonal_nav_mascot") as? Bool ?? true
         seasonalLogo = defaults.object(forKey: "seasonal_logo") as? Bool ?? true
         osmReport = defaults.object(forKey: "osm_report") as? Bool ?? true
-        osmNotesOnMap = defaults.object(forKey: "osm_notes_map") as? Bool ?? true
+        osmNotesOnMap = defaults.object(forKey: "osm_notes_map") as? Bool ?? false
         osmSpeedFix = defaults.object(forKey: "osm_speed_fix") as? Bool ?? true
         keepScreenOn = defaults.object(forKey: "keep_screen_on") as? Bool ?? true
         autoZoom = defaults.object(forKey: "auto_zoom") as? Bool ?? true
@@ -689,7 +689,7 @@ final class AppSettings: ObservableObject {
         seasonalNavMascot = true
         seasonalLogo = true
         osmReport = true
-        osmNotesOnMap = true
+        osmNotesOnMap = false
         osmSpeedFix = true
         keepScreenOn = true
         autoZoom = true
