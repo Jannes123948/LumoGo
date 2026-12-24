@@ -28,6 +28,24 @@ struct SearchPanel: View {
             if model.showSearchResults {
                 ScrollView {
                     LazyVStack(alignment: .leading, spacing: 0) {
+                        ForEach(model.contactResults) { hit in
+                            Button { model.selectContact(hit) } label: {
+                                HStack(spacing: 10) {
+                                    Image(systemName: "person.crop.circle.fill").foregroundStyle(.tint)
+                                    VStack(alignment: .leading, spacing: 1) {
+                                        Text(verbatim: hit.label.map { "\(hit.name) · \($0)" } ?? hit.name).font(.subheadline.weight(.semibold))
+                                        Text(verbatim: hit.address).font(.caption).foregroundStyle(.secondary)
+                                    }
+                                    .lineLimit(1)
+                                    Spacer(minLength: 0)
+                                }
+                                .contentShape(Rectangle())
+                            }
+                            .buttonStyle(.plain)
+                            .padding(.horizontal, 14)
+                            .padding(.vertical, 10)
+                            Divider()
+                        }
                         ForEach(model.searchResults) { result in
                             HStack {
                                 Button {

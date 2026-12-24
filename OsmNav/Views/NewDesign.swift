@@ -64,6 +64,9 @@ struct MoreMapMenu: View {
                         Label(miniPlayerShown ? "Musik ausblenden" : "Musik", systemImage: "music.note")
                     }
                 }
+                Button { settings.rainRadar.toggle() } label: {
+                    Label(settings.rainRadar ? "Regenradar ausblenden" : "Regenradar", systemImage: "cloud.rain.fill")
+                }
                 if settings.weatherButton {
                     Button { weatherPillShown.toggle() } label: {
                         Label(weatherPillShown ? "Wetter ausblenden" : "Wetter", systemImage: "cloud.sun.fill")

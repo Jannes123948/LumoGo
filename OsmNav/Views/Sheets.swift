@@ -70,6 +70,11 @@ struct FavoritesView: View {
                     }
                 }
 
+                if settings.placeListsEnabled {
+                    Section {
+                        NavigationLink { PlaceListsView(close: { dismiss() }) } label: { Label("Listen", systemImage: "list.bullet.rectangle.fill") }
+                    }
+                }
                 if settings.calendarTrips {
                     CalendarTripsSection()
                 }
@@ -246,6 +251,7 @@ struct NearbyView: View {
 // MARK: - Fahrtenbuch
 
 struct TripHistoryView: View {
+    @EnvironmentObject private var settings: AppSettings
     @Environment(\.dismiss) private var dismiss
     @State private var trips = TripHistoryStore.list()
 
@@ -263,6 +269,11 @@ struct TripHistoryView: View {
             List {
                 if !trips.isEmpty {
                     TripStatsSection(trips: trips)
+                    if settings.yearReview {
+                        Section {
+                            NavigationLink { YearReviewView(trips: trips) } label: { Label("Jahresrückblick", systemImage: "sparkles") }
+                        }
+                    }
                 }
                 if trips.isEmpty {
                     Text("Noch keine Fahrten. Fahrten werden nur bei tatsächlicher Ankunft gespeichert — mit Strecke, wenn „Strecke aufzeichnen“ an ist (Einstellungen → Navigation).")

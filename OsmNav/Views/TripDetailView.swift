@@ -8,6 +8,7 @@ struct TripDetailView: View {
     @Environment(\.colorScheme) private var colorScheme
     @State private var points: [TrackPoint] = []
     @State private var gpxFile: URL?
+    @State private var profile: SpeedProfile?
 
     var body: some View {
         List {
@@ -30,6 +31,17 @@ struct TripDetailView: View {
                 if let cost = trip.fuelCost { row(String(localized: "Spritkosten (geschätzt)"), FormatUtils.euro(cost)) }
                 if let max = trip.maxKmh, max > 0 { row(String(localized: "Höchstgeschwindigkeit"), String(localized: "\(Int(max.rounded())) km/h")) }
             }
+            if settings.tripSpeedChart, let profile, profile.samples.count >= 2 {
+                Section {
+                    SpeedProfileChart(profile: profile)
+                    if profile.hasLimits { row(String(localized: "Zu schnell gefahren"), FormatUtils.formatDistance(profile.speedingMeters)) }
+                } header: {
+                    Text("Tempo-Verlauf")
+                } footer: {
+                    Text(profile.hasLimits ? "Rot: mehr als 3 km/h über dem Tempolimit aus OpenStreetMap (nicht überall bekannt, ohne Gewähr)."
+                         : "Für diese Fahrt sind keine Tempolimits gespeichert. Das geht erst bei neuen Fahrten.")
+                }
+            }
             Section {
                 if let gpxFile {
                     ShareLink(item: gpxFile) {
@@ -51,6 +63,7 @@ struct TripDetailView: View {
             guard trip.hasTrack == true else { return }
             let loaded = TripTrackStore.load(tripId: trip.id)
             points = loaded
+            profile = SpeedProfile(loaded)
             if loaded.count >= 2 { gpxFile = try? GPX.writeTemporaryFile(trip: trip, points: loaded) }
         }
     }

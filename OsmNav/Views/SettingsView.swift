@@ -101,7 +101,7 @@ struct SettingsView: View {
                             .foregroundStyle(.red)
                     }
                 } footer: {
-                    Text("Favoriten, Suchverlauf, Fahrtenbuch und Offline-Karten bleiben erhalten.\n\nKartendaten © OpenStreetMap-Mitwirkende · Kacheln: OpenFreeMap · Routing: OSRM · Meiden: © openrouteservice.org by HeiGIT, Valhalla (FOSSGIS) · Suche: Photon, Nominatim, Overpass · Wetter: Open-Meteo · Verkehr: Autobahn GmbH des Bundes")
+                    Text("Favoriten, Suchverlauf, Fahrtenbuch und Offline-Karten bleiben erhalten.\n\nKartendaten © OpenStreetMap-Mitwirkende (ODbL) · Kacheln: OpenFreeMap © OpenMapTiles · Routing: OSRM · Meiden: © openrouteservice.org by HeiGIT, Valhalla (FOSSGIS) · Suche: Photon, Nominatim, Overpass · Höhen: Open-Elevation · Wetter: Weather data by Open-Meteo.com (CC BY 4.0) · Regenradar: Deutscher Wetterdienst (CC BY 4.0) · Spritpreise: Tankerkönig / MTS-K (CC BY 4.0) · Verkehr: Autobahn GmbH des Bundes")
                 }
             }
             .navigationTitle("Einstellungen")
@@ -325,6 +325,11 @@ private struct MapStyleSettingsPage: View {
                 if settings.mapEngine == .osm {
                     Text("Klassische OpenStreetMap-Karte: flach (ohne 3D-Neigung). Offline-Karten werden hier nicht angezeigt (der OSM-Server erlaubt keine Massen-Downloads) — Offline-Suche und Offline-Routing funktionieren trotzdem.")
                 }
+            }
+            Section {
+                SettingToggle("Regenradar", symbol: "cloud.rain.fill", color: .blue, isOn: $settings.rainRadar)
+            } footer: {
+                Text("Regen der letzten Minuten als Farbe auf der Karte, alle 5 Minuten neu. Nur Deutschland und nur online; das erste Bild kann bis zu einer Minute dauern. Quelle: Deutscher Wetterdienst.")
             }
             if settings.mapEngine == .osm {
                 Section {
@@ -836,6 +841,10 @@ private struct NavigationSettingsPage: View {
                 NavigationLink { AvoidSettingsPage() } label: {
                     SettingsRow(title: "Route meiden", symbol: "arrow.triangle.branch", color: .teal, value: avoidSummary)
                 }
+                NavigationLink { VehicleSettingsPage() } label: {
+                    SettingsRow(title: "Fahrzeugprofil", symbol: "box.truck.fill", color: .orange,
+                                value: settings.vehicleProfile ? String(localized: "An") : String(localized: "Aus"))
+                }
                 NavigationLink { FuelCostSettingsPage() } label: {
                     SettingsRow(title: "Spritkosten", symbol: "eurosign.circle.fill", color: .green,
                                 value: settings.fuelCostEnabled ? String(localized: "An") : String(localized: "Aus"))
@@ -956,6 +965,37 @@ private struct RouteSettingsPage: View {
         }
         .onAppear { habitCount = RouteHabitStore.count }
         .navigationTitle("Route")
+    }
+}
+
+private struct VehicleSettingsPage: View {
+    @EnvironmentObject private var settings: AppSettings
+
+    var body: some View {
+        Form {
+            Section {
+                SettingToggle("Fahrzeugmaße beachten", symbol: "box.truck.fill", color: .orange, isOn: $settings.vehicleProfile)
+                if settings.vehicleProfile {
+                    row("Höhe", $settings.vehicleHeight, 1.5...4.5, 0.05, "m")
+                    row("Breite", $settings.vehicleWidth, 1.5...3.0, 0.05, "m")
+                    row("Länge", $settings.vehicleLength, 3...19, 0.25, "m")
+                    row("Gewicht", $settings.vehicleWeight, 1...40, 0.25, "t")
+                }
+            } footer: {
+                Text("Für Wohnmobil, Transporter oder Anhänger: Die Route umfährt zu niedrige Brücken und zu enge Stellen, über 3,5 t auch Straßen mit Längen-, Gewichts- und Lkw-Beschränkung. Nur Profil Auto und nur online (Valhalla, FOSSGIS). Grundlage ist OpenStreetMap, dort fehlen Angaben. Verlass dich nie allein darauf: Es gelten immer die Schilder. Ging die Prüfung nicht, warnt LumoGo.")
+            }
+        }
+        .navigationTitle("Fahrzeugprofil")
+    }
+
+    private func row(_ title: LocalizedStringKey, _ value: Binding<Double>, _ range: ClosedRange<Double>, _ step: Double, _ unit: String) -> some View {
+        Stepper(value: value, in: range, step: step) {
+            HStack {
+                Text(title)
+                Spacer()
+                Text(verbatim: "\(FormatUtils.decimal(value.wrappedValue, digits: 2)) \(unit)").foregroundStyle(.secondary).monospacedDigit()
+            }
+        }
     }
 }
 
@@ -1120,6 +1160,11 @@ private struct NavWarningsSettingsPage: View {
                 Text("Warnungen")
             } footer: {
                 Text("Gefahrenstellen: Bahnübergänge, Bodenschwellen, Gefahrzeichen (Wildwechsel, Steinschlag …) und Schulen/Kindergärten (werktags 6–18 Uhr) aus OpenStreetMap — gelbes Schild und Ansage vorher (nur online berechnete Auto-Routen). Blitzer-Warnung: feste Messstellen aus OpenStreetMap (nur wo eingetragen, nicht vollständig, keine mobilen) mit Symbol und Ansage — bitte die Rechtslage beachten: In Deutschland, der Schweiz und anderen Ländern ist die Warnung vor Messstellen für Fahrer verboten; deshalb standardmäßig aus. Scharfe Kurven: aus dem Routenverlauf erkannt, Ansage ab 50 km/h.")
+            }
+            Section {
+                SettingToggle("Falschfahrer-Warnung", symbol: "minus.circle.fill", color: .red, isOn: $settings.wrongWayWarning)
+            } footer: {
+                Text("Fährst du auf einer Autobahn oder Einbahnstraße gegen die Richtung, warnt LumoGo groß und laut, auch ohne Navigation und bei ausgeschalteter Sprache. Braucht Internet und gutes GPS. Nur Profil Auto. Die Daten aus OpenStreetMap können falsch oder veraltet sein: Eine Warnung kann ausbleiben oder unnötig kommen.")
             }
             Section {
                 Picker(selection: $settings.breakReminderMinutes) {
@@ -1307,7 +1352,14 @@ private struct ParkingTripsSettingsPage: View {
                 Text("Kommst du mit dem Auto am Ziel an (oder beendest die Navigation kurz davor), merkt sich LumoGo, wo es steht: Auto-Symbol auf der Karte und Auto-Knopf links — mit Adresse, Notiz, Parkzeit-Erinnerung und „Zu Fuß hinführen“.")
             }
             Section {
+                SettingToggle("Parken am Ziel vorschlagen", symbol: "parkingsign.circle.fill", color: .blue, isOn: $settings.destinationParking)
+            } footer: {
+                Text("Etwa 1,5 km vor dem Ziel schlägt LumoGo Parkplätze und Parkhäuser in Laufweite vor. Nimmst du einen an, führt die Navigation dorthin und danach zu Fuß weiter. Freie Plätze und Preise sind nicht bekannt (OpenStreetMap, nur online).")
+            }
+            Section {
                 SettingToggle("Strecke aufzeichnen", symbol: "point.topleft.down.curvedto.point.bottomright.up", color: .brown, isOn: $settings.recordTracks)
+                SettingToggle("Tempo-Verlauf", symbol: "chart.xyaxis.line", color: .red, isOn: $settings.tripSpeedChart)
+                SettingToggle("Jahresrückblick", symbol: "sparkles", color: .purple, isOn: $settings.yearReview)
             } header: {
                 Text("Fahrtenbuch")
             } footer: {
@@ -1562,6 +1614,7 @@ private struct SearchSettingsPage: View {
 private struct PlacesSearchSettingsPage: View {
     @EnvironmentObject private var settings: AppSettings
     @State private var cleared = false
+    @State private var contactsDenied = false
 
     var body: some View {
         Form {
@@ -1569,10 +1622,30 @@ private struct PlacesSearchSettingsPage: View {
                 SettingToggle("Orte auf der Karte antippbar", symbol: "hand.tap.fill", color: .purple, isOn: $settings.poiTapEnabled)
                 SettingToggle("„Geöffnet/Geschlossen“ in Listen", symbol: "clock.fill", color: .green, isOn: $settings.showOpenStatus)
                 SettingToggle("Favoriten auf der Karte", symbol: "star.circle.fill", color: .orange, isOn: $settings.favoritesOnMap)
+                SettingToggle("Listen", symbol: "list.bullet.rectangle.fill", color: .teal, isOn: $settings.placeListsEnabled)
             } header: {
                 Text("Orte")
             } footer: {
                 Text("Antippen zeigt Öffnungszeiten, Adresse, Telefon und Website aus OpenStreetMap. Favoriten erscheinen mit ihrem Symbol und ihrer Farbe auf der Karte (Name ab mittlerem Zoom); Symbol, Farbe und Gruppe lassen sich beim Speichern und in der Favoritenliste (nach rechts wischen → Bearbeiten) ändern.")
+            }
+            Section {
+                SettingToggle("Kontakte in der Suche", symbol: "person.crop.circle.fill", color: .blue, isOn: $settings.contactSearch)
+                    .onChange(of: settings.contactSearch) { on in
+                        guard on, !ContactSearch.isAllowed else { return }
+                        ContactSearch.requestAccess { granted in
+                            if !granted {
+                                settings.contactSearch = false
+                                contactsDenied = true
+                            }
+                        }
+                    }
+            } footer: {
+                Text("Namen wie „Oma“ in die Suche tippen und losfahren. Dein Adressbuch bleibt auf dem iPhone; erst wenn du einen Kontakt antippst, geht seine Adresse (ohne Namen) an die Ortssuche. Kontakte ohne Adresse erscheinen nicht.")
+            }
+            .alert("Kein Zugriff auf Kontakte", isPresented: $contactsDenied) {
+                Button("OK", role: .cancel) {}
+            } message: {
+                Text("Erlaube LumoGo den Zugriff in den iPhone-Einstellungen unter Datenschutz → Kontakte.")
             }
             Section {
                 SettingToggle("Suchverlauf anzeigen", symbol: "clock.arrow.circlepath", color: .blue, isOn: $settings.recentSearchesEnabled)
@@ -1637,11 +1710,6 @@ private struct FuelPriceSection: View {
                 Link(destination: TankerkoenigClient.signupURL) {
                     Label("Kostenlosen Schlüssel holen", systemImage: "arrow.up.right.square")
                 }
-                Button {
-                    settings.tankerkoenigKey = TankerkoenigClient.demoKey
-                } label: {
-                    Label("Zum Ausprobieren: Demo-Schlüssel", systemImage: "testtube.2")
-                }
             }
             Picker(selection: $settings.fuelType) {
                 ForEach(FuelType.allCases) { Text($0.label).tag($0) }
@@ -1663,7 +1731,7 @@ private struct FuelPriceSection: View {
         } header: {
             Text("Spritpreise")
         } footer: {
-            Text("„In der Nähe“ → Tankstelle zeigt dann die aktuellen Preise (10 km, nur Deutschland). Ohne Schlüssel: Tankstellen aus OpenStreetMap ohne Preise. Der Demo-Schlüssel liefert echte Tankstellen, aber Fantasiepreise. Daten: Tankerkönig / MTS-K, Lizenz CC BY 4.0.")
+            Text("„In der Nähe“ → Tankstelle zeigt dann die aktuellen Preise (10 km, nur Deutschland). Ohne Schlüssel: Tankstellen aus OpenStreetMap ohne Preise. Daten: Tankerkönig / MTS-K, Lizenz CC BY 4.0.")
         }
     }
 }

@@ -449,6 +449,22 @@
         }
       }
     },
+    "%lld Fahrten · %@ unterwegs": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld Fahrten · %@ unterwegs"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld trips · %@ on the road"
+          }
+        }
+      }
+    },
     "%lld Favoriten": {
       "localizations": {
         "de": {
@@ -513,6 +529,22 @@
         }
       }
     },
+    "%lld Listen": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld Listen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld lists"
+          }
+        }
+      }
+    },
     "%lld Markierungen": {
       "localizations": {
         "de": {
@@ -561,6 +593,22 @@
         }
       }
     },
+    "%lld Orte": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld Orte"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld places"
+          }
+        }
+      }
+    },
     "%lld Pakete": {
       "localizations": {
         "de": {
@@ -573,6 +621,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "%lld packs"
+          }
+        }
+      }
+    },
+    "%lld Plätze": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld Plätze"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld spaces"
           }
         }
       }
@@ -1281,6 +1345,38 @@
         }
       }
     },
+    "Achtung! Du fährst entgegen der Einbahnstraße.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Achtung! Du fährst entgegen der Einbahnstraße."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Warning! You are driving the wrong way down a one-way street."
+          }
+        }
+      }
+    },
+    "Achtung! Du fährst in die falsche Richtung. Fahr sofort an den Rand, schalte den Warnblinker ein und ruf die 112.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Achtung! Du fährst in die falsche Richtung. Fahr sofort an den Rand, schalte den Warnblinker ein und ruf die 112."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Warning! You are driving in the wrong direction. Pull over immediately, switch on your hazard lights and call 112."
+          }
+        }
+      }
+    },
     "Achtung, Tempolimit %lld.": {
       "localizations": {
         "de": {
@@ -1325,6 +1421,38 @@
           "stringUnit": {
             "state": "translated",
             "value": "Caution, low sun ahead."
+          }
+        }
+      }
+    },
+    "Achtung: Diese Route berücksichtigt deine Fahrzeugmaße NICHT. Achte selbst auf Höhe, Breite und Gewicht.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Achtung: Diese Route berücksichtigt deine Fahrzeugmaße NICHT. Achte selbst auf Höhe, Breite und Gewicht."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Warning: this route does NOT take your vehicle dimensions into account. Watch height, width and weight limits yourself."
+          }
+        }
+      }
+    },
+    "Achtung: Nicht auf der ganzen Route ließ sich prüfen, ob dein Fahrzeug durchpasst. Achte auf Schilder für Höhe, Breite und Gewicht.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Achtung: Nicht auf der ganzen Route ließ sich prüfen, ob dein Fahrzeug durchpasst. Achte auf Schilder für Höhe, Breite und Gewicht."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Warning: it was not possible to check the whole route for your vehicle. Watch the signs for height, width and weight."
           }
         }
       }
@@ -1425,6 +1553,22 @@
         }
       }
     },
+    "Aktuelle Ziele hinzufügen": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aktuelle Ziele hinzufügen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Add current destinations"
+          }
+        }
+      }
+    },
     "Aktueller Ausschnitt": {
       "localizations": {
         "de": {
@@ -1437,6 +1581,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Current view"
+          }
+        }
+      }
+    },
+    "Aktueller Standort": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aktueller Standort"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Current location"
           }
         }
       }
@@ -1581,6 +1741,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Delete all"
+          }
+        }
+      }
+    },
+    "Als Bild teilen": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Als Bild teilen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Share as image"
           }
         }
       }
@@ -1773,6 +1949,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Send to OpenStreetMap"
+          }
+        }
+      }
+    },
+    "Andere Orte: in der Suche oder auf der Karte als Ziel wählen, dann hier „Aktuelle Ziele hinzufügen“.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Andere Orte: in der Suche oder auf der Karte als Ziel wählen, dann hier „Aktuelle Ziele hinzufügen“."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Other places: choose them as a destination in the search or on the map, then tap “Add current destinations” here."
           }
         }
       }
@@ -1981,6 +2173,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Share arrival time"
+          }
+        }
+      }
+    },
+    "Anlegen": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Anlegen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Create"
           }
         }
       }
@@ -2669,6 +2877,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Off"
+          }
+        }
+      }
+    },
+    "Aus Favoriten": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aus Favoriten"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "From favourites"
           }
         }
       }
@@ -3697,6 +3921,22 @@
         }
       }
     },
+    "Breite": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Breite"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Width"
+          }
+        }
+      }
+    },
     "Bremst gerade: Bauen (iPhone rechnet)": {
       "localizations": {
         "de": {
@@ -4445,6 +4685,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Tue"
+          }
+        }
+      }
+    },
+    "Die Adresse von %@ wurde nicht gefunden: %@": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Die Adresse von %@ wurde nicht gefunden: %@"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The address of %@ was not found: %@"
           }
         }
       }
@@ -5233,6 +5489,22 @@
         }
       }
     },
+    "Erlaube LumoGo den Zugriff in den iPhone-Einstellungen unter Datenschutz → Kontakte.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Erlaube LumoGo den Zugriff in den iPhone-Einstellungen unter Datenschutz → Kontakte."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Allow access for LumoGo in the iPhone settings under Privacy → Contacts."
+          }
+        }
+      }
+    },
     "Erlaube LumoGo in den iPhone-Einstellungen den Zugriff auf das Mikrofon.": {
       "localizations": {
         "de": {
@@ -5377,6 +5649,22 @@
         }
       }
     },
+    "Etwa 1,5 km vor dem Ziel schlägt LumoGo Parkplätze und Parkhäuser in Laufweite vor. Nimmst du einen an, führt die Navigation dorthin und danach zu Fuß weiter. Freie Plätze und Preise sind nicht bekannt (OpenStreetMap, nur online).": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Etwa 1,5 km vor dem Ziel schlägt LumoGo Parkplätze und Parkhäuser in Laufweite vor. Nimmst du einen an, führt die Navigation dorthin und danach zu Fuß weiter. Freie Plätze und Preise sind nicht bekannt (OpenStreetMap, nur online)."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "About 1.5 km before the destination LumoGo suggests car parks within walking distance. If you accept one, navigation takes you there and then continues on foot. Free spaces and prices are not known (OpenStreetMap, online only)."
+          }
+        }
+      }
+    },
     "Exportieren": {
       "localizations": {
         "de": {
@@ -5501,6 +5789,70 @@
           "stringUnit": {
             "state": "translated",
             "value": "Driving time according to the route %@ — without current traffic, hence the buffer."
+          }
+        }
+      }
+    },
+    "Fahrzeugmaße beachten": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fahrzeugmaße beachten"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Consider vehicle dimensions"
+          }
+        }
+      }
+    },
+    "Fahrzeugprofil": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fahrzeugprofil"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vehicle profile"
+          }
+        }
+      }
+    },
+    "Falsche Fahrtrichtung!": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Falsche Fahrtrichtung!"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wrong way!"
+          }
+        }
+      }
+    },
+    "Falschfahrer-Warnung": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Falschfahrer-Warnung"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wrong-way warning"
           }
         }
       }
@@ -5729,18 +6081,18 @@
         }
       }
     },
-    "Favoriten, Suchverlauf, Fahrtenbuch und Offline-Karten bleiben erhalten.\n\nKartendaten © OpenStreetMap-Mitwirkende · Kacheln: OpenFreeMap · Routing: OSRM · Meiden: © openrouteservice.org by HeiGIT, Valhalla (FOSSGIS) · Suche: Photon, Nominatim, Overpass · Wetter: Open-Meteo · Verkehr: Autobahn GmbH des Bundes": {
+    "Favoriten, Suchverlauf, Fahrtenbuch und Offline-Karten bleiben erhalten.\n\nKartendaten © OpenStreetMap-Mitwirkende (ODbL) · Kacheln: OpenFreeMap © OpenMapTiles · Routing: OSRM · Meiden: © openrouteservice.org by HeiGIT, Valhalla (FOSSGIS) · Suche: Photon, Nominatim, Overpass · Höhen: Open-Elevation · Wetter: Weather data by Open-Meteo.com (CC BY 4.0) · Regenradar: Deutscher Wetterdienst (CC BY 4.0) · Spritpreise: Tankerkönig / MTS-K (CC BY 4.0) · Verkehr: Autobahn GmbH des Bundes": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Favoriten, Suchverlauf, Fahrtenbuch und Offline-Karten bleiben erhalten.\n\nKartendaten © OpenStreetMap-Mitwirkende · Kacheln: OpenFreeMap · Routing: OSRM · Meiden: © openrouteservice.org by HeiGIT, Valhalla (FOSSGIS) · Suche: Photon, Nominatim, Overpass · Wetter: Open-Meteo · Verkehr: Autobahn GmbH des Bundes"
+            "value": "Favoriten, Suchverlauf, Fahrtenbuch und Offline-Karten bleiben erhalten.\n\nKartendaten © OpenStreetMap-Mitwirkende (ODbL) · Kacheln: OpenFreeMap © OpenMapTiles · Routing: OSRM · Meiden: © openrouteservice.org by HeiGIT, Valhalla (FOSSGIS) · Suche: Photon, Nominatim, Overpass · Höhen: Open-Elevation · Wetter: Weather data by Open-Meteo.com (CC BY 4.0) · Regenradar: Deutscher Wetterdienst (CC BY 4.0) · Spritpreise: Tankerkönig / MTS-K (CC BY 4.0) · Verkehr: Autobahn GmbH des Bundes"
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Favourites, search history, trip log and offline maps are kept.\n\nMap data © OpenStreetMap contributors · Tiles: OpenFreeMap · Routing: OSRM · Avoiding: © openrouteservice.org by HeiGIT, Valhalla (FOSSGIS) · Search: Photon, Nominatim, Overpass · Weather: Open-Meteo · Traffic: Autobahn GmbH des Bundes"
+            "value": "Favourites, search history, trip log and offline maps are kept.\n\nMap data © OpenStreetMap contributors (ODbL) · Tiles: OpenFreeMap © OpenMapTiles · Routing: OSRM · Avoiding: © openrouteservice.org by HeiGIT, Valhalla (FOSSGIS) · Search: Photon, Nominatim, Overpass · Elevation: Open-Elevation · Weather: Weather data by Open-Meteo.com (CC BY 4.0) · Rain radar: Deutscher Wetterdienst (CC BY 4.0) · Fuel prices: Tankerkönig / MTS-K (CC BY 4.0) · Traffic: Autobahn GmbH des Bundes"
           }
         }
       }
@@ -6049,6 +6401,22 @@
         }
       }
     },
+    "Fährst du auf einer Autobahn oder Einbahnstraße gegen die Richtung, warnt LumoGo groß und laut, auch ohne Navigation und bei ausgeschalteter Sprache. Braucht Internet und gutes GPS. Nur Profil Auto. Die Daten aus OpenStreetMap können falsch oder veraltet sein: Eine Warnung kann ausbleiben oder unnötig kommen.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fährst du auf einer Autobahn oder Einbahnstraße gegen die Richtung, warnt LumoGo groß und laut, auch ohne Navigation und bei ausgeschalteter Sprache. Braucht Internet und gutes GPS. Nur Profil Auto. Die Daten aus OpenStreetMap können falsch oder veraltet sein: Eine Warnung kann ausbleiben oder unnötig kommen."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "If you drive against the direction of a motorway or one-way street, LumoGo warns you prominently and out loud, even without navigation and with voice turned off. Needs internet and good GPS. Car profile only. OpenStreetMap data can be wrong or outdated: a warning may be missing or unnecessary."
+          }
+        }
+      }
+    },
     "Führung": {
       "localizations": {
         "de": {
@@ -6081,6 +6449,22 @@
         }
       }
     },
+    "Für Wohnmobil, Transporter oder Anhänger: Die Route umfährt zu niedrige Brücken und zu enge Stellen, über 3,5 t auch Straßen mit Längen-, Gewichts- und Lkw-Beschränkung. Nur Profil Auto und nur online (Valhalla, FOSSGIS). Grundlage ist OpenStreetMap, dort fehlen Angaben. Verlass dich nie allein darauf: Es gelten immer die Schilder. Ging die Prüfung nicht, warnt LumoGo.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Für Wohnmobil, Transporter oder Anhänger: Die Route umfährt zu niedrige Brücken und zu enge Stellen, über 3,5 t auch Straßen mit Längen-, Gewichts- und Lkw-Beschränkung. Nur Profil Auto und nur online (Valhalla, FOSSGIS). Grundlage ist OpenStreetMap, dort fehlen Angaben. Verlass dich nie allein darauf: Es gelten immer die Schilder. Ging die Prüfung nicht, warnt LumoGo."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "For camper vans, vans or trailers: the route avoids bridges that are too low and passages that are too narrow; above 3.5 t also roads with length, weight and truck restrictions. Car profile only and online only (Valhalla, FOSSGIS). Based on OpenStreetMap, where data can be missing. Never rely on it alone: road signs always apply. If the check was not possible, LumoGo warns you."
+          }
+        }
+      }
+    },
     "Für die Anmeldung fehlt noch die Client-ID (OpenStreetMap-Einstellungen).": {
       "localizations": {
         "de": {
@@ -6109,6 +6493,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "There are no traffic reports for the current route."
+          }
+        }
+      }
+    },
+    "Für diese Fahrt sind keine Tempolimits gespeichert. Das geht erst bei neuen Fahrten.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Für diese Fahrt sind keine Tempolimits gespeichert. Das geht erst bei neuen Fahrten."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No speed limits are stored for this trip. This only works for new trips."
           }
         }
       }
@@ -6173,6 +6573,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "No offline routing data has been downloaded for this area."
+          }
+        }
+      }
+    },
+    "Für dieses Jahr gibt es keine Fahrten.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Für dieses Jahr gibt es keine Fahrten."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "There are no trips for this year."
           }
         }
       }
@@ -6705,6 +7121,22 @@
         }
       }
     },
+    "Gewicht": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gewicht"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Weight"
+          }
+        }
+      }
+    },
     "Gewitter": {
       "localizations": {
         "de": {
@@ -6926,6 +7358,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Full player"
+          }
+        }
+      }
+    },
+    "Grundlage ist dein Fahrtenbuch auf diesem iPhone. Auf dem Bild stehen die Namen deines häufigsten Ziels und der längsten Fahrt.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Grundlage ist dein Fahrtenbuch auf diesem iPhone. Auf dem Bild stehen die Namen deines häufigsten Ziels und der längsten Fahrt."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Based on the trip log on this iPhone. The image shows the names of your most frequent destination and your longest trip."
           }
         }
       }
@@ -7298,6 +7746,22 @@
         }
       }
     },
+    "Hinfahren": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hinfahren"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Drive there"
+          }
+        }
+      }
+    },
     "Hintergrund": {
       "localizations": {
         "de": {
@@ -7390,6 +7854,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Notes on the map"
+          }
+        }
+      }
+    },
+    "Hinzufügen": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hinzufügen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Add"
           }
         }
       }
@@ -7794,6 +8274,38 @@
         }
       }
     },
+    "Jahr": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jahr"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Year"
+          }
+        }
+      }
+    },
+    "Jahresrückblick": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jahresrückblick"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Year in review"
+          }
+        }
+      }
+    },
     "Jahreszeiten-Deko": {
       "localizations": {
         "de": {
@@ -7986,18 +8498,18 @@
         }
       }
     },
-    "Kartendaten © OpenStreetMap-Mitwirkende · Kacheln: OpenFreeMap · Routing: OSRM · Meiden: © openrouteservice.org by HeiGIT, Valhalla (FOSSGIS) · Suche: Photon, Nominatim, Overpass · Wetter: Open-Meteo · Verkehr: Autobahn GmbH des Bundes": {
+    "Kartendaten © OpenStreetMap-Mitwirkende (ODbL) · Kacheln: OpenFreeMap © OpenMapTiles · Routing: OSRM · Meiden: © openrouteservice.org by HeiGIT, Valhalla (FOSSGIS) · Suche: Photon, Nominatim, Overpass · Höhen: Open-Elevation · Wetter: Weather data by Open-Meteo.com (CC BY 4.0) · Regenradar: Deutscher Wetterdienst (CC BY 4.0) · Spritpreise: Tankerkönig / MTS-K (CC BY 4.0) · Verkehr: Autobahn GmbH des Bundes": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Kartendaten © OpenStreetMap-Mitwirkende · Kacheln: OpenFreeMap · Routing: OSRM · Meiden: © openrouteservice.org by HeiGIT, Valhalla (FOSSGIS) · Suche: Photon, Nominatim, Overpass · Wetter: Open-Meteo · Verkehr: Autobahn GmbH des Bundes"
+            "value": "Kartendaten © OpenStreetMap-Mitwirkende (ODbL) · Kacheln: OpenFreeMap © OpenMapTiles · Routing: OSRM · Meiden: © openrouteservice.org by HeiGIT, Valhalla (FOSSGIS) · Suche: Photon, Nominatim, Overpass · Höhen: Open-Elevation · Wetter: Weather data by Open-Meteo.com (CC BY 4.0) · Regenradar: Deutscher Wetterdienst (CC BY 4.0) · Spritpreise: Tankerkönig / MTS-K (CC BY 4.0) · Verkehr: Autobahn GmbH des Bundes"
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Map data © OpenStreetMap contributors · Tiles: OpenFreeMap · Routing: OSRM · Avoid: © openrouteservice.org by HeiGIT, Valhalla (FOSSGIS) · Search: Photon, Nominatim, Overpass · Weather: Open-Meteo · Traffic: Autobahn GmbH des Bundes"
+            "value": "Map data © OpenStreetMap contributors (ODbL) · Tiles: OpenFreeMap © OpenMapTiles · Routing: OSRM · Avoiding: © openrouteservice.org by HeiGIT, Valhalla (FOSSGIS) · Search: Photon, Nominatim, Overpass · Elevation: Open-Elevation · Weather: Weather data by Open-Meteo.com (CC BY 4.0) · Rain radar: Deutscher Wetterdienst (CC BY 4.0) · Fuel prices: Tankerkönig / MTS-K (CC BY 4.0) · Traffic: Autobahn GmbH des Bundes"
           }
         }
       }
@@ -8222,6 +8734,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "No speed limit"
+          }
+        }
+      }
+    },
+    "Kein Zugriff auf Kontakte": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kein Zugriff auf Kontakte"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No access to contacts"
           }
         }
       }
@@ -8802,6 +9330,22 @@
         }
       }
     },
+    "Kontakte in der Suche": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kontakte in der Suche"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Contacts in search"
+          }
+        }
+      }
+    },
     "Konto": {
       "localizations": {
         "de": {
@@ -9106,6 +9650,22 @@
         }
       }
     },
+    "Lieblingsziel": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lieblingsziel"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Favourite destination"
+          }
+        }
+      }
+    },
     "Lied in der Musik-App starten oder unten ein Album wählen": {
       "localizations": {
         "de": {
@@ -9186,6 +9746,38 @@
         }
       }
     },
+    "Liste umbenennen": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Liste umbenennen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rename list"
+          }
+        }
+      }
+    },
+    "Listen": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Listen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lists"
+          }
+        }
+      }
+    },
     "Literpreis": {
       "localizations": {
         "de": {
@@ -9198,6 +9790,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Price per liter"
+          }
+        }
+      }
+    },
+    "Lizenzen": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lizenzen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Licences"
           }
         }
       }
@@ -9358,6 +9966,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Loading “%@” · %lld %%"
+          }
+        }
+      }
+    },
+    "Länge": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Länge"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Length"
           }
         }
       }
@@ -9634,6 +10258,22 @@
         }
       }
     },
+    "Mein Jahr mit LumoGo": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mein Jahr mit LumoGo"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "My year with LumoGo"
+          }
+        }
+      }
+    },
     "Mein Standort": {
       "localizations": {
         "de": {
@@ -9678,6 +10318,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Learn my routes"
+          }
+        }
+      }
+    },
+    "Meiste Kilometer im": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Meiste Kilometer im"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Most kilometres in"
           }
         }
       }
@@ -10275,6 +10931,22 @@
         }
       }
     },
+    "Namen wie „Oma“ in die Suche tippen und losfahren. Dein Adressbuch bleibt auf dem iPhone; erst wenn du einen Kontakt antippst, geht seine Adresse (ohne Namen) an die Ortssuche. Kontakte ohne Adresse erscheinen nicht.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Namen wie „Oma“ in die Suche tippen und losfahren. Dein Adressbuch bleibt auf dem iPhone; erst wenn du einen Kontakt antippst, geht seine Adresse (ohne Namen) an die Ortssuche. Kontakte ohne Adresse erscheinen nicht."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Type a name like “Grandma” into the search and go. Your address book stays on the iPhone; only when you tap a contact is its address (without the name) sent to the place search. Contacts without an address do not appear."
+          }
+        }
+      }
+    },
     "Navi": {
       "localizations": {
         "de": {
@@ -10611,6 +11283,22 @@
         }
       }
     },
+    "Neue Liste": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Neue Liste"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "New list"
+          }
+        }
+      }
+    },
     "Neue Route berechnet.": {
       "localizations": {
         "de": {
@@ -10884,6 +11572,22 @@
         }
       }
     },
+    "Noch keine Listen. Sammle hier Orte, zum Beispiel für den Urlaub, und fahre sie mit einer Route ab.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Noch keine Listen. Sammle hier Orte, zum Beispiel für den Urlaub, und fahre sie mit einer Route ab."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No lists yet. Collect places here, for example for your holiday, and visit them all with one route."
+          }
+        }
+      }
+    },
     "Noch keine Markierungen.": {
       "localizations": {
         "de": {
@@ -10928,6 +11632,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "No offline maps yet. Search for an area above or pick one on the map — afterwards map, search and routing work without internet."
+          }
+        }
+      }
+    },
+    "Noch keine Orte.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Noch keine Orte."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No places yet."
           }
         }
       }
@@ -11876,6 +12596,54 @@
         }
       }
     },
+    "Parken am Ziel": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Parken am Ziel"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Parking at destination"
+          }
+        }
+      }
+    },
+    "Parken am Ziel vorschlagen": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Parken am Ziel vorschlagen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Suggest parking at destination"
+          }
+        }
+      }
+    },
+    "Parkhaus": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Parkhaus"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Car park"
+          }
+        }
+      }
+    },
     "Parkplatz": {
       "localizations": {
         "de": {
@@ -11888,6 +12656,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Parking"
+          }
+        }
+      }
+    },
+    "Parkplatz erreicht. Weiter geht es zu Fuß zum Ziel.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Parkplatz erreicht. Weiter geht es zu Fuß zum Ziel."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Parking reached. Continue on foot to your destination."
           }
         }
       }
@@ -11968,6 +12752,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Forget parking spot?"
+          }
+        }
+      }
+    },
+    "Parkplätze am Ziel gefunden.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Parkplätze am Ziel gefunden."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Parking found near your destination."
           }
         }
       }
@@ -12532,6 +13332,22 @@
         }
       }
     },
+    "Regen %@ · Quelle: Deutscher Wetterdienst": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Regen %@ · Quelle: Deutscher Wetterdienst"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rain %@ · Source: Deutscher Wetterdienst"
+          }
+        }
+      }
+    },
     "Regen %lld %%": {
       "localizations": {
         "de": {
@@ -12596,6 +13412,22 @@
         }
       }
     },
+    "Regen der letzten Minuten als Farbe auf der Karte, alle 5 Minuten neu. Nur Deutschland und nur online; das erste Bild kann bis zu einer Minute dauern. Quelle: Deutscher Wetterdienst.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Regen der letzten Minuten als Farbe auf der Karte, alle 5 Minuten neu. Nur Deutschland und nur online; das erste Bild kann bis zu einer Minute dauern. Quelle: Deutscher Wetterdienst."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Recent rain as colours on the map, refreshed every 5 minutes. Germany only and online only; the first image can take up to a minute. Source: Deutscher Wetterdienst."
+          }
+        }
+      }
+    },
     "Regen schon beim Start%@": {
       "localizations": {
         "de": {
@@ -12608,6 +13440,70 @@
           "stringUnit": {
             "state": "translated",
             "value": "Rain right at the start%@"
+          }
+        }
+      }
+    },
+    "Regenradar": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Regenradar"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rain radar"
+          }
+        }
+      }
+    },
+    "Regenradar ausblenden": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Regenradar ausblenden"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hide rain radar"
+          }
+        }
+      }
+    },
+    "Regenradar gerade nicht erreichbar.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Regenradar gerade nicht erreichbar."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rain radar is currently unavailable."
+          }
+        }
+      }
+    },
+    "Regenradar lädt …": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Regenradar lädt …"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Loading rain radar …"
           }
         }
       }
@@ -12708,6 +13604,22 @@
         }
       }
     },
+    "Rot: mehr als 3 km/h über dem Tempolimit aus OpenStreetMap (nicht überall bekannt, ohne Gewähr).": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rot: mehr als 3 km/h über dem Tempolimit aus OpenStreetMap (nicht überall bekannt, ohne Gewähr)."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Red: more than 3 km/h above the speed limit from OpenStreetMap (not known everywhere, no guarantee)."
+          }
+        }
+      }
+    },
     "Route": {
       "localizations": {
         "de": {
@@ -12736,6 +13648,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Calculate route"
+          }
+        }
+      }
+    },
+    "Route durch alle Orte": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Route durch alle Orte"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Route through all places"
           }
         }
       }
@@ -14324,6 +15252,22 @@
         }
       }
     },
+    "Standort vom %@": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Standort vom %@"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Location on %@"
+          }
+        }
+      }
+    },
     "Standort-Pfeil": {
       "localizations": {
         "de": {
@@ -15344,6 +16288,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Reset speed"
+          }
+        }
+      }
+    },
+    "Tempo-Verlauf": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tempo-Verlauf"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Speed chart"
           }
         }
       }
@@ -16468,6 +17428,22 @@
         }
       }
     },
+    "Vorsichtig anhalten, Warnblinker an": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vorsichtig anhalten, Warnblinker an"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stop carefully, hazard lights on"
+          }
+        }
+      }
+    },
     "WC": {
       "localizations": {
         "de": {
@@ -17380,6 +18356,38 @@
         }
       }
     },
+    "Zu schnell": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zu schnell"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Too fast"
+          }
+        }
+      }
+    },
+    "Zu schnell gefahren": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zu schnell gefahren"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Distance speeding"
+          }
+        }
+      }
+    },
     "Zufällige Reihenfolge": {
       "localizations": {
         "de": {
@@ -17408,22 +18416,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Allow access to music"
-          }
-        }
-      }
-    },
-    "Zum Ausprobieren: Demo-Schlüssel": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Zum Ausprobieren: Demo-Schlüssel"
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "To try it out: demo key"
           }
         }
       }
@@ -17809,6 +18801,38 @@
           "stringUnit": {
             "state": "translated",
             "value": "km/h"
+          }
+        }
+      }
+    },
+    "kostenlos": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "kostenlos"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "free"
+          }
+        }
+      }
+    },
+    "kostenpflichtig": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "kostenpflichtig"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "paid"
           }
         }
       }
@@ -18581,18 +19605,18 @@
         }
       }
     },
-    "„In der Nähe“ → Tankstelle zeigt dann die aktuellen Preise (10 km, nur Deutschland). Ohne Schlüssel: Tankstellen aus OpenStreetMap ohne Preise. Der Demo-Schlüssel liefert echte Tankstellen, aber Fantasiepreise. Daten: Tankerkönig / MTS-K, Lizenz CC BY 4.0.": {
+    "„In der Nähe“ → Tankstelle zeigt dann die aktuellen Preise (10 km, nur Deutschland). Ohne Schlüssel: Tankstellen aus OpenStreetMap ohne Preise. Daten: Tankerkönig / MTS-K, Lizenz CC BY 4.0.": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "„In der Nähe“ → Tankstelle zeigt dann die aktuellen Preise (10 km, nur Deutschland). Ohne Schlüssel: Tankstellen aus OpenStreetMap ohne Preise. Der Demo-Schlüssel liefert echte Tankstellen, aber Fantasiepreise. Daten: Tankerkönig / MTS-K, Lizenz CC BY 4.0."
+            "value": "„In der Nähe“ → Tankstelle zeigt dann die aktuellen Preise (10 km, nur Deutschland). Ohne Schlüssel: Tankstellen aus OpenStreetMap ohne Preise. Daten: Tankerkönig / MTS-K, Lizenz CC BY 4.0."
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "“Nearby” → fuel station then shows current prices (10 km, Germany only). Without a key: fuel stations from OpenStreetMap without prices. The demo key returns real fuel stations but made-up prices. Data: Tankerkönig / MTS-K, license CC BY 4.0."
+            "value": "“Nearby” → fuel station then shows current prices (10 km, Germany only). Without a key: fuel stations from OpenStreetMap without prices. Data: Tankerkönig / MTS-K, license CC BY 4.0."
           }
         }
       }
@@ -18785,6 +19809,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "≈ %@ tiles · zoom %lld–%lld"
+          }
+        }
+      }
+    },
+    "≈ %@ zu Fuß": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "≈ %@ zu Fuß"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "≈ %@ on foot"
           }
         }
       }

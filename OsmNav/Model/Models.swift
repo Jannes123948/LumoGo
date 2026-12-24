@@ -112,6 +112,8 @@ struct TrackPoint: Codable, Hashable {
     let time: Double
     /** km/h laut GPS, nil = unbekannt. */
     let kmh: Double?
+    /** Tempolimit an der Stelle, nil = unbekannt (ältere Fahrten haben es nicht). */
+    var limit: Int? = nil
 
     var point: LatLon { LatLon(lat, lon) }
 }
