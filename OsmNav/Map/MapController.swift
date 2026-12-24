@@ -148,6 +148,9 @@ final class MapController: NSObject, MLNMapViewDelegate, UIGestureRecognizerDele
     var onFavoriteTap: ((String) -> Void)?
     private var trafficEvents: [TrafficEvent] = []
     private var trafficPois: [AutobahnPoi] = []
+    private var rainRadar: UIImage?
+    private static let rainSourceId = "rain-radar-source"
+    private static let rainLayerId = "rain-radar-layer"
     /** Tipp auf eine Verkehrsmeldung oder Ladesäule/Parkplatz (ID). */
     var onTrafficTap: ((String) -> Void)?
     /** Karte steht still: sichtbarer Ausschnitt (Süd, West, Nord, Ost) und Zoom — für OSM-Hinweise. */
@@ -878,6 +881,27 @@ final class MapController: NSObject, MLNMapViewDelegate, UIGestureRecognizerDele
         return name
     }
 
+    /** Regenradar-Bild unter Route und Symbolen; nil = ausblenden. */
+    func setRainRadar(_ image: UIImage?) {
+        rainRadar = image
+        guard let style else { return }
+        if let layer = style.layer(withIdentifier: Self.rainLayerId) { style.removeLayer(layer) }
+        if let source = style.source(withIdentifier: Self.rainSourceId) { style.removeSource(source) }
+        guard let image, let above = style.layer(withIdentifier: Self.tourLayerId) else { return }
+        let b = RainRadarClient.bounds
+        let quad = MLNCoordinateQuad(
+            topLeft: CLLocationCoordinate2D(latitude: b.north, longitude: b.west),
+            bottomLeft: CLLocationCoordinate2D(latitude: b.south, longitude: b.west),
+            bottomRight: CLLocationCoordinate2D(latitude: b.south, longitude: b.east),
+            topRight: CLLocationCoordinate2D(latitude: b.north, longitude: b.east)
+        )
+        let source = MLNImageSource(identifier: Self.rainSourceId, coordinateQuad: quad, image: image)
+        style.addSource(source)
+        let layer = MLNRasterStyleLayer(identifier: Self.rainLayerId, source: source)
+        layer.rasterOpacity = NSExpression(forConstantValue: 0.55)
+        style.insertLayer(layer, below: above)
+    }
+
     /** Symbol des geparkten Autos; nil = ausblenden. */
     func setParkedCar(_ point: LatLon?) {
         parkedCar = point
@@ -913,6 +937,7 @@ final class MapController: NSObject, MLNMapViewDelegate, UIGestureRecognizerDele
         setFavorites(favorites)
         setTraffic(trafficEvents)
         setTrafficPois(trafficPois)
+        setRainRadar(rainRadar)
         if let (position, heading) = drawnPuck ?? puck { drawPuck(position, heading: heading) }
     }
 

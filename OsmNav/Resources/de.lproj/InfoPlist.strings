@@ -5,3 +5,4 @@
 "NSCalendarsFullAccessUsageDescription" = "LumoGo zeigt Termine mit Ort als Ziel an und plant, wann du losfahren musst.";
 "NSAppleMusicUsageDescription" = "LumoGo steuert die Musik-App: Titel, Cover, Playlists und Alben anzeigen und abspielen.";
 "NSMicrophoneUsageDescription" = "LumoGo nimmt auf Wunsch deine Stimme für eigene Ansagen auf. Die Aufnahmen bleiben nur in der App.";
+"NSContactsUsageDescription" = "LumoGo zeigt auf Wunsch Kontakte mit Adresse in der Suche. Das Adressbuch bleibt auf dem iPhone.";

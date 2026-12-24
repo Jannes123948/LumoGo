@@ -5,3 +5,4 @@
 "NSCalendarsFullAccessUsageDescription" = "LumoGo shows appointments with a location as destinations and plans when you need to leave.";
 "NSAppleMusicUsageDescription" = "LumoGo controls the Music app: shows title, cover, playlists and albums and plays them.";
 "NSMicrophoneUsageDescription" = "LumoGo records your voice for custom announcements when you ask it to. Recordings stay in the app only.";
+"NSContactsUsageDescription" = "LumoGo can show contacts with an address in the search. Your address book stays on the iPhone.";

@@ -34,11 +34,12 @@ struct FuelStation: Identifiable, Hashable {
 /**
  * Aktuelle Spritpreise in Deutschland über die Tankerkönig-API (Daten der Markttransparenzstelle
  * MTS-K, Lizenz CC BY 4.0 — Quellenangabe in den Einstellungen). Braucht einen kostenlosen eigenen
- * API-Schlüssel (creativecommons.tankerkoenig.de); der öffentliche Demo-Schlüssel liefert echte
- * Tankstellen, aber Fantasiepreise. Ein falscher Schlüssel kommt als HTTP 200 mit `ok: false`.
+ * API-Schlüssel (creativecommons.tankerkoenig.de). Schlüssel — auch der Demo-Schlüssel — dürfen laut
+ * Tankerkönig nicht auf GitHub stehen: nie einen in den Code schreiben. Ein falscher Schlüssel kommt als HTTP 200 mit `ok: false`.
  */
 enum TankerkoenigClient {
-    static let demoKey = "00000000-0000-0000-0000-000000000002"
+    /** Früher in der App angebotener Demo-Schlüssel (Fantasiepreise), evtl. noch gespeichert. */
+    static func isDemo(_ key: String) -> Bool { key.trimmingCharacters(in: .whitespaces).hasPrefix("00000000-") }
     static let signupURL = URL(string: "https://creativecommons.tankerkoenig.de")!
     private static let session = HTTP.session(requestTimeout: 15)
     /** Größter erlaubter Suchradius der API. */

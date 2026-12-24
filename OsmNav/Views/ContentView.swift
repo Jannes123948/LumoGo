@@ -105,6 +105,9 @@ struct ContentView: View {
                 .allowsHitTesting(false)
 
             VStack(spacing: 8) {
+                if model.wrongWay {
+                    WrongWayBanner().transition(.move(edge: .top).combined(with: .opacity))
+                }
                 if model.navigationActive {
                     navColumn(NavHudView(), width: width)
                 }
@@ -116,6 +119,10 @@ struct ContentView: View {
                     }
                     if let offer = model.jamDetourOffer {
                         navColumn(JamDetourBanner(offer: offer), width: width)
+                            .transition(.move(edge: .top).combined(with: .opacity))
+                    }
+                    if let offer = model.parkingOffer {
+                        navColumn(ParkingOfferBanner(offer: offer), width: width)
                             .transition(.move(edge: .top).combined(with: .opacity))
                     }
                     if model.sunGlare {
@@ -158,6 +165,7 @@ struct ContentView: View {
                             .glassSurface(Capsule(), fallback: Color(.secondarySystemBackground), shadowRadius: 0)
                     }
                 }
+                if settings.rainRadar, model.rainRadarTime != nil || model.rainRadarLoading { RainRadarPill() }
                 Spacer(minLength: 0)
                 HStack(alignment: .bottom) {
                     if !model.navigationActive {
@@ -328,6 +336,7 @@ struct ContentView: View {
             HeadUpView(style: cover.style)
                 .onDisappear { TouchWatcher.lastTouch = Date() }
         }
+        .onChange(of: settings.rainRadar) { _ in model.rainRadarSettingChanged() }
         .onChange(of: settings.parkingMemory) { _ in model.parkingSettingChanged() }
         .onChange(of: settings.seasonalAppIcon) { on in SeasonalAppIcon.update(enabled: on && settings.seasonalDecor) }
         .onChange(of: settings.seasonalDecor) { on in SeasonalAppIcon.update(enabled: on && settings.seasonalAppIcon) }

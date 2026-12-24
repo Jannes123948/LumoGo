@@ -8,9 +8,12 @@ struct RouteAvoidOptions: Equatable {
     /** Gesperrte Stellen (kleine Flächen, siehe `TrafficDetour`) — nur über Valhalla. */
     var excludePolygons: [[LatLon]] = []
 
+    /** Fahrzeugmaße (Wohnmobil …), nil = normales Auto — nur über Valhalla. */
+    var vehicle: VehicleDimensions?
+
     static let none = RouteAvoidOptions()
 
-    var isActive: Bool { tolls || motorways || ferries || !excludePolygons.isEmpty }
+    var isActive: Bool { tolls || motorways || ferries || !excludePolygons.isEmpty || vehicle != nil }
 }
 
 /** Ergebnis einer Valhalla-Anfrage: Streckenverlauf je Etappe + was sich nicht vermeiden ließ. */
@@ -33,14 +36,15 @@ enum ValhallaClient {
     private static let session = HTTP.session(requestTimeout: 25)
 
     static func plan(_ points: [LatLon], avoid: RouteAvoidOptions) async throws -> AvoidPlan {
-        var costing: [String: Any] = [:]
+        var costing: [String: Any] = avoid.vehicle?.costingOptions ?? [:]
+        let model = avoid.vehicle?.costing ?? "auto"
         if avoid.tolls { costing["use_tolls"] = 0 }
         if avoid.motorways { costing["use_highways"] = 0 }
         if avoid.ferries { costing["use_ferry"] = 0 }
         var body: [String: Any] = [
             "locations": points.map { ["lat": $0.latitude, "lon": $0.longitude] },
-            "costing": "auto",
-            "costing_options": ["auto": costing],
+            "costing": model,
+            "costing_options": [model: costing],
             "directions_type": "none"
         ]
         if !avoid.excludePolygons.isEmpty {

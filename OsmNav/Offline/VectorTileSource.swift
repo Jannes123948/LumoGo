@@ -21,7 +21,8 @@ enum VectorTileSource {
     static let zoom = 14
     private static let tileJSON = URL(string: "https://tiles.openfreemap.org/planet")!
     private static let session = HTTP.session(requestTimeout: 30)
-    private static let parallelDownloads = 8
+    /** Nutzungsbedingungen von OpenFreeMap: höchstens 4 gleichzeitige Anfragen je Download. */
+    private static let parallelDownloads = 4
 
     /** iPhone 6 / 5s / iPad mini 2–3 (1 GB): kleinere Bau-Blöcke, sonst beendet iOS die App bei großen Downloads. */
     static let isLowMemoryDevice = ProcessInfo.processInfo.physicalMemory < 1_600_000_000

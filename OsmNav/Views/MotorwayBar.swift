@@ -140,6 +140,77 @@ struct JamDetourBanner: View {
     }
 }
 
+/** Falschfahrer-Warnung: groß und rot, solange die Richtung nicht stimmt. */
+struct WrongWayBanner: View {
+    var body: some View {
+        HStack(spacing: 12) {
+            Image(systemName: "minus.circle.fill").font(.system(size: 34, weight: .bold))
+            VStack(alignment: .leading, spacing: 1) {
+                Text("Falsche Fahrtrichtung!").font(.title3.weight(.heavy))
+                Text("Vorsichtig anhalten, Warnblinker an").font(.subheadline.weight(.semibold))
+            }
+            Spacer(minLength: 0)
+        }
+        .foregroundStyle(.white)
+        .padding(.horizontal, 16)
+        .padding(.vertical, 12)
+        .background(Color(red: 0.8, green: 0.05, blue: 0.05), in: RoundedRectangle(cornerRadius: 18, style: .continuous))
+        .overlay(RoundedRectangle(cornerRadius: 18, style: .continuous).strokeBorder(.white, lineWidth: 2))
+        .shadow(radius: 5)
+        .accessibilityElement(children: .combine)
+    }
+}
+
+/** Kurz vor dem Ziel: Parkplätze in Laufweite. */
+struct ParkingOfferBanner: View {
+    let offer: AppModel.ParkingOffer
+    @EnvironmentObject private var model: AppModel
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 8) {
+            HStack {
+                Label("Parken am Ziel", systemImage: "parkingsign.circle.fill").font(.headline)
+                Spacer()
+                Button("Nein") { model.declineParkingOffer() }.buttonStyle(.bordered)
+            }
+            ForEach(offer.spots.prefix(2)) { spot in
+                HStack(spacing: 10) {
+                    VStack(alignment: .leading, spacing: 1) {
+                        Text(verbatim: spot.name).font(.subheadline.weight(.bold))
+                        Text(verbatim: spot.detail).font(.caption).foregroundStyle(.secondary)
+                    }
+                    .lineLimit(1)
+                    .minimumScaleFactor(0.8)
+                    Spacer(minLength: 4)
+                    Button("Hinfahren") { model.acceptParkingOffer(spot) }.buttonStyle(.borderedProminent)
+                }
+            }
+        }
+        .padding(12)
+        .glassSurface(RoundedRectangle(cornerRadius: 18, style: .continuous), fallback: Color(.secondarySystemBackground), shadowRadius: 4)
+    }
+}
+
+/** Stand und Pflicht-Quellenangabe des Regenradars. */
+struct RainRadarPill: View {
+    @EnvironmentObject private var model: AppModel
+
+    var body: some View {
+        HStack(spacing: 6) {
+            Image(systemName: "cloud.rain.fill")
+            if let time = model.rainRadarTime {
+                Text("Regen \(time.formatted(date: .omitted, time: .shortened)) · Quelle: Deutscher Wetterdienst")
+            } else {
+                Text("Regenradar lädt …")
+            }
+        }
+        .font(.caption2.weight(.semibold))
+        .padding(.horizontal, 10)
+        .padding(.vertical, 5)
+        .glassSurface(Capsule(), fallback: Color(.secondarySystemBackground), shadowRadius: 0)
+    }
+}
+
 /** Hinweis im Tunnel-Modus: Position wird geschätzt. */
 struct DeadReckoningPill: View {
     let inTunnel: Bool

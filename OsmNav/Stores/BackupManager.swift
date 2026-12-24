@@ -7,18 +7,19 @@ import Foundation
  */
 enum BackupManager {
     private static let formatVersion = 1
-    private static let listKeys = ["osmnav_favorites", "osmnav_saved_routes", "osmnav_trips", MarkerStore.key]
+    private static let listKeys = ["osmnav_favorites", "osmnav_saved_routes", "osmnav_trips", MarkerStore.key, PlaceListStore.key]
     private static let parkingKey = "osmnav_parked_car"
 
     struct Summary {
-        var favorites = 0, routes = 0, trips = 0, markers = 0, parking = false
-        var isEmpty: Bool { favorites + routes + trips + markers == 0 && !parking }
+        var favorites = 0, routes = 0, trips = 0, markers = 0, lists = 0, parking = false
+        var isEmpty: Bool { favorites + routes + trips + markers + lists == 0 && !parking }
         var text: String {
             var parts: [String] = []
             if favorites > 0 { parts.append(String(localized: "\(favorites) Favoriten")) }
             if routes > 0 { parts.append(String(localized: "\(routes) Routen")) }
             if trips > 0 { parts.append(String(localized: "\(trips) Fahrten")) }
             if markers > 0 { parts.append(String(localized: "\(markers) Markierungen")) }
+            if lists > 0 { parts.append(L("%lld Listen", lists)) }
             if parking { parts.append(String(localized: "Parkplatz")) }
             return parts.joined(separator: ", ")
         }
@@ -65,9 +66,10 @@ enum BackupManager {
         }
         summary.trips = try merge(root, "osmnav_trips", Trip.self, id: \.id) { list in
             list.sort { $0.timestamp > $1.timestamp }
-            list = Array(list.prefix(200))
+            list = Array(list.prefix(1000))
         }
         summary.markers = try merge(root, MarkerStore.key, MapMarker.self, id: \.id) { _ in }
+        summary.lists = try merge(root, PlaceListStore.key, PlaceList.self, id: \.id) { _ in }
 
         // Parkplatz: nur übernehmen, wenn er neuer ist als der gemerkte.
         if let json = root[parkingKey], let encoded = try? JSONSerialization.data(withJSONObject: json),

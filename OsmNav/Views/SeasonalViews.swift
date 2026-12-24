@@ -133,11 +133,18 @@ struct AboutView: View {
                 Text("Der Code entsteht im Gespräch mit Claude, einer KI von Anthropic: Jannes wünscht sich Funktionen, testet und gibt die Richtung vor, Claude schreibt den Code.")
             }
             Section {
-                Text("Kartendaten © OpenStreetMap-Mitwirkende · Kacheln: OpenFreeMap · Routing: OSRM · Meiden: © openrouteservice.org by HeiGIT, Valhalla (FOSSGIS) · Suche: Photon, Nominatim, Overpass · Wetter: Open-Meteo · Verkehr: Autobahn GmbH des Bundes")
+                Text("Kartendaten © OpenStreetMap-Mitwirkende (ODbL) · Kacheln: OpenFreeMap © OpenMapTiles · Routing: OSRM · Meiden: © openrouteservice.org by HeiGIT, Valhalla (FOSSGIS) · Suche: Photon, Nominatim, Overpass · Höhen: Open-Elevation · Wetter: Weather data by Open-Meteo.com (CC BY 4.0) · Regenradar: Deutscher Wetterdienst (CC BY 4.0) · Spritpreise: Tankerkönig / MTS-K (CC BY 4.0) · Verkehr: Autobahn GmbH des Bundes")
                     .font(.footnote)
                     .foregroundStyle(.secondary)
             } header: {
                 Text("Daten")
+            }
+            Section {
+                Text(verbatim: Licenses.text)
+                    .font(.caption2)
+                    .foregroundStyle(.secondary)
+            } header: {
+                Text("Lizenzen")
             }
         }
         .navigationTitle("Über LumoGo")

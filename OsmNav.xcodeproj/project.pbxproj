@@ -315,7 +315,7 @@
 				CLANG_ENABLE_OBJC_ARC = YES;
 				CLANG_ENABLE_OBJC_WEAK = YES;
 				COPY_PHASE_STRIP = NO;
-				CURRENT_PROJECT_VERSION = 29;
+				CURRENT_PROJECT_VERSION = 30;
 				DEBUG_INFORMATION_FORMAT = dwarf;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
 				ENABLE_TESTABILITY = YES;
@@ -330,7 +330,7 @@
 				);
 				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
 				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
-				MARKETING_VERSION = 0.18.3;
+				MARKETING_VERSION = 0.19.0;
 				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
 				MTL_FAST_MATH = YES;
 				ONLY_ACTIVE_ARCH = YES;
@@ -351,7 +351,7 @@
 				CLANG_ENABLE_OBJC_ARC = YES;
 				CLANG_ENABLE_OBJC_WEAK = YES;
 				COPY_PHASE_STRIP = NO;
-				CURRENT_PROJECT_VERSION = 29;
+				CURRENT_PROJECT_VERSION = 30;
 				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
 				ENABLE_NS_ASSERTIONS = NO;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
@@ -360,7 +360,7 @@
 				GCC_NO_COMMON_BLOCKS = YES;
 				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
 				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
-				MARKETING_VERSION = 0.18.3;
+				MARKETING_VERSION = 0.19.0;
 				MTL_ENABLE_DEBUG_INFO = NO;
 				MTL_FAST_MATH = YES;
 				SDKROOT = iphoneos;
@@ -386,6 +386,7 @@
 				INFOPLIST_KEY_NSAppleMusicUsageDescription = "LumoGo steuert die Musik-App: Titel, Cover, Playlists und Alben anzeigen und abspielen.";
 				INFOPLIST_KEY_NSMicrophoneUsageDescription = "LumoGo nimmt auf Wunsch deine Stimme für eigene Ansagen auf. Die Aufnahmen bleiben nur in der App.";
 				INFOPLIST_KEY_NSCalendarsFullAccessUsageDescription = "LumoGo zeigt Termine mit Ort als Ziel an und plant, wann du losfahren musst.";
+				INFOPLIST_KEY_NSContactsUsageDescription = "LumoGo zeigt auf Wunsch Kontakte mit Adresse in der Suche. Das Adressbuch bleibt auf dem iPhone.";
 				INFOPLIST_KEY_NSCalendarsUsageDescription = "LumoGo zeigt Termine mit Ort als Ziel an und plant, wann du losfahren musst.";
 				INFOPLIST_KEY_NSLocationWhenInUseUsageDescription = "LumoGo braucht deinen Standort, um ihn auf der Karte anzuzeigen und dich zum Ziel zu navigieren.";
 				INFOPLIST_KEY_NSSupportsLiveActivities = YES;
@@ -426,6 +427,7 @@
 				INFOPLIST_KEY_NSAppleMusicUsageDescription = "LumoGo steuert die Musik-App: Titel, Cover, Playlists und Alben anzeigen und abspielen.";
 				INFOPLIST_KEY_NSMicrophoneUsageDescription = "LumoGo nimmt auf Wunsch deine Stimme für eigene Ansagen auf. Die Aufnahmen bleiben nur in der App.";
 				INFOPLIST_KEY_NSCalendarsFullAccessUsageDescription = "LumoGo zeigt Termine mit Ort als Ziel an und plant, wann du losfahren musst.";
+				INFOPLIST_KEY_NSContactsUsageDescription = "LumoGo zeigt auf Wunsch Kontakte mit Adresse in der Suche. Das Adressbuch bleibt auf dem iPhone.";
 				INFOPLIST_KEY_NSCalendarsUsageDescription = "LumoGo zeigt Termine mit Ort als Ziel an und plant, wann du losfahren musst.";
 				INFOPLIST_KEY_NSLocationWhenInUseUsageDescription = "LumoGo braucht deinen Standort, um ihn auf der Karte anzuzeigen und dich zum Ziel zu navigieren.";
 				INFOPLIST_KEY_NSSupportsLiveActivities = YES;

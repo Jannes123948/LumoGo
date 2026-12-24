@@ -110,6 +110,28 @@ enum MarkerStore {
     static func update(_ marker: MapMarker) { DefaultsCodable.save(key, list().map { $0.id == marker.id ? marker : $0 }) }
 }
 
+/** Eigene Liste von Orten („Urlaub 2027“). */
+struct PlaceList: Codable, Identifiable, Hashable {
+    let id: String
+    var name: String
+    var places: [SavedStop]
+    let createdAt: Date
+}
+
+/** Eigene Listen, neueste zuerst. */
+enum PlaceListStore {
+    static let key = "osmnav_place_lists"
+
+    static func list() -> [PlaceList] {
+        let lists: [PlaceList] = DefaultsCodable.load(key)
+        return lists.sorted { $0.createdAt > $1.createdAt }
+    }
+
+    /** Neu anlegen oder ersetzen. */
+    static func save(_ list: PlaceList) { DefaultsCodable.save(key, [list] + Self.list().filter { $0.id != list.id }) }
+    static func remove(id: String) { DefaultsCodable.save(key, list().filter { $0.id != id }) }
+}
+
 /** Ein Halt einer gespeicherten Route. */
 struct SavedStop: Codable, Hashable {
     let label: String
@@ -191,10 +213,10 @@ enum RecentSearchesStore {
     static func clear() { UserDefaults.standard.removeObject(forKey: key) }
 }
 
-/** Fahrtenbuch — abgeschlossene Fahrten, neueste zuerst, max. 200. */
+/** Fahrtenbuch — abgeschlossene Fahrten, neueste zuerst, max. 1000 (Jahresrückblick). */
 enum TripHistoryStore {
     private static let key = "osmnav_trips"
-    private static let maxEntries = 200
+    private static let maxEntries = 1000
 
     static func list() -> [Trip] {
         let trips: [Trip] = DefaultsCodable.load(key)

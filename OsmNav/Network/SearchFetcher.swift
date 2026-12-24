@@ -13,16 +13,23 @@ enum PoiSearchClient {
     private static let fallbackRadiusMeters = 8_000.0
     private static let timeoutSeconds = 7.0
 
-    static func search(_ query: String, near: LatLon?) async -> [SearchResult] {
-        await withTimeout(seconds: timeoutSeconds) { await searchInternal(query, near: near) } ?? []
+    static func search(_ query: String, near: LatLon?, typing: Bool = false) async -> [SearchResult] {
+        await withTimeout(seconds: timeoutSeconds) { await searchInternal(query, near: near, typing: typing) } ?? []
     }
 
-    private static func searchInternal(_ query: String, near: LatLon?) async -> [SearchResult] {
+    /** Ort für „<Marke> <Ort>“: zuerst Photon, Nominatim nur bei ausdrücklicher Suche. */
+    private static func findPlace(_ name: String, typing: Bool) async -> SearchResult? {
+        if let place = (try? await PhotonClient.search(name, near: nil))?.first(where: { $0.boundingBox != nil }) { return place }
+        if typing || Task.isCancelled { return nil }
+        return (try? await NominatimClient.search(name))?.first { $0.boundingBox != nil }
+    }
+
+    private static func searchInternal(_ query: String, near: LatLon?, typing: Bool) async -> [SearchResult] {
         let words = query.split(whereSeparator: { $0.isWhitespace }).map(String.init)
         if words.count >= 2 {
             let brand = words.dropLast().joined(separator: " ")
             let placeName = words.last!
-            if let place = try? await NominatimClient.search(placeName).first(where: { $0.boundingBox != nil }),
+            if let place = await findPlace(placeName, typing: typing),
                let bbox = place.boundingBox,
                let results = try? await OverpassClient.searchByName(brand, bbox: bbox),
                !results.isEmpty {
@@ -85,12 +92,13 @@ enum SearchFetcher {
      * Mit [onPartial] erscheinen Nominatims Treffer SOFORT (~0,4 s), die POI-Ergänzung kommt
      * danach (bis zu 7 s, eigenes Limit im [PoiSearchClient]) im Endergebnis dazu — vorher wartete
      * jede Eingabe bis zu 2 s auf Overpass, bevor überhaupt etwas zu sehen war. Ohne [onPartial]
-     * gilt weiter die 2-s-Gnadenfrist.
+     * gilt weiter die 2-s-Gnadenfrist. [typing] = Vorschläge während der Eingabe: dann ohne Nominatim,
+     * dessen Nutzungsrichtlinie das verbietet (erst bei „Suchen“ auf der Tastatur).
      */
-    static func search(_ query: String, near: LatLon?,
+    static func search(_ query: String, near: LatLon?, typing: Bool = false,
                        onPartial: (@MainActor ([SearchResult]) -> Void)? = nil) async throws -> SearchFetchResult {
         let start = Date()
-        let poiTask = Task { await PoiSearchClient.search(query, near: near) }
+        let poiTask = Task { await PoiSearchClient.search(query, near: near, typing: typing) }
         func poiResults(waitFully: Bool) async -> [SearchResult] {
             if waitFully { return await poiTask.value }
             let remaining = max(0, poiGracePeriodSeconds - Date().timeIntervalSince(start))
@@ -105,11 +113,11 @@ enum SearchFetcher {
             // Nichts gefunden oder nicht erreichbar → Nominatim wie bisher.
             var nominatim = (try? await PhotonClient.search(query, near: near)) ?? []
             if Task.isCancelled { poiTask.cancel(); throw CancellationError() }
-            if nominatim.isEmpty {
+            if nominatim.isEmpty, !typing {
                 nominatim = try await NominatimClient.search(query, near: near)
             }
             // „Robert-Bosch-Straße siben“: Nominatim kennt keine Zahlwörter → einmal mit Ziffern nachfragen.
-            if nominatim.isEmpty, let numeric = numericQuery(query) {
+            if nominatim.isEmpty, !typing, let numeric = numericQuery(query) {
                 try await Task.sleep(nanoseconds: 1_000_000_000) // Nominatim: max. 1 Anfrage/Sekunde
                 nominatim = try await NominatimClient.search(numeric, near: near)
             }
