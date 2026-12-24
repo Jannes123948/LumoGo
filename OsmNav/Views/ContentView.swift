@@ -91,6 +91,7 @@ struct ContentView: View {
                     widerMotorways: settings.widerMotorways,
                     buildings3D: settings.buildings3D,
                     busStops: settings.busStops,
+                    railStops: settings.railStops,
                     routeColor: settings.routeHex,
                     puckColor: settings.puckHex,
                     osmRotatable: settings.osmRotatable

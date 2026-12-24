@@ -341,6 +341,7 @@ private struct MapStyleSettingsPage: View {
                     SettingToggle("3D-Ansicht beim App-Start", symbol: "view.3d", color: .blue, isOn: $settings.start3D)
                     SettingToggle("3D-Gebäude", symbol: "building.2.fill", color: .brown, isOn: $settings.buildings3D)
                     SettingToggle("Bushaltestellen", symbol: "bus.fill", color: .green, isOn: $settings.busStops)
+                    SettingToggle("Bahn- & Straßenbahn-Haltestellen", symbol: "tram.fill", color: .purple, isOn: $settings.railStops)
                     SettingToggle("Straßennamen hervorheben", symbol: "textformat.size", color: .indigo, isOn: $settings.emphasizeStreetNames)
                     SettingToggle("Autobahnen breiter zeichnen", symbol: "road.lanes", color: .orange, isOn: $settings.widerMotorways)
                     SettingToggle("Kompass-Knopf", symbol: "safari.fill", color: .red, isOn: $settings.showCompassButton)

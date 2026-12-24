@@ -23,8 +23,10 @@ struct MapAppearance: Equatable {
     var emphasizeStreetNames = true
     var widerMotorways = true
     var buildings3D = true
-    /** Bus-Haltestellen (Ebene „poi_transit“ der Vektorkarte); Bahnhöfe und Flughäfen bleiben immer. */
+    /** Bushaltestellen und Busbahnhöfe der Vektorkarte. */
     var busStops = false
+    /** Bahnhöfe, U-Bahn- und Straßenbahn-Haltestellen der Vektorkarte. */
+    var railStops = true
     var routeColor: UInt32 = ColorKeys.defaultRoute
     var puckColor: UInt32 = ColorKeys.defaultPuck
     /** OSM-Rasterkarte drehbar (die Vektorkarte ist es immer). */
@@ -255,7 +257,7 @@ final class MapController: NSObject, MLNMapViewDelegate, UIGestureRecognizerDele
         if appearance.widerMotorways { emphasizeMotorwayWidth(style) }
         if appearance.emphasizeStreetNames { emphasizeStreetNameLabels(style) }
         applyBuildings(style)
-        applyBusStops(style)
+        applyTransitStops(style)
         redrawAll()
     }
 
@@ -382,7 +384,7 @@ final class MapController: NSObject, MLNMapViewDelegate, UIGestureRecognizerDele
             return
         }
         if new.buildings3D != old.buildings3D { applyBuildings(style) }
-        if new.busStops != old.busStops { applyBusStops(style) }
+        if new.busStops != old.busStops || new.railStops != old.railStops { applyTransitStops(style) }
         if new.routeColor != old.routeColor { applyRouteColor(style) }
         if new.puckColor != old.puckColor { style.setImage(Self.renderPuck(new.puckColor), forName: Self.puckIcon) }
     }
@@ -393,12 +395,30 @@ final class MapController: NSObject, MLNMapViewDelegate, UIGestureRecognizerDele
         }
     }
 
-    /** Haltestellen-Symbole: Bus ausfiltern (Bahn und Flughafen bleiben). */
-    private func applyBusStops(_ style: MLNStyle) {
+    /** Rang-Bereiche der Orts-Ebenen im Stil „liberty“ (obere Grenze ausgeschlossen). */
+    private static let poiRanks: [String: (from: Int, to: Int?)] = ["poi_r1": (1, 7), "poi_r7": (7, 20), "poi_r20": (20, nil)]
+
+    /**
+     * Haltestellen ausfiltern. Sie stecken nicht nur in „poi_transit“, sondern auch in den normalen
+     * Orts-Ebenen „poi_r1/r7/r20“ (nach Rang) — der Filter muss deshalb auf alle vier. Die Filter
+     * werden vollständig neu gesetzt (Rang wie im Stil), damit Umschalten in beide Richtungen geht.
+     */
+    private func applyTransitStops(_ style: MLNStyle) {
+        var hidden: [String] = []
+        if !appearance.busStops { hidden.append("bus") }
+        // Kacheln: „railway“ = Bahnhof/U-Bahn/Straßenbahn, „entrance“ = Bahnhofs-Eingänge.
+        if !appearance.railStops { hidden += ["rail", "railway", "entrance"] }
         for layer in style.layers {
-            guard let symbols = layer as? MLNSymbolStyleLayer, layer.identifier.contains("transit") else { continue }
-            let classes = appearance.busStops ? ["airport", "bus", "rail"] : ["airport", "rail"]
-            symbols.predicate = NSPredicate(format: "%K IN %@", "class", classes)
+            guard let symbols = layer as? MLNSymbolStyleLayer else { continue }
+            if symbols.identifier == "poi_transit" {
+                let classes = ["airport", "bus", "rail"].filter { !hidden.contains($0) }
+                symbols.predicate = NSPredicate(format: "%K IN %@", "class", classes)
+            } else if let rank = Self.poiRanks[symbols.identifier] {
+                var parts = [NSPredicate(format: "%K >= %ld", "rank", rank.from)]
+                if let to = rank.to { parts.append(NSPredicate(format: "%K < %ld", "rank", to)) }
+                parts += hidden.map { NSPredicate(format: "%K != %@", "class", $0) }
+                symbols.predicate = NSCompoundPredicate(andPredicateWithSubpredicates: parts)
+            }
         }
     }
 

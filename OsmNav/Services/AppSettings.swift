@@ -214,6 +214,7 @@ final class AppSettings: ObservableObject {
     @Published var start3D: Bool { didSet { defaults.set(start3D, forKey: "start_3d") } }
     @Published var buildings3D: Bool { didSet { defaults.set(buildings3D, forKey: "buildings_3d") } }
     @Published var busStops: Bool { didSet { defaults.set(busStops, forKey: "bus_stops") } }
+    @Published var railStops: Bool { didSet { defaults.set(railStops, forKey: "rail_stops") } }
     @Published var widerMotorways: Bool { didSet { defaults.set(widerMotorways, forKey: "wider_motorways") } }
     @Published var poiTapEnabled: Bool { didSet { defaults.set(poiTapEnabled, forKey: "poi_tap") } }
     /** Favoriten mit ihrem Symbol auf der Karte zeigen. */
@@ -481,6 +482,7 @@ final class AppSettings: ObservableObject {
         start3D = defaults.object(forKey: "start_3d") as? Bool ?? true
         buildings3D = defaults.object(forKey: "buildings_3d") as? Bool ?? true
         busStops = defaults.object(forKey: "bus_stops") as? Bool ?? false
+        railStops = defaults.object(forKey: "rail_stops") as? Bool ?? true
         widerMotorways = defaults.object(forKey: "wider_motorways") as? Bool ?? true
         poiTapEnabled = defaults.object(forKey: "poi_tap") as? Bool ?? true
         favoritesOnMap = defaults.object(forKey: "favorites_on_map") as? Bool ?? true
@@ -668,6 +670,7 @@ final class AppSettings: ObservableObject {
         start3D = true
         buildings3D = true
         busStops = false
+        railStops = true
         widerMotorways = true
         poiTapEnabled = true
         favoritesOnMap = true
