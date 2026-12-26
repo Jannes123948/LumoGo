@@ -7,5 +7,5 @@ enum AppInfo {
     }
 
     /** Lustiger Codename je Version — bei jedem Release einen neuen eintragen. */
-    static let codename = "Umkreis-Uhu"
+    static let codename = "Querformat-Qualle"
 }

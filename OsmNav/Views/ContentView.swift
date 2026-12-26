@@ -17,6 +17,8 @@ struct ContentView: View {
     @State private var miniPlayerShown = false
     @State private var headUp: HeadUpView.Style?
     @State private var wasInBackground = false
+    /** Hochwisch-Menü der Navi-Leiste (neues Design) offen. */
+    @State private var navDrawerOpen = false
 
     /** Pfeil steht fest unten im Bild → Namensleiste direkt darunter; sonst über der Ankunftsleiste. */
     private var roadNameUnderPuck: Bool { settings.navPuckLow && model.followEnabled }
@@ -57,10 +59,10 @@ struct ContentView: View {
     var body: some View {
         GeometryReader { screen in
             mainStack(width: screen.size.width, height: screen.size.height + screen.safeAreaInsets.top + screen.safeAreaInsets.bottom)
-                .onAppear { updateLandscapeInset(screen.size.width) }
-                .onChange(of: screen.size.width) { updateLandscapeInset($0) }
-                .onChange(of: landscape) { _ in updateLandscapeInset(screen.size.width) }
-                .onChange(of: model.navigationActive) { _ in updateLandscapeInset(screen.size.width) }
+                .onAppear { model.map.setLeftInset(landscapeInset(screen.size.width)) }
+                // Den fertigen Wert beobachten: `onChange` ruft den Block der vorigen Ansicht auf — dort
+                // galt beim Drehen noch das alte Format, der Pfeil blieb in der Bildschirmmitte stehen.
+                .onChange(of: landscapeInset(screen.size.width)) { model.map.setLeftInset($0) }
         }
     }
 
@@ -69,14 +71,31 @@ struct ContentView: View {
     private static let restTimer = Timer.publish(every: 2, on: .main, in: .common).autoconnect()
 
     /** Pfeil im Querformat in die Mitte des freien Bereichs rechts der Navi-Spalte. */
-    private func updateLandscapeInset(_ width: CGFloat) {
-        model.map.setLeftInset(landscape && model.navigationActive ? navColumnWidth(width) + 12 : 0)
+    private func landscapeInset(_ width: CGFloat) -> CGFloat {
+        landscapeNav ? navColumnWidth(width) + 12 : 0
     }
 
-    /** Waagerechte Mitte des freien Kartenbereichs (für den Straßennamen unter dem Pfeil). */
-    private func puckX(_ width: CGFloat) -> CGFloat {
-        let inset = model.map.leftInset
-        return inset + (width - inset) / 2
+    /** Waagerechte Mitte des freien Kartenbereichs (für den Straßennamen unter dem Pfeil).
+     *  `full` = ganze Bildschirmbreite, `width` = Breite ohne die sicheren Ränder. */
+    private func puckX(full: CGFloat, width: CGFloat) -> CGFloat {
+        let inset = landscapeInset(width)
+        return inset + (full - inset) / 2
+    }
+
+    /** Höhe des Straßennamens: direkt unter dem Pfeil, ohne festen Pfeil am unteren Rand (Querformat). */
+    private func roadNameY(_ height: CGFloat) -> CGFloat {
+        guard roadNameUnderPuck else { return height - 45 }
+        return height * CGFloat(MapController.puckLowScreenFraction) + MapController.puckLabelOffset + 18
+    }
+
+    /** Größte Breite des Straßennamens unter dem Pfeil; im Querformat nur zwischen Navi-Spalte und Knöpfen. */
+    private func roadNameWidth(full: CGFloat, width: CGFloat) -> CGFloat {
+        guard landscapeNav else { return full - 120 }
+        let x = puckX(full: full, width: width)
+        let safeSide = (full - width) / 2
+        let left = x - (safeSide + 12 + navColumnWidth(width) + 8)
+        let right = full - x - (safeSide + 12 + 48 + 8)
+        return max(100, 2 * min(left, right))
     }
 
     @ViewBuilder
@@ -177,7 +196,7 @@ struct ContentView: View {
                             if !settings.newDesign { leftButtons }
                         }
                     } else if settings.showSpeedLimit || settings.showCurrentSpeed {
-                        SpeedIndicator()
+                        SpeedIndicator(sideBySide: landscapeNav)
                     }
                     Spacer()
                     if !landscapeNav {
@@ -189,7 +208,8 @@ struct ContentView: View {
                     navColumn(EtaShiftBanner(newEta: newEta), width: width)
                         .transition(.move(edge: .bottom).combined(with: .opacity))
                 }
-                if model.navigationActive, !roadNameUnderPuck, let road = model.hud.roadName {
+                // Im Querformat steht der Name immer frei über der Karte (siehe unten).
+                if model.navigationActive, !landscapeNav, !roadNameUnderPuck, let road = model.hud.roadName {
                     RoadNamePill(name: road)
                         .frame(maxWidth: .infinity)
                         .transition(.opacity)
@@ -197,8 +217,8 @@ struct ContentView: View {
                 if model.navigationActive {
                     navColumn(Group {
                         if settings.newDesign {
-                            NavDrawer(onHeadUp: { headUp = .headUp }, miniPlayerShown: $miniPlayerShown,
-                                      weatherPillShown: $weatherPillShown)
+                            NavDrawer(landscape: landscapeNav, onHeadUp: { headUp = .headUp }, expanded: $navDrawerOpen,
+                                      miniPlayerShown: $miniPlayerShown, weatherPillShown: $weatherPillShown)
                         } else {
                             NavBottomBar()
                         }
@@ -224,7 +244,8 @@ struct ContentView: View {
                         .background(GeometryReader { geo in
                             Color.clear
                                 .onAppear { model.setRouteOverlay(bottom: height - geo.frame(in: .global).minY) }
-                                .onChange(of: geo.frame(in: .global).minY) { model.setRouteOverlay(bottom: height - $0) }
+                                // Fertigen Wert beobachten (siehe landscapeInset): sonst nach dem Drehen die alte Höhe.
+                                .onChange(of: height - geo.frame(in: .global).minY) { model.setRouteOverlay(bottom: $0) }
                         })
                 }
             }
@@ -240,8 +261,16 @@ struct ContentView: View {
             if landscapeNav {
                 VStack(alignment: .trailing, spacing: 10) {
                     Spacer(minLength: 0)
-                    restStopPanel
-                    rightButtons
+                    if sideDrawerShown {
+                        // Das Hochwisch-Menü braucht die ganze Höhe, die Knöpfe weichen solange.
+                        NavActionsPanel(landscape: true, onHeadUp: { headUp = .headUp }, expanded: $navDrawerOpen,
+                                        miniPlayerShown: $miniPlayerShown, weatherPillShown: $weatherPillShown)
+                            .layoutPriority(1)
+                            .transition(.move(edge: .bottom).combined(with: .opacity))
+                    } else {
+                        restStopPanel
+                        rightButtons
+                    }
                 }
                 .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .bottomTrailing)
                 .padding(.leading, navColumnWidth(width) + 24)
@@ -251,13 +280,14 @@ struct ContentView: View {
 
             // Straßenname direkt unter dem Pfeil (wie Google Maps) — die Kamera hält den Pfeil beim
             // Folgen fest an derselben Bildschirmstelle (MapController.setPuckLow).
-            if model.navigationActive, roadNameUnderPuck, let road = model.hud.roadName {
+            // Im Querformat ohne festen Pfeil am unteren Rand der freien Karte.
+            if model.navigationActive, roadNameUnderPuck || landscapeNav, !sideDrawerShown, let road = model.hud.roadName {
                 GeometryReader { geo in
                     RoadNamePill(name: road)
-                        .frame(maxWidth: geo.size.width - 120)
+                        .frame(maxWidth: roadNameWidth(full: geo.size.width, width: width))
                         .fixedSize(horizontal: false, vertical: true)
-                        .position(x: puckX(geo.size.width),
-                                  y: geo.size.height * MapController.puckLowScreenFraction + MapController.puckLabelOffset + 18)
+                        .position(x: puckX(full: geo.size.width, width: width),
+                                  y: roadNameY(geo.size.height))
                 }
                 .ignoresSafeArea()
                 .allowsHitTesting(false)
@@ -328,7 +358,10 @@ struct ContentView: View {
         }
         .onChange(of: settings.glassFps) { model.map.framesPerSecond = $0 }
         .onChange(of: model.navigationActive) { active in
-            if !active { headUp = nil }
+            if !active {
+                headUp = nil
+                navDrawerOpen = false
+            }
         }
         // Ruhe-Bildschirm nach einigen Sekunden ohne Tippen während der Navigation.
         .onReceive(Self.restTimer) { _ in checkRestScreen() }
@@ -460,6 +493,9 @@ struct ContentView: View {
     }
 
     private var landscapeNav: Bool { landscape && model.navigationActive }
+
+    /** Hochwisch-Menü rechts neben der Navi-Spalte (nur Querformat). */
+    private var sideDrawerShown: Bool { landscapeNav && settings.newDesign && navDrawerOpen }
 
     @ViewBuilder
     private var restStopPanel: some View {

@@ -176,7 +176,10 @@ final class MapController: NSObject, MLNMapViewDelegate, UIGestureRecognizerDele
     func makeMapView(engine: MapEngine, dark: Bool) -> MLNMapView {
         Self.configureNetwork()
         let styleURL = Self.styleURL(engine: engine, dark: dark)
-        let mapView = MLNMapView(frame: UIScreen.main.bounds, styleURL: styleURL)
+        let mapView = ResizingMapView(frame: UIScreen.main.bounds, styleURL: styleURL)
+        // Gedreht: Der Rand für den tiefen Pfeil hängt von der Höhe ab — sonst galt im Querformat noch
+        // der aus dem Hochformat und der Pfeil rutschte unter den Straßennamen.
+        mapView.onResize = { [weak self] in self?.applyContentInset(animated: false) }
         mapView.autoresizingMask = [.flexibleWidth, .flexibleHeight]
         mapView.delegate = self
         mapView.showsUserLocation = false // eigener Pfeil (gesnappte Position), siehe updatePuck
@@ -733,16 +736,16 @@ final class MapController: NSObject, MLNMapViewDelegate, UIGestureRecognizerDele
     }
 
     private var puckLow = false
-    private(set) var leftInset: CGFloat = 0
+    private var leftInset: CGFloat = 0
 
-    private func applyContentInset() {
+    private func applyContentInset(animated: Bool = true) {
         guard let mapView else { return }
         if puckLow || leftInset > 0 {
             mapView.automaticallyAdjustsContentInset = false
             let top = puckLow ? mapView.bounds.height * Self.puckLowInsetFraction : 0
-            mapView.setContentInset(UIEdgeInsets(top: top, left: leftInset, bottom: 0, right: 0), animated: true, completionHandler: nil)
+            mapView.setContentInset(UIEdgeInsets(top: top, left: leftInset, bottom: 0, right: 0), animated: animated, completionHandler: nil)
         } else if !mapView.automaticallyAdjustsContentInset {
-            mapView.setContentInset(.zero, animated: true, completionHandler: nil)
+            mapView.setContentInset(.zero, animated: animated, completionHandler: nil)
             mapView.automaticallyAdjustsContentInset = true
         }
     }
@@ -1152,5 +1155,18 @@ extension UIColor {
         var r: CGFloat = 0, g: CGFloat = 0, b: CGFloat = 0, a: CGFloat = 0
         getRed(&r, green: &g, blue: &b, alpha: &a)
         return UIColor(red: r * factor, green: g * factor, blue: b * factor, alpha: a)
+    }
+}
+
+/** Karte, die nach einer Größenänderung (Drehen) Bescheid gibt. */
+private final class ResizingMapView: MLNMapView {
+    var onResize: (() -> Void)?
+    private var lastSize: CGSize = .zero
+
+    override func layoutSubviews() {
+        super.layoutSubviews()
+        guard bounds.size != lastSize else { return }
+        lastSize = bounds.size
+        onResize?()
     }
 }

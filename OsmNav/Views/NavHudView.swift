@@ -64,15 +64,18 @@ struct LaneStrip: View {
         HStack(spacing: highlight == nil ? 6 : 4) {
             ForEach(Array(lanes.enumerated()), id: \.offset) { _, lane in
                 let indication = lane.indications.first.flatMap { $0 == "none" ? nil : $0 } ?? "straight"
-                ManeuverIcon(icon: ManeuverIconResolver.resolve(type: "turn", modifier: indication), size: size)
+                let icon = ManeuverIcon(icon: ManeuverIconResolver.resolve(type: "turn", modifier: indication), size: size)
                     .opacity(lane.valid ? 1 : 0.3)
-                    .padding(.horizontal, highlight == nil ? 0 : 2)
-                    .background {
-                        if let highlight {
-                            RoundedRectangle(cornerRadius: 8, style: .continuous)
-                                .fill(highlight.opacity(lane.valid ? 0.22 : 0.06))
-                        }
-                    }
+                if let highlight {
+                    // Ab iOS 26 Kästchen aus Liquid Glass, sonst (oder abgeschaltet) schlichte Farbflächen.
+                    let fill = highlight.opacity(lane.valid ? 0.22 : 0.06)
+                    icon
+                        .padding(.horizontal, 2)
+                        .glassSurface(RoundedRectangle(cornerRadius: 8, style: .continuous),
+                                      tint: fill, fallback: fill, shadowRadius: 0)
+                } else {
+                    icon
+                }
             }
         }
     }
@@ -180,14 +183,32 @@ struct RoundaboutGlyph: View {
 struct NavBottomBar: View {
     @EnvironmentObject private var model: AppModel
     @EnvironmentObject private var settings: AppSettings
+    /** So breit ist „Ankunft“ in der jeweiligen Schrift (wächst mit der Schriftgröße des iPhones). */
+    @ScaledMetric(relativeTo: .title3) private var wordWidth: CGFloat = 78
+    @ScaledMetric(relativeTo: .title2) private var largeWordWidth: CGFloat = 88
 
     var body: some View {
-        HStack {
+        // Wenig Breite (Querformat: schmale Spalte links): „Beenden“ nur als ✕ und Texte einzeilig —
+        // sonst wurden die Wörter mitten im Wort umbrochen (Nutzermeldung).
+        ViewThatFits(in: .horizontal) {
+            row(compact: false)
+            row(compact: true)
+        }
+        .foregroundStyle(settings.hudText)
+        .padding(16)
+        .glassPanel(tint: settings.hudBackground.opacity(settings.hudOpacity))
+    }
+
+    private func row(compact: Bool) -> some View {
+        HStack(spacing: 8) {
             VStack(alignment: .leading, spacing: 2) {
                 Text("Ankunft \(model.hud.etaText)").font(settings.largeHud ? .title2.weight(.bold) : .title3.weight(.bold))
                 Text(model.hud.summaryText).font(settings.largeHud ? .headline : .subheadline)
             }
-            Spacer()
+            .lineLimit(compact ? 1 : 2)
+            .minimumScaleFactor(0.6)
+            // Wunschbreite = längstes Wort: passt das nicht neben die Knöpfe, nimmt ViewThatFits die kompakte Zeile.
+            .frame(idealWidth: settings.largeHud ? largeWordWidth : wordWidth, maxWidth: .infinity, alignment: .leading)
             Button {
                 model.openAlongRoute()
             } label: {
@@ -209,17 +230,25 @@ struct NavBottomBar: View {
             Button(role: .destructive) {
                 model.endNavigationByUser()
             } label: {
-                Label("Beenden", systemImage: "xmark")
-                    .font(.headline)
-                    .padding(.horizontal, 14)
-                    .padding(.vertical, 10)
-                    .background(Color.red, in: Capsule())
-                    .foregroundStyle(.white)
+                if compact {
+                    Image(systemName: "xmark")
+                        .font(.headline)
+                        .frame(width: 42, height: 42)
+                        .background(Color.red, in: Circle())
+                        .foregroundStyle(.white)
+                } else {
+                    Label("Beenden", systemImage: "xmark")
+                        .font(.headline)
+                        .lineLimit(1)
+                        .fixedSize()
+                        .padding(.horizontal, 14)
+                        .padding(.vertical, 10)
+                        .background(Color.red, in: Capsule())
+                        .foregroundStyle(.white)
+                }
             }
+            .accessibilityLabel("Beenden")
         }
-        .foregroundStyle(settings.hudText)
-        .padding(16)
-        .glassPanel(tint: settings.hudBackground.opacity(settings.hudOpacity))
     }
 }
 
@@ -254,9 +283,12 @@ struct EtaShiftBanner: View {
 struct SpeedIndicator: View {
     @EnvironmentObject private var model: AppModel
     @EnvironmentObject private var settings: AppSettings
+    /** Schild und Tempo nebeneinander (Querformat: wenig Höhe). */
+    var sideBySide = false
 
     var body: some View {
-        VStack(spacing: 8) {
+        let layout = sideBySide ? AnyLayout(HStackLayout(spacing: 8)) : AnyLayout(VStackLayout(spacing: 8))
+        layout {
             if settings.showSpeedLimit, let limit = model.speedLimit {
                 SpeedLimitSign(limit: limit)
                     .transition(.scale.combined(with: .opacity))

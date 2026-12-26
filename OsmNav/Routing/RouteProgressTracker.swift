@@ -66,11 +66,6 @@ final class RouteProgressTracker {
         steps = merged.map { $0.0 }
         legIndexForStep = merged.map { $0.1 }
         routePoints = route.geometry
-        var sum = 0.0
-        cumulativeManeuverDistance = steps.map { step in
-            defer { sum += step.distance }
-            return sum
-        }
         var pointSum = 0.0
         var pointDistances = [0.0]
         for i in routePoints.indices.dropFirst() {
@@ -78,13 +73,58 @@ final class RouteProgressTracker {
             pointDistances.append(pointSum)
         }
         cumulativePointDistance = routePoints.isEmpty ? [] : pointDistances
+        cumulativeManeuverDistance = RouteProgressTracker.starts(
+            of: merged.map { ($0.0.maneuverPoint, $0.0.distance) }, on: route.geometry, cumulative: pointDistances)
         averageSpeedMps = route.duration > 0 ? route.distance / route.duration : 0
-        var roadStart = 0.0
-        roadNames = route.legs.flatMap(\.steps).compactMap { step in
-            defer { roadStart += step.distance }
-            guard step.maneuver.type != "arrive" else { return nil }
-            return (roadStart, RouteProgressTracker.roadLabel(step))
+        let allSteps = route.legs.flatMap(\.steps)
+        let roadStarts = RouteProgressTracker.starts(
+            of: allSteps.map { ($0.maneuver.location, $0.distance) }, on: route.geometry, cumulative: pointDistances)
+        var names: [(start: Double, name: String)] = []
+        for (step, start) in zip(allSteps, roadStarts) where step.maneuver.type != "arrive" {
+            names.append((start: start, name: RouteProgressTracker.roadLabel(step)))
         }
+        roadNames = names
+    }
+
+    /**
+     * Strecke ab Routenstart bis zu jedem Manöver, gemessen auf der Routenlinie selbst. Die Schrittlängen
+     * von OSRM nur aufzuaddieren reicht nicht: Sie sind rund 0,2 % länger als die Linie (87 m auf 45 km) —
+     * der Abbiegepfeil auf der Karte begann dadurch erst hinter der Ecke (Nutzermeldung).
+     * Gesucht wird nur um die erwartete Stelle, damit doppelt befahrene Straßen richtig zugeordnet werden.
+     */
+    private static func starts(of steps: [(point: LatLon, distance: Double)], on line: [LatLon], cumulative: [Double]) -> [Double] {
+        var result: [Double] = []
+        var previous = 0.0, previousLength = 0.0
+        var firstSegment = 0
+        for (index, step) in steps.enumerated() {
+            var along = previous + previousLength
+            if index > 0, line.count >= 2 {
+                let expected = along
+                let window = max(100, previousLength * 0.05)
+                var bestScore = Double.greatestFiniteMagnitude
+                var best: (along: Double, offset: Double, segment: Int)?
+                for i in firstSegment..<(line.count - 1) {
+                    if cumulative[i + 1] < max(previous, expected - window) { continue }
+                    if cumulative[i] > expected + window { break }
+                    let foot = GeoUtils.closestPointOnSegment(step.point, line[i], line[i + 1])
+                    let offset = GeoUtils.distanceMeters(step.point, foot)
+                    let candidate = cumulative[i] + GeoUtils.distanceMeters(line[i], foot)
+                    let score = offset + abs(candidate - expected) * 0.05
+                    if score < bestScore {
+                        bestScore = score
+                        best = (candidate, offset, i)
+                    }
+                }
+                if let best = best, best.offset <= 25 {
+                    along = max(previous, best.along)
+                    firstSegment = best.segment
+                }
+            }
+            result.append(along)
+            previous = along
+            previousLength = step.distance
+        }
+        return result
     }
 
     /** „Leipziger Straße“, „A 4“ oder „B 6 · Leipziger Straße“; leer = unbenannt. */

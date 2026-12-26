@@ -52,7 +52,10 @@ enum JunctionView {
         let trigger = sticky?.index == index ? sticky!.trigger : triggerDistance(speedMps: speedMps)
         guard toGo <= trigger else { return nil }
         let progress = min(max(1 - toGo / trigger, 0), 1)
-        return (JunctionState(stepIndex: index, progress: progress, lanes: tracker.step(index).lanes ?? []), trigger)
+        // Die Anweisung wechselt 8 m nach dem Manöver (`displayedManeuver`), die Ansicht bleibt länger: Ohne diese
+        // Grenze standen die Fahrstreifen der vorigen Ausfahrt unter der nächsten Anweisung.
+        let lanes = toGo > -8 ? tracker.step(index).lanes ?? [] : []
+        return (JunctionState(stepIndex: index, progress: progress, lanes: lanes), trigger)
     }
 
     /** Für den Abbiegepfeil: Manöver in höchstens [maxMeters] (oder gerade erst durchfahren). */

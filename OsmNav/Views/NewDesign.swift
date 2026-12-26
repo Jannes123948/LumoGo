@@ -326,12 +326,54 @@ struct CompactRoutePanel: View {
  * Route suchen, Ankunft teilen, Ansagen, HUD, Musik, Wetter). Runterwischen schließt es wieder.
  */
 struct NavDrawer: View {
-    @EnvironmentObject private var model: AppModel
     @EnvironmentObject private var settings: AppSettings
+    /** Querformat: Das Feld steht rechts neben der Navi-Spalte (ContentView), hier bleibt nur die Leiste. */
+    let landscape: Bool
     let onHeadUp: () -> Void
+    @Binding var expanded: Bool
     @Binding var miniPlayerShown: Bool
     @Binding var weatherPillShown: Bool
-    @State private var expanded = false
+
+    var body: some View {
+        VStack(spacing: 8) {
+            if expanded, !landscape {
+                NavActionsPanel(landscape: false, onHeadUp: onHeadUp, expanded: $expanded,
+                                miniPlayerShown: $miniPlayerShown, weatherPillShown: $weatherPillShown)
+                    .transition(.move(edge: .bottom).combined(with: .opacity))
+            }
+            NavBottomBar()
+                .overlay(alignment: .top) {
+                    Capsule()
+                        .fill(settings.hudText.opacity(0.45))
+                        .frame(width: 40, height: 5)
+                        .padding(.top, 6)
+                        .frame(maxWidth: .infinity, minHeight: 22, alignment: .top)
+                        .contentShape(Rectangle())
+                        .onTapGesture { withAnimation(.spring(response: 0.3)) { expanded.toggle() } }
+                        .accessibilityLabel(expanded ? "Weniger" : "Mehr")
+                        .accessibilityAddTraits(.isButton)
+                }
+        }
+        .gesture(
+            DragGesture(minimumDistance: 12).onEnded { value in
+                withAnimation(.spring(response: 0.3)) {
+                    if value.translation.height < -25 { expanded = true }
+                    if value.translation.height > 25 { expanded = false }
+                }
+            }
+        )
+    }
+}
+
+/** Aktionsfeld der Navi-Leiste (Melden + Mehr). Im Querformat fünf kleinere Knöpfe je Reihe, damit alles in die Höhe passt. */
+struct NavActionsPanel: View {
+    @EnvironmentObject private var model: AppModel
+    @EnvironmentObject private var settings: AppSettings
+    let landscape: Bool
+    let onHeadUp: () -> Void
+    @Binding var expanded: Bool
+    @Binding var miniPlayerShown: Bool
+    @Binding var weatherPillShown: Bool
 
     private struct Action: Identifiable {
         let id: String
@@ -374,67 +416,74 @@ struct NavDrawer: View {
     }
 
     var body: some View {
-        VStack(spacing: 8) {
-            if expanded {
-                VStack(alignment: .leading, spacing: 10) {
-                    Text("Melden").font(.caption.weight(.semibold)).foregroundStyle(settings.hudText.opacity(0.8))
-                    grid(reportActions)
-                    Text("Mehr").font(.caption.weight(.semibold)).foregroundStyle(settings.hudText.opacity(0.8))
-                    grid(moreActions)
-                }
-                .padding(14)
-                .glassPanel(tint: settings.hudBackground.opacity(settings.hudOpacity))
-                .transition(.move(edge: .bottom).combined(with: .opacity))
+        if landscape {
+            // Sehr große Schrift: lieber scrollen als über den Rand laufen.
+            ViewThatFits(in: .vertical) {
+                content
+                ScrollView(showsIndicators: false) { content }
             }
-            NavBottomBar()
-                .overlay(alignment: .top) {
-                    Capsule()
-                        .fill(settings.hudText.opacity(0.45))
-                        .frame(width: 40, height: 5)
-                        .padding(.top, 6)
-                        .frame(maxWidth: .infinity, minHeight: 22, alignment: .top)
-                        .contentShape(Rectangle())
-                        .onTapGesture { withAnimation(.spring(response: 0.3)) { expanded.toggle() } }
-                        .accessibilityLabel(expanded ? "Weniger" : "Mehr")
-                        .accessibilityAddTraits(.isButton)
-                }
+            .glassPanel(tint: settings.hudBackground.opacity(settings.hudOpacity))
+            .simultaneousGesture(closeDrag)
+        } else {
+            content.glassPanel(tint: settings.hudBackground.opacity(settings.hudOpacity))
         }
-        .gesture(
-            DragGesture(minimumDistance: 12).onEnded { value in
-                withAnimation(.spring(response: 0.3)) {
-                    if value.translation.height < -25 { expanded = true }
-                    if value.translation.height > 25 { expanded = false }
-                }
-            }
-        )
-        .onChange(of: model.navigationActive) { if !$0 { expanded = false } }
+    }
+
+    /** Im Querformat liegt das Feld nicht in der Leiste und braucht das Runterwischen selbst. */
+    private var closeDrag: some Gesture {
+        DragGesture(minimumDistance: 12).onEnded { value in
+            if value.translation.height > 25 { withAnimation(.spring(response: 0.3)) { expanded = false } }
+        }
+    }
+
+    private var content: some View {
+        VStack(alignment: .leading, spacing: 10) {
+            Text("Melden").font(.caption.weight(.semibold)).foregroundStyle(settings.hudText.opacity(0.8))
+            grid(reportActions)
+            Text("Mehr").font(.caption.weight(.semibold)).foregroundStyle(settings.hudText.opacity(0.8))
+            grid(moreActions)
+        }
+        .padding(14)
     }
 
     private func grid(_ actions: [Action]) -> some View {
-        LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 8), count: 4), spacing: 8) {
-            ForEach(actions) { action in
-                Button {
-                    action.run()
-                    withAnimation(.spring(response: 0.3)) { expanded = false }
-                } label: {
-                    VStack(spacing: 5) {
-                        Image(systemName: action.symbol)
-                            .font(.system(size: 20, weight: .semibold))
-                            .foregroundStyle(.white)
-                            .frame(width: 48, height: 48)
-                            .background(action.tint, in: Circle())
-                        Text(verbatim: action.title)
-                            .font(.caption2.weight(.semibold))
-                            .foregroundStyle(settings.hudText)
-                            .lineLimit(2)
-                            .multilineTextAlignment(.center)
-                            .minimumScaleFactor(0.8)
+        let circle: CGFloat = landscape ? 40 : 48
+        // Nicht „lazy“: ViewThatFits braucht im Querformat die echte Höhe.
+        let columns = landscape ? 5 : 4
+        let rows = stride(from: 0, to: actions.count, by: columns).map { Array(actions[$0..<min($0 + columns, actions.count)]) }
+        return VStack(spacing: 8) {
+            ForEach(rows, id: \.first?.id) { row in
+                HStack(alignment: .top, spacing: 8) {
+                    ForEach(row) { button($0, circle: circle) }
+                    ForEach(row.count..<columns, id: \.self) { _ in
+                        Color.clear.frame(maxWidth: .infinity, maxHeight: 1)
                     }
-                    .frame(maxWidth: .infinity)
-                    .contentShape(Rectangle())
                 }
-                .buttonStyle(.plain)
             }
         }
+    }
+
+    private func button(_ action: Action, circle: CGFloat) -> some View {
+        Button {
+            action.run()
+            withAnimation(.spring(response: 0.3)) { expanded = false }
+        } label: {
+            VStack(spacing: 5) {
+                Image(systemName: action.symbol)
+                    .font(.system(size: 20, weight: .semibold))
+                    .foregroundStyle(.white)
+                    .frame(width: circle, height: circle)
+                    .background(action.tint, in: Circle())
+                Text(verbatim: action.title)
+                    .font(.caption2.weight(.semibold))
+                    .foregroundStyle(settings.hudText)
+                    .lineLimit(2)
+                    .multilineTextAlignment(.center)
+                    .minimumScaleFactor(0.8)
+            }
+            .frame(maxWidth: .infinity)
+            .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
     }
 }
