@@ -52,6 +52,22 @@ final class JourneyTracker: ObservableObject {
         arrival = nil
     }
 
+    /** Region der aktuellen Position („DE-BY“, „AT“). */
+    var regionId: String? { detector.current }
+
+    /** Probefahrt: danach geht es mit der echten Region weiter, ohne neue Begrüßung. */
+    private var realDetector: BorderDetector?
+
+    func beginDemo() { realDetector = detector }
+
+    func endDemo() {
+        guard let real = realDetector else { return }
+        detector = real
+        realDetector = nil
+        border = nil
+        lastPosition = nil
+    }
+
     /** Fahrt mit den gesammelten Werten ergänzen. */
     func complete(_ trip: inout Trip, stories: Int) {
         trip.regions = regions.isEmpty ? nil : regions

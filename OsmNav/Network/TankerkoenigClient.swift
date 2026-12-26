@@ -111,3 +111,45 @@ enum TankerkoenigClient {
         }
     }
 }
+
+/** Literpreis für die Spritkosten; der letzte bleibt gespeichert und gilt weiter, wenn der Dienst nicht erreichbar ist. */
+struct FuelPriceInfo: Codable, Equatable {
+    let price: Double
+    let fuel: FuelType
+    /** Preis der nächsten Tankstelle (sonst Durchschnitt). */
+    let nearest: Bool
+    /** Name der Tankstelle, nil = Durchschnitt. */
+    let station: String?
+    let distanceKm: Double?
+    let requestedAt: LatLon
+    let date: Date
+
+    /** nil = keine offene Tankstelle mit Preis dabei. */
+    init?(stations: [FuelStation], near center: LatLon, fuel: FuelType, nearest: Bool, date: Date = Date()) {
+        let priced = stations.filter { $0.isOpen && ($0.price.map { $0 > 0.5 && $0 < 4 } ?? false) }
+            .sorted { $0.distanceKm < $1.distanceKm }
+        guard let first = priced.first, let firstPrice = first.price else { return nil }
+        let average = priced.compactMap(\.price).reduce(0, +) / Double(priced.count)
+        price = nearest ? firstPrice : average
+        self.fuel = fuel
+        self.nearest = nearest
+        station = nearest ? first.name : nil
+        distanceKm = nearest ? first.distanceKm : nil
+        requestedAt = center
+        self.date = date
+    }
+
+    private static let key = "fuel_price_last"
+
+    static func load() -> FuelPriceInfo? {
+        UserDefaults.standard.data(forKey: key).flatMap { try? JSONDecoder().decode(FuelPriceInfo.self, from: $0) }
+    }
+
+    func save() { UserDefaults.standard.set(try? JSONEncoder().encode(self), forKey: Self.key) }
+
+    /** „Aral, 0,8 km“ bzw. „Durchschnitt in der Nähe“. */
+    var sourceText: String {
+        guard let station = station, let km = distanceKm else { return L("Durchschnitt in der Nähe") }
+        return "\(station), \(FormatUtils.formatDistance(km * 1000))"
+    }
+}

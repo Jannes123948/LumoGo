@@ -14,7 +14,7 @@ struct TripDetailView: View {
         List {
             if points.count >= 2 {
                 Section {
-                    TripMapView(points: points, dark: colorScheme == .dark, lineHex: settings.routeHex)
+                    TripMapView(points: points, dark: colorScheme == .dark, lineHex: settings.routeHex, events: mapEvents)
                         .frame(height: 260)
                         .listRowInsets(EdgeInsets())
                 }
@@ -47,6 +47,7 @@ struct TripDetailView: View {
                          : "Für diese Fahrt sind keine Tempolimits gespeichert. Das geht erst bei neuen Fahrten.")
                 }
             }
+            if settings.drivingStyle, let style = trip.style { DrivingStyleSection(style: style) }
             Section {
                 if let gpxFile {
                     ShareLink(item: gpxFile) {
@@ -73,6 +74,12 @@ struct TripDetailView: View {
         }
     }
 
+    /** Fahrstil-Ereignisse haben keinen Ort, nur eine Zeit: gezeigt am Streckenpunkt, der zeitlich passt. */
+    private var mapEvents: [DriveEventOnMap] {
+        guard settings.drivingStyle, settings.drivingStyleMap else { return [] }
+        return DriveEventOnMap.place(trip.style?.events ?? [], on: points)
+    }
+
     private func row(_ title: String, _ value: String) -> some View {
         HStack(alignment: .firstTextBaseline) {
             Text(title)
@@ -87,8 +94,9 @@ private struct TripMapView: UIViewRepresentable {
     let points: [TrackPoint]
     let dark: Bool
     let lineHex: UInt32
+    let events: [DriveEventOnMap]
 
-    func makeCoordinator() -> Coordinator { Coordinator(points: points, lineHex: lineHex) }
+    func makeCoordinator() -> Coordinator { Coordinator(points: points, lineHex: lineHex, events: events) }
 
     func makeUIView(context: Context) -> MLNMapView {
         let mapView = MLNMapView(frame: .zero, styleURL: MapController.styleURL(engine: .vector, dark: dark))
@@ -105,10 +113,12 @@ private struct TripMapView: UIViewRepresentable {
     final class Coordinator: NSObject, MLNMapViewDelegate {
         let points: [TrackPoint]
         let lineHex: UInt32
+        let events: [DriveEventOnMap]
 
-        init(points: [TrackPoint], lineHex: UInt32) {
+        init(points: [TrackPoint], lineHex: UInt32, events: [DriveEventOnMap]) {
             self.points = points
             self.lineHex = lineHex
+            self.events = events
         }
 
         func mapView(_ mapView: MLNMapView, didFinishLoading style: MLNStyle) {
@@ -137,6 +147,23 @@ private struct TripMapView: UIViewRepresentable {
             endLayer.circleStrokeColor = NSExpression(forConstantValue: UIColor.white)
             endLayer.circleStrokeWidth = NSExpression(forConstantValue: 2)
             style.addLayer(endLayer)
+
+            if !events.isEmpty {
+                let marks = events.map { event -> MLNPointFeature in
+                    let feature = MLNPointFeature()
+                    feature.coordinate = event.point.coordinate
+                    feature.attributes = ["color": UIColor(hex: event.kind.colorHex)]
+                    return feature
+                }
+                let source = MLNShapeSource(identifier: "trip-events", shape: MLNShapeCollectionFeature(shapes: marks), options: nil)
+                style.addSource(source)
+                let layer = MLNCircleStyleLayer(identifier: "trip-events-layer", source: source)
+                layer.circleRadius = NSExpression(forConstantValue: 5)
+                layer.circleColor = NSExpression(forKeyPath: "color")
+                layer.circleStrokeColor = NSExpression(forConstantValue: UIColor.white)
+                layer.circleStrokeWidth = NSExpression(forConstantValue: 1.5)
+                style.addLayer(layer)
+            }
 
             let camera = mapView.cameraThatFitsShape(line, direction: 0,
                                                      edgePadding: UIEdgeInsets(top: 30, left: 30, bottom: 30, right: 30))
