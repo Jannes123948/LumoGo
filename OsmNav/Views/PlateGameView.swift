@@ -479,7 +479,9 @@ private struct StateAlbumView: View {
     @State private var detail: Plate?
 
     var body: some View {
-        let plates = Plates.plates(in: state)
+        let all = Plates.plates(in: state)
+        // Gesammelte zuerst, sonst gehen sie zwischen den vielen blassen unter.
+        let plates = all.filter { counts[$0.code] != nil } + all.filter { counts[$0.code] == nil }
         ScrollView {
             VStack(spacing: 16) {
                 StateTile(id: state, count: plates.filter { counts[$0.code] != nil }.count, total: plates.count)
