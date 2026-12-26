@@ -31,6 +31,11 @@ struct TripDetailView: View {
                 if let cost = trip.fuelCost { row(String(localized: "Spritkosten (geschätzt)"), FormatUtils.euro(cost)) }
                 if let max = trip.maxKmh, max > 0 { row(String(localized: "Höchstgeschwindigkeit"), String(localized: "\(Int(max.rounded())) km/h")) }
             }
+            if settings.tripPoster {
+                Section {
+                    NavigationLink { PosterView(trip: trip) } label: { Label("Reise-Poster", systemImage: "photo.artframe") }
+                }
+            }
             if settings.tripSpeedChart, let profile, profile.samples.count >= 2 {
                 Section {
                     SpeedProfileChart(profile: profile)

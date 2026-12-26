@@ -136,6 +136,9 @@ struct AboutView: View {
                 Text("Kartendaten © OpenStreetMap-Mitwirkende (ODbL) · Kacheln: OpenFreeMap © OpenMapTiles · Routing: OSRM · Meiden: © openrouteservice.org by HeiGIT, Valhalla (FOSSGIS) · Suche: Photon, Nominatim, Overpass · Höhen: Open-Elevation · Wetter: Weather data by Open-Meteo.com (CC BY 4.0) · Regenradar: Deutscher Wetterdienst (CC BY 4.0) · Spritpreise: Tankerkönig / MTS-K (CC BY 4.0) · Verkehr: Autobahn GmbH des Bundes")
                     .font(.footnote)
                     .foregroundStyle(.secondary)
+                Text("Reiseführer: Texte aus Wikipedia (CC BY-SA 4.0, gekürzt), Zuordnung über Wikidata (CC0)")
+                    .font(.footnote)
+                    .foregroundStyle(.secondary)
             } header: {
                 Text("Daten")
             }

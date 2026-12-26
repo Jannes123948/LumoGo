@@ -31,7 +31,7 @@ struct MotorwayPoi: Identifiable, Equatable {
 
 /** Angebot an einer Rastanlage (für die Symbole unten rechts). */
 enum RestAmenity: String, CaseIterable {
-    case fuel, charging, food, cafe, toilets
+    case fuel, charging, food, cafe, toilets, playground
 
     var symbol: String {
         switch self {
@@ -40,6 +40,7 @@ enum RestAmenity: String, CaseIterable {
         case .food: return "fork.knife"
         case .cafe: return "cup.and.saucer.fill"
         case .toilets: return "toilet.fill"
+        case .playground: return "figure.play"
         }
     }
 
@@ -50,6 +51,7 @@ enum RestAmenity: String, CaseIterable {
         case .food: return L("Restaurant")
         case .cafe: return L("Café")
         case .toilets: return L("WC")
+        case .playground: return L("Spielplatz")
         }
     }
 

@@ -36,6 +36,13 @@ final class AppModel: ObservableObject {
     private let navWidget = NavWidgetPublisher()
     let location = LocationService()
     private let speech = SpeechService()
+    /** Reiseführer (Geschichten unterwegs) und Begleiter der Fahrt (Grenzen, Fortschritt, Abzeichen). */
+    private(set) lazy var guide = TravelGuide(settings: settings, speak: { [weak self] sentences, done in
+        guard let self else { return done(false) }
+        self.speech.tellStory(sentences, voiceIdentifier: self.settings.voiceIdentifier.isEmpty ? nil : self.settings.voiceIdentifier,
+                              rate: self.settings.speechRate, volume: self.settings.speechVolume, duckOthers: self.settings.duckMusic, completion: done)
+    }, silence: { [weak self] in self?.speech.stopStory() })
+    private(set) lazy var journey = JourneyTracker(settings: settings) { [weak self] text in self?.say(text) }
     private let roadSnapper = RoadSnapper()
     private let announcer = AnnouncementPlanner()
     private let speedLimits = SpeedLimitMap()
@@ -1126,6 +1133,10 @@ final class AppModel: ObservableObject {
         }
 
         rememberTripStart()
+        if profileBeforeWalk == nil {
+            journey.start(totalMeters: route.distance, seconds: route.duration)
+            guide.tripStarted()
+        }
         jamDetourOffer = nil
         evaluatedJams = [:]
         announcer.reset()
@@ -1234,6 +1245,7 @@ final class AppModel: ObservableObject {
             ReturnTripStore.clear()
         }
         navigatingBackToStart = false
+        if wasNavigating { guide.stop() }
         parkingOffer = nil
         parkingAsked = false
         walkTarget = nil
@@ -1293,7 +1305,16 @@ final class AppModel: ObservableObject {
             TripTrackStore.save(tripId: trip.id, points: trackPoints)
         }
         trip.fuelCost = fuelCost(meters: trip.drivenMeters ?? route.distance)
+        journey.complete(&trip, stories: guide.storiesThisTrip)
         TripHistoryStore.add(trip)
+        let badges = settings.badges ? BadgeStore.evaluate() : []
+        if !badges.isEmpty {
+            say(badges.count == 1 ? L("Neues Abzeichen: %@!", badges[0].title) : L("%lld neue Abzeichen!", badges.count))
+        }
+        // Poster nur für echte Fahrten anbieten, nicht für den Weg zum Bäcker.
+        if !badges.isEmpty || (settings.tripPoster && (trip.drivenMeters ?? trip.distanceMeters) >= 20_000) {
+            journey.arrival = JourneyTracker.Arrival(trip: trip, badges: badges)
+        }
         // Strecke merken (nur ein Ziel, Auto, keine Tour): beim nächsten Mal gleich als erste Route.
         if settings.learnRoutes, settings.routingProfile == .car, activeTour == nil, waypoints.count == 1,
            let destination = waypoints.last?.point, trackPoints.count >= 8 {
@@ -1388,6 +1409,7 @@ final class AppModel: ObservableObject {
             // Freier Modus: nur die eigene Geschwindigkeit (ohne Route gibt es keine Tempolimits).
             updateCurrentSpeed(loc)
             updateFreeRoadName(raw)
+            updateCompanions(display, speedMps: Double(speedKmh ?? 0) / 3.6, tracker: nil)
             if followEnabled { map.followPuck(pitch: currentTilt()) }
             return
         }
@@ -1403,6 +1425,7 @@ final class AppModel: ObservableObject {
         updateSpeed(display, loc)
         updateGuidanceExtras(display, tracker, speedMps: max(loc.speed, 0))
         updateDestinationParking(display, tracker)
+        updateCompanions(display, speedMps: Double(speedKmh ?? 0) / 3.6, tracker: tracker)
         if !synthetic, loc.horizontalAccuracy >= 0, loc.horizontalAccuracy <= 35 {
             // Grundlage für den Tunnel-Modus: nur genaue Fixes auf der Route.
             lastGoodFix = tracker.distanceFromRoute(raw) <= 30
@@ -1441,6 +1464,62 @@ final class AppModel: ObservableObject {
         if followEnabled {
             map.followPuck(zoom: navZoom(loc.speed), pitch: currentTilt(), heading: cameraHeading())
         }
+    }
+
+    /** Reiseführer, Grenzen, Meilensteine. [tracker] = laufende Navigation. */
+    private func updateCompanions(_ position: LatLon, speedMps: Double, tracker: RouteProgressTracker?) {
+        // Zu Fuß zum Auto/vom Parkplatz ist keine Reise.
+        guard profileBeforeWalk == nil else { return }
+        journey.update(position, speedMps: speedMps,
+                       remaining: tracker.map { ($0.remainingDistance(position), arrivalDate?.timeIntervalSinceNow ?? $0.remainingDuration(position)) })
+        guard settings.travelGuide else { return }
+        let toManeuver = tracker.map { $0.isFinished ? 0 : $0.distanceToNextManeuver(position) / max(speedMps, 3) } ?? .infinity
+        let ahead = tracker?.geometryAround(position, behindMeters: 0, aheadMeters: 900)
+            ?? [position, TravelGuide.move(position, bearing: navBearing, meters: 500)]
+        guide.update(TravelGuide.Situation(position: position, heading: navBearing, speedMps: speedMps, navigating: tracker != nil,
+                                           secondsToManeuver: toManeuver, ahead: ahead))
+    }
+
+    // MARK: - Reiseführer & Planer
+
+    /** „Erzähl mir was“ aus Navi-Leiste oder Menü. */
+    func tellSomething() {
+        if !settings.travelGuide { settings.travelGuide = true }
+        if !settings.voiceEnabled { settings.voiceEnabled = true }
+        if let position = lastDisplayPosition ?? currentPosition { updateCompanions(position, speedMps: Double(speedKmh ?? 0) / 3.6, tracker: tracker) }
+        showToast(guide.tellSomething() ? L("Geschichte wird geladen …") : L("Hier gibt es gerade keine neue Geschichte."))
+    }
+
+    /** Reiseführer-Blatt geöffnet: Umgebung auch im Stand laden. */
+    func prepareGuide() {
+        guard settings.travelGuide, let position = lastDisplayPosition ?? currentPosition else { return }
+        updateCompanions(position, speedMps: Double(speedKmh ?? 0) / 3.6, tracker: tracker)
+        guide.refresh()
+    }
+
+    func answerKids() { say(JourneyTracker.kidsAnswer(seconds: journey.remainingSeconds), interrupt: false, force: true) }
+
+    /** Mehrere Halte auf einmal einfügen (Pausenplaner): `alongMeters` ab aktueller Position bzw. Routenstart. */
+    func addStopsOnRoute(_ places: [AlongRoutePlace]) {
+        guard !places.isEmpty, activeTour == nil, let route = lastRoute else { return }
+        let navigating = navigationActive
+        let measure = navigating ? tracker : RouteProgressTracker(route: route)
+        guard let measure, let position = navigating ? lastDisplayPosition : route.geometry.first else { return }
+        var updated = waypoints
+        // Von hinten nach vorn, dann verschieben sich die Plätze davor nicht.
+        for place in places.sorted(by: { $0.alongMeters > $1.alongMeters }) {
+            let index = (navigating ? waypointOffset : 0) + measure.legIndex(aheadMeters: place.alongMeters, from: position)
+            updated.insert(Waypoint(point: place.point, label: place.name), at: min(index, max(waypoints.count - 1, 0)))
+        }
+        waypoints = updated
+        if navigating, let raw = lastLocation.map({ LatLon($0.coordinate) }) {
+            refreshDestinationMarkers()
+            reroute(from: raw, legIndex: measure.currentLegIndex(), announce: false)
+        } else {
+            waypointsChanged()
+            calculateRoute()
+        }
+        showToast(places.count == 1 ? L("1 Pause eingeplant.") : L("%lld Pausen eingeplant.", places.count))
     }
 
     /** Antwort des Einrastens da: Straßenname und eingerasteten Pfeil sofort zeigen (auch im Stand). */

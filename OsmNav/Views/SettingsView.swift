@@ -228,7 +228,7 @@ struct SettingsRow: View {
 }
 
 /** Schalter mit Symbol-Kästchen. */
-private struct SettingToggle: View {
+struct SettingToggle: View {
     let title: LocalizedStringKey
     let symbol: String
     let color: Color
@@ -893,6 +893,17 @@ private struct NavigationSettingsPage: View {
                 }
             } header: {
                 Text("Während der Fahrt")
+            }
+            Section {
+                NavigationLink { GuideSettingsPage() } label: {
+                    SettingsRow(title: "Reiseführer", symbol: "headphones", color: .orange,
+                                value: settings.travelGuide ? String(localized: "An") : String(localized: "Aus"))
+                }
+                NavigationLink { LongTripSettingsPage() } label: {
+                    SettingsRow(title: "Grenzen, Planer & Andenken", symbol: "suitcase.fill", color: .teal)
+                }
+            } header: {
+                Text("Lange Fahrt")
             }
             Section {
                 NavigationLink { ParkingTripsSettingsPage() } label: {

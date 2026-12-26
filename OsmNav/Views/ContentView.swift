@@ -1,7 +1,7 @@
 import SwiftUI
 
 enum ActiveSheet: String, Identifiable {
-    case settings, favorites, nearby, trips, offline, alongRoute, weather, parking, arrivalPlanner, markers, music, traffic, osm
+    case settings, favorites, nearby, trips, offline, alongRoute, weather, parking, arrivalPlanner, markers, music, traffic, osm, guide, kids, fuelPlan, breakPlan
     var id: String { rawValue }
 }
 
@@ -19,6 +19,8 @@ struct ContentView: View {
     @State private var wasInBackground = false
     /** Hochwisch-Menü der Navi-Leiste (neues Design) offen. */
     @State private var navDrawerOpen = false
+    /** Fahrt, deren Reise-Poster gezeigt wird. */
+    @State private var posterTrip: Trip?
 
     /** Pfeil steht fest unten im Bild → Namensleiste direkt darunter; sonst über der Ankunftsleiste. */
     private var roadNameUnderPuck: Bool { settings.navPuckLow && model.followEnabled }
@@ -184,6 +186,8 @@ struct ContentView: View {
                             .glassSurface(Capsule(), fallback: Color(.secondarySystemBackground), shadowRadius: 0)
                     }
                 }
+                navColumn(CompanionBanners(guide: model.guide, journey: model.journey, navigating: model.navigationActive,
+                                           onPoster: { posterTrip = $0 }), width: width)
                 if settings.rainRadar, model.rainRadarTime != nil || model.rainRadarLoading { RainRadarPill() }
                 Spacer(minLength: 0)
                 HStack(alignment: .bottom) {
@@ -372,6 +376,8 @@ struct ContentView: View {
         .onChange(of: settings.rainRadar) { _ in model.rainRadarSettingChanged() }
         .onChange(of: settings.rainRadarGermany) { _ in model.rainRadarAreaChanged() }
         .onChange(of: settings.rainRadarRadius) { _ in model.rainRadarAreaChanged() }
+        .onChange(of: settings.travelGuide) { _ in model.guide.settingsChanged() }
+        .onChange(of: settings.voiceEnabled) { _ in model.guide.settingsChanged() }
         .onChange(of: settings.parkingMemory) { _ in model.parkingSettingChanged() }
         .onChange(of: settings.seasonalAppIcon) { on in SeasonalAppIcon.update(enabled: on && settings.seasonalDecor) }
         .onChange(of: settings.seasonalDecor) { on in SeasonalAppIcon.update(enabled: on && settings.seasonalAppIcon) }
@@ -401,7 +407,14 @@ struct ContentView: View {
             case .music: MusicSheet()
             case .traffic: TrafficSheet()
             case .osm: OsmSheet()
+            case .guide: GuideSheet()
+            case .kids: KidsSheet()
+            case .fuelPlan: FuelPlanSheet()
+            case .breakPlan: BreakPlanSheet()
             }
+        }
+        .sheet(item: $posterTrip) { trip in
+            PosterSheet(trip: trip)
         }
         .sheet(item: $model.poiSelection) { _ in
             PoiDetailSheet()
@@ -574,6 +587,7 @@ struct ContentView: View {
                 MapButton(text: "HUD") { headUp = .headUp }
                     .accessibilityLabel("Head-up-Anzeige")
             }
+            if !settings.newDesign, model.navigationActive || settings.travelGuide { JourneyMenuButton() }
             if settings.musicButton {
                 MapButton(symbol: "music.note") { miniPlayerShown.toggle() }
                     .accessibilityLabel("Musik")

@@ -625,6 +625,22 @@
         }
       }
     },
+    "%lld Pausen eingeplant.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld Pausen eingeplant."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld breaks planned."
+          }
+        }
+      }
+    },
     "%lld Plätze": {
       "localizations": {
         "de": {
@@ -785,6 +801,22 @@
         }
       }
     },
+    "%lld gehörte Geschichten": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld gehörte Geschichten"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld stories heard"
+          }
+        }
+      }
+    },
     "%lld km": {
       "localizations": {
         "de": {
@@ -845,6 +877,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "%lld min"
+          }
+        }
+      }
+    },
+    "%lld neue Abzeichen!": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld neue Abzeichen!"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld new badges!"
           }
         }
       }
@@ -1009,6 +1057,22 @@
         }
       }
     },
+    "1 Pause eingeplant.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1 Pause eingeplant."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1 break planned."
+          }
+        }
+      }
+    },
     "1 Ziel": {
       "localizations": {
         "de": {
@@ -1057,6 +1121,86 @@
         }
       }
     },
+    "10 Geschichten gehört": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "10 Geschichten gehört"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "10 stories heard"
+          }
+        }
+      }
+    },
+    "100 Geschichten gehört": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "100 Geschichten gehört"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "100 stories heard"
+          }
+        }
+      }
+    },
+    "1000 km in einer Fahrt": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1000 km in einer Fahrt"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1000 km in one trip"
+          }
+        }
+      }
+    },
+    "110 bis 120": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "110 bis 120"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "110 to 120"
+          }
+        }
+      }
+    },
+    "200 km in einer Fahrt": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "200 km in einer Fahrt"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "200 km in one trip"
+          }
+        }
+      }
+    },
     "24 Stunden": {
       "localizations": {
         "de": {
@@ -1085,6 +1229,70 @@
           "stringUnit": {
             "state": "translated",
             "value": "open 24 h"
+          }
+        }
+      }
+    },
+    "3 verschiedene Länder": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "3 verschiedene Länder"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "3 different countries"
+          }
+        }
+      }
+    },
+    "30 Meilen pro Stunde": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "30 Meilen pro Stunde"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "30 miles per hour"
+          }
+        }
+      }
+    },
+    "30 Minuten Pause": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "30 Minuten Pause"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pause for 30 minutes"
+          }
+        }
+      }
+    },
+    "30 bis 50": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "30 bis 50"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "30 to 50"
           }
         }
       }
@@ -1153,6 +1361,86 @@
         }
       }
     },
+    "40 075 km insgesamt": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "40 075 km insgesamt"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "40,075 km in total"
+          }
+        }
+      }
+    },
+    "5 Bundesländer an einem Tag": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "5 Bundesländer an einem Tag"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "5 German states in one day"
+          }
+        }
+      }
+    },
+    "50 Fahrten": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "50 Fahrten"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "50 trips"
+          }
+        }
+      }
+    },
+    "500 km in einer Fahrt": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "500 km in einer Fahrt"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "500 km in one trip"
+          }
+        }
+      }
+    },
+    "5000 km insgesamt": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "5000 km insgesamt"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "5000 km in total"
+          }
+        }
+      }
+    },
     "57": {
       "localizations": {
         "de": {
@@ -1165,6 +1453,54 @@
           "stringUnit": {
             "state": "translated",
             "value": "57"
+          }
+        }
+      }
+    },
+    "6 Stunden unterwegs in einer Fahrt": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "6 Stunden unterwegs in einer Fahrt"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "6 hours on the road in one trip"
+          }
+        }
+      }
+    },
+    "60 Meilen pro Stunde": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "60 Meilen pro Stunde"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "60 miles per hour"
+          }
+        }
+      }
+    },
+    "60 bis 100": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "60 bis 100"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "60 to 100"
           }
         }
       }
@@ -1197,6 +1533,70 @@
           "stringUnit": {
             "state": "translated",
             "value": "60 fps moves the map more smoothly, 30 fps saves battery."
+          }
+        }
+      }
+    },
+    "70 Meilen pro Stunde": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "70 Meilen pro Stunde"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "70 miles per hour"
+          }
+        }
+      }
+    },
+    "70 bis 100": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "70 bis 100"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "70 to 100"
+          }
+        }
+      }
+    },
+    "70 in Flandern, 90 in der Wallonie": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "70 in Flandern, 90 in der Wallonie"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "70 in Flanders, 90 in Wallonia"
+          }
+        }
+      }
+    },
+    "90 bis 110": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "90 bis 110"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "90 to 110"
           }
         }
       }
@@ -1329,6 +1729,22 @@
         }
       }
     },
+    "Abzeichen und Poster findest du im Fahrtenbuch, das Poster nach Fahrten ab 20 km auch gleich bei der Ankunft.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Abzeichen und Poster findest du im Fahrtenbuch, das Poster nach Fahrten ab 20 km auch gleich bei der Ankunft."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "You will find badges and posters in the trip log; after trips of 20 km or more the poster is also offered on arrival."
+          }
+        }
+      }
+    },
     "Abzweig": {
       "localizations": {
         "de": {
@@ -1373,6 +1789,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Warning! You are driving in the wrong direction. Pull over immediately, switch on your hazard lights and call 112."
+          }
+        }
+      }
+    },
+    "Achtung, Linksverkehr!": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Achtung, Linksverkehr!"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Careful, they drive on the left!"
           }
         }
       }
@@ -1649,6 +2081,22 @@
         }
       }
     },
+    "Alle 16 Bundesländer": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alle 16 Bundesländer"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "All 16 German states"
+          }
+        }
+      }
+    },
     "Alle Aufnahmen löschen": {
       "localizations": {
         "de": {
@@ -1729,6 +2177,22 @@
         }
       }
     },
+    "Alle gehörten Geschichten vergessen? Sie werden dann wieder erzählt.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alle gehörten Geschichten vergessen? Sie werden dann wieder erzählt."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Forget all stories you have heard? They will be told again."
+          }
+        }
+      }
+    },
     "Alle löschen": {
       "localizations": {
         "de": {
@@ -1741,6 +2205,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Delete all"
+          }
+        }
+      }
+    },
+    "Alle vergessen": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alle vergessen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Forget all"
           }
         }
       }
@@ -1953,6 +2433,22 @@
         }
       }
     },
+    "Andenken": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Andenken"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Souvenirs"
+          }
+        }
+      }
+    },
     "Andere Orte: in der Suche oder auf der Karte als Ziel wählen, dann hier „Aktuelle Ziele hinzufügen“.": {
       "localizations": {
         "de": {
@@ -1969,6 +2465,22 @@
         }
       }
     },
+    "Angaben ohne Gewähr": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Angaben ohne Gewähr"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No guarantee of accuracy"
+          }
+        }
+      }
+    },
     "Angekommen": {
       "localizations": {
         "de": {
@@ -1981,6 +2493,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Arrived"
+          }
+        }
+      }
+    },
+    "Angekommen!": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Angekommen!"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "You have arrived!"
           }
         }
       }
@@ -2369,6 +2897,22 @@
         }
       }
     },
+    "Antippen fügt die Tankstelle als Zwischenstopp ein.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Antippen fügt die Tankstelle als Zwischenstopp ein."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tap to add the petrol station as a stop."
+          }
+        }
+      }
+    },
     "Antippen zeigt Öffnungszeiten, Adresse, Telefon und Website aus OpenStreetMap. Favoriten erscheinen mit ihrem Symbol und ihrer Farbe auf der Karte (Name ab mittlerem Zoom); Symbol, Farbe und Gruppe lassen sich beim Speichern und in der Favoritenliste (nach rechts wischen → Bearbeiten) ändern.": {
       "localizations": {
         "de": {
@@ -2561,6 +3105,22 @@
         }
       }
     },
+    "Artikel in Wikipedia": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Artikel in Wikipedia"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wikipedia article"
+          }
+        }
+      }
+    },
     "Arztpraxis": {
       "localizations": {
         "de": {
@@ -2589,6 +3149,54 @@
           "stringUnit": {
             "state": "translated",
             "value": "Also without navigation"
+          }
+        }
+      }
+    },
+    "Auf Autobahnen brauchst du eine Vignette.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Auf Autobahnen brauchst du eine Vignette."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "You need a vignette on motorways."
+          }
+        }
+      }
+    },
+    "Auf Autobahnen brauchst du eine elektronische Vignette.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Auf Autobahnen brauchst du eine elektronische Vignette."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "You need an electronic vignette on motorways."
+          }
+        }
+      }
+    },
+    "Auf Autobahnen und Schnellstraßen brauchst du eine Vignette, einige Tunnel und Pässe kosten extra.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Auf Autobahnen und Schnellstraßen brauchst du eine Vignette, einige Tunnel und Pässe kosten extra."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "You need a vignette on motorways and expressways; some tunnels and passes cost extra."
           }
         }
       }
@@ -2961,6 +3569,22 @@
         }
       }
     },
+    "Ausdauer": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ausdauer"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Endurance"
+          }
+        }
+      }
+    },
     "Ausfahrt": {
       "localizations": {
         "de": {
@@ -3005,6 +3629,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Roundabout exit"
+          }
+        }
+      }
+    },
+    "Ausführlich": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ausführlich"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Detailed"
           }
         }
       }
@@ -3185,6 +3825,22 @@
         }
       }
     },
+    "Autobahnen kosten Maut.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Autobahnen kosten Maut."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Motorways charge tolls."
+          }
+        }
+      }
+    },
     "Autohaus": {
       "localizations": {
         "de": {
@@ -3293,6 +3949,38 @@
           "stringUnit": {
             "state": "translated",
             "value": "Car wash"
+          }
+        }
+      }
+    },
+    "Außerorts Licht auch am Tag einschalten.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Außerorts Licht auch am Tag einschalten."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Outside towns, use headlights during the day too."
+          }
+        }
+      }
+    },
+    "Baden-Württemberg": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Baden-Württemberg"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Baden-Württemberg"
           }
         }
       }
@@ -3489,6 +4177,22 @@
         }
       }
     },
+    "Bayern": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bayern"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bavaria"
+          }
+        }
+      }
+    },
     "Bearbeiten": {
       "localizations": {
         "de": {
@@ -3549,6 +4253,54 @@
           "stringUnit": {
             "state": "translated",
             "value": "Command"
+          }
+        }
+      }
+    },
+    "Begrüßt dich an der Grenze, auch ohne Navigation und offline. Bei neuen Ländern kommen Tempolimits, Maut und Besonderheiten für Pkw dazu (Stand 2026, ohne Gewähr).": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Begrüßt dich an der Grenze, auch ohne Navigation und offline. Bei neuen Ländern kommen Tempolimits, Maut und Besonderheiten für Pkw dazu (Stand 2026, ohne Gewähr)."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Welcomes you at the border, even without navigation and offline. For new countries it adds speed limits, tolls and special rules for cars (as of 2026, no guarantee of accuracy)."
+          }
+        }
+      }
+    },
+    "Bei Regen auf der Autobahn höchstens 110.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bei Regen auf der Autobahn höchstens 110."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "In rain, 110 at most on motorways."
+          }
+        }
+      }
+    },
+    "Beide stehen nach dem Berechnen einer Route im „Mehr“-Menü und während der Navigation in der Navi-Leiste.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Beide stehen nach dem Berechnen einer Route im „Mehr“-Menü und während der Navigation in der Navi-Leiste."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Both are in the “More” menu once a route is calculated, and in the navigation bar while navigating."
           }
         }
       }
@@ -3661,6 +4413,38 @@
           "stringUnit": {
             "state": "translated",
             "value": "Choose area"
+          }
+        }
+      }
+    },
+    "Berge": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Berge"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mountains"
+          }
+        }
+      }
+    },
+    "Berlin": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Berlin"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Berlin"
           }
         }
       }
@@ -3825,6 +4609,22 @@
         }
       }
     },
+    "Blitzer-Warner sind verboten.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Blitzer-Warner sind verboten."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Speed camera warning apps are forbidden."
+          }
+        }
+      }
+    },
     "Blitzer-Warnung": {
       "localizations": {
         "de": {
@@ -3889,6 +4689,22 @@
         }
       }
     },
+    "Brandenburg": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Brandenburg"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Brandenburg"
+          }
+        }
+      }
+    },
     "Braucht Internet (Offline-Modus ist an).": {
       "localizations": {
         "de": {
@@ -3937,6 +4753,22 @@
         }
       }
     },
+    "Bremen": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bremen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bremen"
+          }
+        }
+      }
+    },
     "Bremst gerade: Bauen (iPhone rechnet)": {
       "localizations": {
         "de": {
@@ -3969,6 +4801,22 @@
         }
       }
     },
+    "Brücken & Türme": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Brücken & Türme"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bridges & towers"
+          }
+        }
+      }
+    },
     "Buchhandlung": {
       "localizations": {
         "de": {
@@ -3997,6 +4845,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Castle"
+          }
+        }
+      }
+    },
+    "Burgen & Schlösser": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Burgen & Schlösser"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Castles & palaces"
           }
         }
       }
@@ -4173,6 +5037,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Display"
+          }
+        }
+      }
+    },
+    "Das Bild zeigt den Umriss deiner Strecke mit Start und Ziel. Der Titel lässt sich ändern, falls die Adresse nicht darauf stehen soll.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Das Bild zeigt den Umriss deiner Strecke mit Start und Ziel. Der Titel lässt sich ändern, falls die Adresse nicht darauf stehen soll."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The picture shows the outline of your route including start and destination. You can change the title if you don't want the address on it."
           }
         }
       }
@@ -4689,6 +5569,22 @@
         }
       }
     },
+    "Deutschland komplett": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deutschland komplett"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "All of Germany"
+          }
+        }
+      }
+    },
     "Di": {
       "localizations": {
         "de": {
@@ -4737,6 +5633,22 @@
         }
       }
     },
+    "Die Fahrt ist so kurz, dass du keine Pause einplanen musst.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Die Fahrt ist so kurz, dass du keine Pause einplanen musst."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The trip is so short that you don't need to plan a break."
+          }
+        }
+      }
+    },
     "Die OSM-Karte gibt es nicht offline — mit „Komplett offline“ bliebe sie leer. Zur OSM-Karte wechseln und „Komplett offline“ ausschalten? Routing, Suche und Karte nutzen dann wieder das Internet.": {
       "localizations": {
         "de": {
@@ -4749,6 +5661,54 @@
           "stringUnit": {
             "state": "translated",
             "value": "The OSM map isn't available offline — with “Fully offline” it would stay empty. Switch to the OSM map and turn off “Fully offline”? Routing, search and the map will use the internet again."
+          }
+        }
+      }
+    },
+    "Die Pausen werden Zwischenstopps deiner Route. Ihre Dauer ist in der Ankunftszeit nicht enthalten.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Die Pausen werden Zwischenstopps deiner Route. Ihre Dauer ist in der Ankunftszeit nicht enthalten."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The breaks become stops on your route. Their duration is not included in the arrival time."
+          }
+        }
+      }
+    },
+    "Die Reichweite steht im Bordcomputer. Ohne Tankerkönig-Schlüssel (Einstellungen → Navigation → Spritkosten) sind keine Preise bekannt, dann zählt nur der Umweg.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Die Reichweite steht im Bordcomputer. Ohne Tankerkönig-Schlüssel (Einstellungen → Navigation → Spritkosten) sind keine Preise bekannt, dann zählt nur der Umweg."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your trip computer shows the range. Without a Tankerkönig key (Settings → Navigation → Fuel costs) prices are unknown, so only the detour counts."
+          }
+        }
+      }
+    },
+    "Die Reichweite steht im Bordcomputer. Verglichen wird mit der günstigsten Tankstelle direkt an der Strecke, der Sprit für den Umweg ist abgezogen.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Die Reichweite steht im Bordcomputer. Verglichen wird mit der günstigsten Tankstelle direkt an der Strecke, der Sprit für den Umweg ist abgezogen."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your trip computer shows the range. Prices are compared with the cheapest station right on the route; the fuel for the detour is deducted."
           }
         }
       }
@@ -4897,6 +5857,22 @@
         }
       }
     },
+    "Direkt an der Strecke": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Direkt an der Strecke"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Right on the route"
+          }
+        }
+      }
+    },
     "Display bleibt an": {
       "localizations": {
         "de": {
@@ -4941,6 +5917,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Thu"
+          }
+        }
+      }
+    },
+    "Dort noch etwa %lld km Reichweite": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dort noch etwa %lld km Reichweite"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "About %lld km of range left there"
           }
         }
       }
@@ -5137,6 +6129,22 @@
         }
       }
     },
+    "Dörfer & Ortsteile": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dörfer & Ortsteile"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Villages & districts"
+          }
+        }
+      }
+    },
     "Eigene Farbe": {
       "localizations": {
         "de": {
@@ -5281,6 +6289,38 @@
         }
       }
     },
+    "Eine Fahrt bis zum Ziel": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eine Fahrt bis zum Ziel"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "One trip to its destination"
+          }
+        }
+      }
+    },
+    "Eine Fahrt zwischen Mitternacht und 4 Uhr": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eine Fahrt zwischen Mitternacht und 4 Uhr"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A trip between midnight and 4 am"
+          }
+        }
+      }
+    },
     "Eine Mitteilung erinnert dich, wenn der Parkschein abläuft.": {
       "localizations": {
         "de": {
@@ -5297,6 +6337,54 @@
         }
       }
     },
+    "Einige Autobahnabschnitte kosten Maut.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Einige Autobahnabschnitte kosten Maut."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Some motorway sections charge tolls."
+          }
+        }
+      }
+    },
+    "Einige Autobahnen kosten Maut.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Einige Autobahnen kosten Maut."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Some motorways charge tolls."
+          }
+        }
+      }
+    },
+    "Einige Städte haben Umweltzonen mit Anmeldung.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Einige Städte haben Umweltzonen mit Anmeldung."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Some cities have low-emission zones that require registration."
+          }
+        }
+      }
+    },
     "Einkaufszentrum": {
       "localizations": {
         "de": {
@@ -5309,6 +6397,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Shopping mall"
+          }
+        }
+      }
+    },
+    "Einmal um die Erde": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Einmal um die Erde"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Around the world"
           }
         }
       }
@@ -5421,6 +6525,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Electronics"
+          }
+        }
+      }
+    },
+    "Empfohlen": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Empfohlen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Recommended"
           }
         }
       }
@@ -5569,6 +6689,22 @@
         }
       }
     },
+    "Erste Fahrt": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Erste Fahrt"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "First trip"
+          }
+        }
+      }
+    },
     "Erweitert": {
       "localizations": {
         "de": {
@@ -5581,6 +6717,38 @@
           "stringUnit": {
             "state": "translated",
             "value": "Enhanced"
+          }
+        }
+      }
+    },
+    "Erzählt unterwegs Geschichten zu Orten, an denen du vorbeifährst. Navi-Ansagen gehen vor, danach geht die Geschichte weiter. Selten: frühestens alle 12 Minuten, normal: alle 4 Minuten, oft: gleich die nächste. Braucht Internet und eingeschaltete Ansagen. Die Lage der Orte fragt LumoGo mit deinem auf etwa 1 km gerundeten Standort bei OpenStreetMap (Overpass) ab, die Texte kommen von Wikipedia.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Erzählt unterwegs Geschichten zu Orten, an denen du vorbeifährst. Navi-Ansagen gehen vor, danach geht die Geschichte weiter. Selten: frühestens alle 12 Minuten, normal: alle 4 Minuten, oft: gleich die nächste. Braucht Internet und eingeschaltete Ansagen. Die Lage der Orte fragt LumoGo mit deinem auf etwa 1 km gerundeten Standort bei OpenStreetMap (Overpass) ab, die Texte kommen von Wikipedia."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tells stories about places you drive past. Navigation prompts take priority, then the story continues. Rarely: every 12 minutes at most, normal: every 4 minutes, often: straight to the next one. Needs internet and voice prompts turned on. LumoGo looks up places at OpenStreetMap (Overpass) using your location rounded to about 1 km; the texts come from Wikipedia."
+          }
+        }
+      }
+    },
+    "Es gilt null Promille.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Es gilt null Promille."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zero alcohol limit for drivers."
           }
         }
       }
@@ -5885,6 +7053,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Color"
+          }
+        }
+      }
+    },
+    "Farbe %lld": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Farbe %lld"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Colour %lld"
           }
         }
       }
@@ -6225,6 +7409,22 @@
         }
       }
     },
+    "Flüsse": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Flüsse"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rivers"
+          }
+        }
+      }
+    },
     "Fortschrittsbalken der Strecke": {
       "localizations": {
         "de": {
@@ -6353,6 +7553,22 @@
         }
       }
     },
+    "Frühaufsteher": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Frühaufsteher"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Early bird"
+          }
+        }
+      }
+    },
     "Funktioniert ohne Einrichtung, auch in der Kurzbefehle-App. Widget: Homescreen lange drücken → „+“ → LumoGo (auch für den Sperrbildschirm). „Nach Hause“ braucht ein gespeichertes Zuhause in den Favoriten.": {
       "localizations": {
         "de": {
@@ -6461,6 +7677,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Leave now for %@ at %@. Tap to start navigation."
+          }
+        }
+      }
+    },
+    "Für Pkw gibt es keine allgemeine Maut.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Für Pkw gibt es keine allgemeine Maut."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "There is no general toll for cars."
           }
         }
       }
@@ -7009,6 +8241,102 @@
         }
       }
     },
+    "Geschichte": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Geschichte"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Story"
+          }
+        }
+      }
+    },
+    "Geschichte beenden": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Geschichte beenden"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stop story"
+          }
+        }
+      }
+    },
+    "Geschichte erzählen": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Geschichte erzählen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tell a story"
+          }
+        }
+      }
+    },
+    "Geschichte wird geladen …": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Geschichte wird geladen …"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Loading story …"
+          }
+        }
+      }
+    },
+    "Geschichten": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Geschichten"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stories"
+          }
+        }
+      }
+    },
+    "Geschichtensammler": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Geschichtensammler"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Story collector"
+          }
+        }
+      }
+    },
     "Geschlossen": {
       "localizations": {
         "de": {
@@ -7117,6 +8445,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Mirrored"
+          }
+        }
+      }
+    },
+    "Gesucht wird ab 30 Minuten vor der gewünschten Zeit, auf der Autobahn nur in deiner Fahrtrichtung. Das Angebot kommt aus OpenStreetMap und ist nicht überall vollständig.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gesucht wird ab 30 Minuten vor der gewünschten Zeit, auf der Autobahn nur in deiner Fahrtrichtung. Das Angebot kommt aus OpenStreetMap und ist nicht überall vollständig."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The search starts 30 minutes before the desired time, on motorways only in your direction. Facilities come from OpenStreetMap and are not complete everywhere."
           }
         }
       }
@@ -7346,6 +8690,70 @@
         }
       }
     },
+    "Grenzen": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Grenzen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Borders"
+          }
+        }
+      }
+    },
+    "Grenzen ansagen": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Grenzen ansagen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Announce borders"
+          }
+        }
+      }
+    },
+    "Grenzen, Planer & Andenken": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Grenzen, Planer & Andenken"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Borders, planners & souvenirs"
+          }
+        }
+      }
+    },
+    "Grenzgänger": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Grenzgänger"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Border crosser"
+          }
+        }
+      }
+    },
     "Grobe Übersicht, sehr klein — beim Hineinzoomen wird die Karte unscharf.": {
       "localizations": {
         "de": {
@@ -7358,6 +8766,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Rough overview, very small — the map gets blurry when zooming in."
+          }
+        }
+      }
+    },
+    "Großbritannien": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Großbritannien"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Great Britain"
           }
         }
       }
@@ -7406,6 +8830,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Based on the trip log on this iPhone. The image shows the names of your most frequent destination and your longest trip."
+          }
+        }
+      }
+    },
+    "Grundlage ist dein Fahrtenbuch. Bundesländer, Länder und Pausen zählen ab Version 0.20.0. Verdiente Abzeichen bleiben, auch wenn du Fahrten löschst.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Grundlage ist dein Fahrtenbuch. Bundesländer, Länder und Pausen zählen ab Version 0.20.0. Verdiente Abzeichen bleiben, auch wenn du Fahrten löschst."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Based on your trip log. States, countries and breaks count from version 0.20.0. Earned badges stay even if you delete trips."
           }
         }
       }
@@ -7522,6 +8962,22 @@
         }
       }
     },
+    "Halbzeit! Die Hälfte ist geschafft, noch %@.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Halbzeit! Die Hälfte ist geschafft, noch %@."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Halfway there! %@ to go."
+          }
+        }
+      }
+    },
     "Haltepunkt": {
       "localizations": {
         "de": {
@@ -7534,6 +8990,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Train stop"
+          }
+        }
+      }
+    },
+    "Hamburg": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hamburg"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hamburg"
           }
         }
       }
@@ -7698,6 +9170,22 @@
         }
       }
     },
+    "Hessen": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hessen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hesse"
+          }
+        }
+      }
+    },
     "Hier": {
       "localizations": {
         "de": {
@@ -7730,6 +9218,22 @@
         }
       }
     },
+    "Hier gibt es gerade keine neue Geschichte.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hier gibt es gerade keine neue Geschichte."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "There is no new story here right now."
+          }
+        }
+      }
+    },
     "Hier ist kein Ort mit Namen eingetragen.": {
       "localizations": {
         "de": {
@@ -7742,6 +9246,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "There is no named place here."
+          }
+        }
+      }
+    },
+    "Hier ist nichts eingetragen.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hier ist nichts eingetragen."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nothing is mapped here."
           }
         }
       }
@@ -8290,6 +9810,38 @@
         }
       }
     },
+    "Innerorts %@, außerorts %@, Autobahn %@.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Innerorts %@, außerorts %@, Autobahn %@."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "In towns %@, outside towns %@, motorway %@."
+          }
+        }
+      }
+    },
+    "Innerorts %@, außerorts %@.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Innerorts %@, außerorts %@."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "In towns %@, outside towns %@."
+          }
+        }
+      }
+    },
     "Ja": {
       "localizations": {
         "de": {
@@ -8430,6 +9982,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Show calendar appointments"
+          }
+        }
+      }
+    },
+    "Kanäle": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kanäle"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Canals"
           }
         }
       }
@@ -8754,6 +10322,22 @@
         }
       }
     },
+    "Kein Rastplatz gefunden.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kein Rastplatz gefunden."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No rest area found."
+          }
+        }
+      }
+    },
     "Kein Tempolimit": {
       "localizations": {
         "de": {
@@ -8978,6 +10562,22 @@
         }
       }
     },
+    "Keine Tankstelle im Suchbereich gefunden. Größerer Suchbereich: Einstellungen → Navigation.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Keine Tankstelle im Suchbereich gefunden. Größerer Suchbereich: Einstellungen → Navigation."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No petrol station found in the search area. Larger search area: Settings → Navigation."
+          }
+        }
+      }
+    },
     "Keine Termine mit Ort in den nächsten 48 Stunden.": {
       "localizations": {
         "de": {
@@ -9090,6 +10690,22 @@
         }
       }
     },
+    "Kilometerfresser": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kilometerfresser"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mile eater"
+          }
+        }
+      }
+    },
     "Kinder": {
       "localizations": {
         "de": {
@@ -9102,6 +10718,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Children"
+          }
+        }
+      }
+    },
+    "Kinder-Ansicht": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kinder-Ansicht"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kids' view"
           }
         }
       }
@@ -9166,6 +10798,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Church"
+          }
+        }
+      }
+    },
+    "Kirchen & Klöster": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kirchen & Klöster"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Churches & monasteries"
           }
         }
       }
@@ -9474,6 +11122,22 @@
         }
       }
     },
+    "Kurz": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kurz"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Short"
+          }
+        }
+      }
+    },
     "Kurze Ansagen": {
       "localizations": {
         "de": {
@@ -9554,6 +11218,22 @@
         }
       }
     },
+    "Laden fehlgeschlagen. Internetverbindung prüfen.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Laden fehlgeschlagen. Internetverbindung prüfen."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Loading failed. Check your internet connection."
+          }
+        }
+      }
+    },
     "Ladesäule": {
       "localizations": {
         "de": {
@@ -9586,6 +11266,22 @@
         }
       }
     },
+    "Landeshauptstadt: %@": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Landeshauptstadt: %@"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "State capital: %@"
+          }
+        }
+      }
+    },
     "Landstraße": {
       "localizations": {
         "de": {
@@ -9602,6 +11298,22 @@
         }
       }
     },
+    "Lange Fahrt": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lange Fahrt"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Long trip"
+          }
+        }
+      }
+    },
     "Lange auf die Karte drücken, um den Favoriten zu setzen": {
       "localizations": {
         "de": {
@@ -9614,6 +11326,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Long-press the map to set the favorite"
+          }
+        }
+      }
+    },
+    "Langstrecke": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Langstrecke"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Long distance"
           }
         }
       }
@@ -9678,6 +11406,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Learning: if you drive from roughly the same start to the same destination at least twice in the same way (and more often than any other way), LumoGo suggests that route first – even if the calculation thinks another one is better. Routes are only learned on arrival, by car and for a single destination without stops; everything stays on the device. Shorter route: with alternative routes, pick the shortest one if it takes at most about 12 % longer."
+          }
+        }
+      }
+    },
+    "Licht auch am Tag einschalten.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Licht auch am Tag einschalten."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Use headlights during the day too."
           }
         }
       }
@@ -9858,6 +11602,22 @@
         }
       }
     },
+    "London und andere Städte verlangen eine City-Maut.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "London und andere Städte verlangen eine City-Maut."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "London and other cities charge for entering the centre."
+          }
+        }
+      }
+    },
     "Los geht's.": {
       "localizations": {
         "de": {
@@ -9906,6 +11666,22 @@
         }
       }
     },
+    "LumoGo erzählt unterwegs Geschichten zu Dörfern, Flüssen, Kanälen, Burgen und mehr. Jede kommt nur einmal, auf bekannten Strecken bleibt es also ruhig.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "LumoGo erzählt unterwegs Geschichten zu Dörfern, Flüssen, Kanälen, Burgen und mehr. Jede kommt nur einmal, auf bekannten Strecken bleibt es also ruhig."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "LumoGo tells stories about villages, rivers, canals, castles and more along the way. Each one is told only once, so familiar routes stay quiet."
+          }
+        }
+      }
+    },
     "LumoGo ist ein privates Hobbyprojekt von Jannes Lars Horst – kostenlos, ohne Werbung und ohne Konto. Im Mittelpunkt steht eine Navi-App, die Spaß macht und einfach funktioniert.": {
       "localizations": {
         "de": {
@@ -9934,6 +11710,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "LumoGo is not ready right now."
+          }
+        }
+      }
+    },
+    "LumoGo merkt sich auf diesem iPhone, wozu es schon etwas erzählt hat. Kommst du wieder vorbei, bleibt es still. Ein Fluss zählt überall als derselbe.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "LumoGo merkt sich auf diesem iPhone, wozu es schon etwas erzählt hat. Kommst du wieder vorbei, bleibt es still. Ein Fluss zählt überall als derselbe."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "LumoGo remembers on this iPhone what it has already told you about. When you pass again, it stays quiet. A river counts as the same one everywhere."
           }
         }
       }
@@ -10002,6 +11794,22 @@
         }
       }
     },
+    "Länderhopper": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Länderhopper"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "State hopper"
+          }
+        }
+      }
+    },
     "Länge": {
       "localizations": {
         "de": {
@@ -10034,6 +11842,22 @@
         }
       }
     },
+    "Läuft gerade": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Läuft gerade"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Now playing"
+          }
+        }
+      }
+    },
     "Löschen": {
       "localizations": {
         "de": {
@@ -10046,6 +11870,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Delete"
+          }
+        }
+      }
+    },
+    "Manche Städte verlangen eine Umweltplakette.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Manche Städte verlangen eine Umweltplakette."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Some cities require an emissions sticker."
           }
         }
       }
@@ -10146,6 +11986,22 @@
         }
       }
     },
+    "Maut in Stockholm und Göteborg und auf einzelnen Brücken.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Maut in Stockholm und Göteborg und auf einzelnen Brücken."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tolls in Stockholm and Gothenburg and on some bridges."
+          }
+        }
+      }
+    },
     "Maut ist auf dieser Strecke nicht vermeidbar.": {
       "localizations": {
         "de": {
@@ -10178,6 +12034,22 @@
         }
       }
     },
+    "Maut nur auf der Storebælt- und der Øresundbrücke.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Maut nur auf der Storebælt- und der Øresundbrücke."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tolls only on the Storebælt and Øresund bridges."
+          }
+        }
+      }
+    },
     "Max. Zoom: %lld": {
       "localizations": {
         "de": {
@@ -10190,6 +12062,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Max. zoom: %lld"
+          }
+        }
+      }
+    },
+    "Mecklenburg-Vorpommern": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mecklenburg-Vorpommern"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mecklenburg-Western Pomerania"
           }
         }
       }
@@ -10254,6 +12142,38 @@
           "stringUnit": {
             "state": "translated",
             "value": "Avoid: %@"
+          }
+        }
+      }
+    },
+    "Meilensteine ansagen": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Meilensteine ansagen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Announce milestones"
+          }
+        }
+      }
+    },
+    "Meilensteine: „Halbzeit!“ und „Noch 100, 50, 10 Kilometer“ auf Fahrten ab 100 km. Kinder-Ansicht: eine Figur wandert zum Ziel und beantwortet „Wann sind wir da?“.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Meilensteine: „Halbzeit!“ und „Noch 100, 50, 10 Kilometer“ auf Fahrten ab 100 km. Kinder-Ansicht: eine Figur wandert zum Ziel und beantwortet „Wann sind wir da?“."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Milestones: “Halfway there!” and “100, 50, 10 kilometres to go” on trips of 100 km or more. Kids' view: a character walks to the destination and answers “Are we there yet?”."
           }
         }
       }
@@ -10643,6 +12563,22 @@
         }
       }
     },
+    "Mittel": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mittel"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Medium"
+          }
+        }
+      }
+    },
     "Mo": {
       "localizations": {
         "de": {
@@ -10703,6 +12639,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Mosque"
+          }
+        }
+      }
+    },
+    "Museen": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Museen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Museums"
           }
         }
       }
@@ -10943,6 +12895,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "After the set driving time you get an announcement with the next rest option on the motorway (if known). If the car stands for more than 15 minutes, the count starts over."
+          }
+        }
+      }
+    },
+    "Nachteule": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nachteule"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Night owl"
           }
         }
       }
@@ -11363,6 +13331,38 @@
         }
       }
     },
+    "Neues Abzeichen: %@!": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Neues Abzeichen: %@!"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "New badge: %@!"
+          }
+        }
+      }
+    },
+    "Neues Bundesland": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Neues Bundesland"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "New German state"
+          }
+        }
+      }
+    },
     "Neues Design (Beta)": {
       "localizations": {
         "de": {
@@ -11423,6 +13423,38 @@
           "stringUnit": {
             "state": "translated",
             "value": "New area"
+          }
+        }
+      }
+    },
+    "Neues Land": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Neues Land"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "New country"
+          }
+        }
+      }
+    },
+    "Neugierig": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Neugierig"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Curious"
           }
         }
       }
@@ -11524,6 +13556,22 @@
         }
       }
     },
+    "Niedersachsen": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Niedersachsen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lower Saxony"
+          }
+        }
+      }
+    },
     "Nieselregen": {
       "localizations": {
         "de": {
@@ -11536,6 +13584,70 @@
           "stringUnit": {
             "state": "translated",
             "value": "Drizzle"
+          }
+        }
+      }
+    },
+    "Noch %@. Das ist so lang wie %lld Trickfilm-Folgen.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Noch %@. Das ist so lang wie %lld Trickfilm-Folgen."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ to go. That is as long as %lld cartoon episodes."
+          }
+        }
+      }
+    },
+    "Noch %@. Das ist so lang wie eine Trickfilm-Folge.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Noch %@. Das ist so lang wie eine Trickfilm-Folge."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ to go. That is as long as one cartoon episode."
+          }
+        }
+      }
+    },
+    "Noch %@. Das schaffen wir ganz schnell!": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Noch %@. Das schaffen wir ganz schnell!"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ to go. We'll be there in no time!"
+          }
+        }
+      }
+    },
+    "Noch %lld Kilometer bis zum Ziel.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Noch %lld Kilometer bis zum Ziel."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld kilometres to your destination."
           }
         }
       }
@@ -11600,6 +13712,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "No favorites saved yet."
+          }
+        }
+      }
+    },
+    "Noch keine Geschichten gehört.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Noch keine Geschichten gehört."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No stories heard yet."
           }
         }
       }
@@ -11728,6 +13856,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "North up"
+          }
+        }
+      }
+    },
+    "Nordrhein-Westfalen": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nordrhein-Westfalen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "North Rhine-Westphalia"
           }
         }
       }
@@ -12208,6 +14352,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Offline search for “%@”: %@ places and addresses saved."
+          }
+        }
+      }
+    },
+    "Oft": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Oft"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Often"
           }
         }
       }
@@ -12852,6 +15012,38 @@
         }
       }
     },
+    "Pause %lld nach etwa %@": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pause %lld nach etwa %@"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Break %lld after about %@"
+          }
+        }
+      }
+    },
+    "Pause alle": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pause alle"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Break every"
+          }
+        }
+      }
+    },
     "Pause empfehlen nach": {
       "localizations": {
         "de": {
@@ -12868,6 +15060,22 @@
         }
       }
     },
+    "Pause gemacht": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pause gemacht"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "break"
+          }
+        }
+      }
+    },
     "Pausen": {
       "localizations": {
         "de": {
@@ -12880,6 +15088,70 @@
           "stringUnit": {
             "state": "translated",
             "value": "Breaks"
+          }
+        }
+      }
+    },
+    "Pausen planen": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pausen planen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Plan breaks"
+          }
+        }
+      }
+    },
+    "Pausen übernehmen": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pausen übernehmen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Add breaks"
+          }
+        }
+      }
+    },
+    "Pausenplaner": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pausenplaner"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Break planner"
+          }
+        }
+      }
+    },
+    "Pausenprofi": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pausenprofi"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Break pro"
           }
         }
       }
@@ -12976,6 +15248,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Pink"
+          }
+        }
+      }
+    },
+    "Planer": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Planer"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Planners"
           }
         }
       }
@@ -13092,6 +15380,22 @@
         }
       }
     },
+    "Preis unbekannt": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Preis unbekannt"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Price unknown"
+          }
+        }
+      }
+    },
     "Preise: Tankerkönig (MTS-K)": {
       "localizations": {
         "de": {
@@ -13184,6 +15488,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Buffer"
+          }
+        }
+      }
+    },
+    "Quelle: Wikipedia, CC BY-SA 4.0, gekürzt": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Quelle: Wikipedia, CC BY-SA 4.0, gekürzt"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Source: Wikipedia, CC BY-SA 4.0, abridged"
           }
         }
       }
@@ -13312,6 +15632,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Rest area"
+          }
+        }
+      }
+    },
+    "Rastplätze werden gesucht …": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rastplätze werden gesucht …"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Searching for rest areas …"
           }
         }
       }
@@ -13556,6 +15892,38 @@
         }
       }
     },
+    "Reicht bis zum Ziel, dort bleiben etwa %lld km übrig.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reicht bis zum Ziel, dort bleiben etwa %lld km übrig."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Enough to reach your destination, with about %lld km left."
+          }
+        }
+      }
+    },
+    "Reichweite jetzt": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reichweite jetzt"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Current range"
+          }
+        }
+      }
+    },
     "Reihenfolge optimieren": {
       "localizations": {
         "de": {
@@ -13588,6 +15956,134 @@
         }
       }
     },
+    "Reise-Abzeichen": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reise-Abzeichen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Travel badges"
+          }
+        }
+      }
+    },
+    "Reise-Fortschritt": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reise-Fortschritt"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Trip progress"
+          }
+        }
+      }
+    },
+    "Reise-Poster": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reise-Poster"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Trip poster"
+          }
+        }
+      }
+    },
+    "Reise-Poster ansehen": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reise-Poster ansehen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "View trip poster"
+          }
+        }
+      }
+    },
+    "Reiseführer": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reiseführer"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Travel guide"
+          }
+        }
+      }
+    },
+    "Reiseführer und Planer": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reiseführer und Planer"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Travel guide and planners"
+          }
+        }
+      }
+    },
+    "Reiseführer: Texte aus Wikipedia (CC BY-SA 4.0, gekürzt), Zuordnung über Wikidata (CC0)": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reiseführer: Texte aus Wikipedia (CC BY-SA 4.0, gekürzt), Zuordnung über Wikidata (CC0)"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Travel guide: texts from Wikipedia (CC BY-SA 4.0, abridged), matched via Wikidata (CC0)"
+          }
+        }
+      }
+    },
+    "Reserve: %lld km": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reserve: %lld km"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reserve: %lld km"
+          }
+        }
+      }
+    },
     "Restaurant": {
       "localizations": {
         "de": {
@@ -13600,6 +16096,38 @@
           "stringUnit": {
             "state": "translated",
             "value": "Restaurant"
+          }
+        }
+      }
+    },
+    "Rheinland-Pfalz": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rheinland-Pfalz"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rhineland-Palatinate"
+          }
+        }
+      }
+    },
+    "Richtgeschwindigkeit 130": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Richtgeschwindigkeit 130"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "recommended speed 130"
           }
         }
       }
@@ -14084,6 +16612,54 @@
         }
       }
     },
+    "Saarland": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Saarland"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Saarland"
+          }
+        }
+      }
+    },
+    "Sachsen": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sachsen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Saxony"
+          }
+        }
+      }
+    },
+    "Sachsen-Anhalt": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sachsen-Anhalt"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Saxony-Anhalt"
+          }
+        }
+      }
+    },
     "Sagt Ankunftszeit und Reststrecke der laufenden Navigation.": {
       "localizations": {
         "de": {
@@ -14176,6 +16752,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Announce sharp bends"
+          }
+        }
+      }
+    },
+    "Schleswig-Holstein": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Schleswig-Holstein"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Schleswig-Holstein"
           }
         }
       }
@@ -14308,6 +16900,38 @@
         }
       }
     },
+    "Schon Gehörtes weglassen": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Schon Gehörtes weglassen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Skip stories already heard"
+          }
+        }
+      }
+    },
+    "Schon gehört": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Schon gehört"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Already heard"
+          }
+        }
+      }
+    },
     "Schrift auf Knöpfen": {
       "localizations": {
         "de": {
@@ -14404,6 +17028,22 @@
         }
       }
     },
+    "Seen & Talsperren": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Seen & Talsperren"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lakes & reservoirs"
+          }
+        }
+      }
+    },
     "Sehenswürdigkeit": {
       "localizations": {
         "de": {
@@ -14416,6 +17056,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Attraction"
+          }
+        }
+      }
+    },
+    "Sehenswürdigkeiten": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sehenswürdigkeiten"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sights"
           }
         }
       }
@@ -14480,6 +17136,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Very large pack — the free tile server may get stuck. For whole states, better choose max. zoom 14."
+          }
+        }
+      }
+    },
+    "Selten": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Selten"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rarely"
           }
         }
       }
@@ -14688,6 +17360,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Fuel type"
+          }
+        }
+      }
+    },
+    "Spart %@ trotz Umweg": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Spart %@ trotz Umweg"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Saves %@ despite the detour"
           }
         }
       }
@@ -15188,6 +17876,22 @@
         }
       }
     },
+    "Stammfahrer": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stammfahrer"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Regular driver"
+          }
+        }
+      }
+    },
     "Stand %@ · Daten: Autobahn GmbH des Bundes. Antippen zeigt die ganze Meldung.": {
       "localizations": {
         "de": {
@@ -15344,6 +18048,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Start or destination is not near a road available offline."
+          }
+        }
+      }
+    },
+    "Start zwischen 4 und 6 Uhr": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Start zwischen 4 und 6 Uhr"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Start between 4 and 6 am"
           }
         }
       }
@@ -15796,6 +18516,22 @@
         }
       }
     },
+    "Städte": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Städte"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Towns & cities"
+          }
+        }
+      }
+    },
     "Suchdaten aktualisieren": {
       "localizations": {
         "de": {
@@ -16212,6 +18948,38 @@
         }
       }
     },
+    "Tankmenge: %lld Liter": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tankmenge: %lld Liter"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fill-up: %lld litres"
+          }
+        }
+      }
+    },
+    "Tankplaner": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tankplaner"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fuel planner"
+          }
+        }
+      }
+    },
     "Tankstelle": {
       "localizations": {
         "de": {
@@ -16244,6 +19012,22 @@
         }
       }
     },
+    "Tankstellen auf der Route werden gesucht …": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tankstellen auf der Route werden gesucht …"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Searching for petrol stations on the route …"
+          }
+        }
+      }
+    },
     "Tankstellen in der Nähe": {
       "localizations": {
         "de": {
@@ -16256,6 +19040,38 @@
           "stringUnit": {
             "state": "translated",
             "value": "Fuel stations nearby"
+          }
+        }
+      }
+    },
+    "Tankstopp suchen": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tankstopp suchen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Find fuel stop"
+          }
+        }
+      }
+    },
+    "Tausender": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tausender"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Thousander"
           }
         }
       }
@@ -16532,6 +19348,22 @@
         }
       }
     },
+    "Texte: Wikipedia (CC BY-SA 4.0), gekürzt und für die Stimme angepasst · Artikelzuordnung: Wikidata (CC0) · Orte: © OpenStreetMap-Mitwirkende": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Texte: Wikipedia (CC BY-SA 4.0), gekürzt und für die Stimme angepasst · Artikelzuordnung: Wikidata (CC0) · Orte: © OpenStreetMap-Mitwirkende"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Texts: Wikipedia (CC BY-SA 4.0), abridged and adapted for speech · Article matching: Wikidata (CC0) · Places: © OpenStreetMap contributors"
+          }
+        }
+      }
+    },
     "Theater": {
       "localizations": {
         "de": {
@@ -16544,6 +19376,38 @@
           "stringUnit": {
             "state": "translated",
             "value": "Theatre"
+          }
+        }
+      }
+    },
+    "Themen": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Themen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Topics"
+          }
+        }
+      }
+    },
+    "Thüringen": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Thüringen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Thuringia"
           }
         }
       }
@@ -16672,6 +19536,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Tap for details"
+          }
+        }
+      }
+    },
+    "Titel": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Titel"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Title"
           }
         }
       }
@@ -16916,6 +19796,22 @@
         }
       }
     },
+    "Umgebung wird geladen …": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Umgebung wird geladen …"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Loading surroundings …"
+          }
+        }
+      }
+    },
     "Umkreis": {
       "localizations": {
         "de": {
@@ -16944,6 +19840,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Nearby search failed."
+          }
+        }
+      }
+    },
+    "Umweg lohnt sich nicht": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Umweg lohnt sich nicht"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Detour not worth it"
           }
         }
       }
@@ -17236,6 +20148,22 @@
         }
       }
     },
+    "Verkehrsregeln im Ausland": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Verkehrsregeln im Ausland"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Traffic rules abroad"
+          }
+        }
+      }
+    },
     "Version %@": {
       "localizations": {
         "de": {
@@ -17296,6 +20224,38 @@
           "stringUnit": {
             "state": "translated",
             "value": "Much better voices are free: iPhone Settings → Accessibility → Spoken Content → Voices → English → download e.g. “Ava (Premium)” or “Zoe (Premium)”. They then appear here."
+          }
+        }
+      }
+    },
+    "Viele Altstädte sind für fremde Autos gesperrt.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Viele Altstädte sind für fremde Autos gesperrt."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Many old towns are closed to visitors' cars."
+          }
+        }
+      }
+    },
+    "Viele Straßen kosten Maut, sie wird automatisch erfasst.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Viele Straßen kosten Maut, sie wird automatisch erfasst."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Many roads charge tolls, recorded automatically."
           }
         }
       }
@@ -17460,6 +20420,22 @@
         }
       }
     },
+    "Vorlesen": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vorlesen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Read aloud"
+          }
+        }
+      }
+    },
     "Vorschau": {
       "localizations": {
         "de": {
@@ -17508,6 +20484,22 @@
         }
       }
     },
+    "Wann da?": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wann da?"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "There yet?"
+          }
+        }
+      }
+    },
     "Wann komme ich an?": {
       "localizations": {
         "de": {
@@ -17520,6 +20512,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "When will I arrive?"
+          }
+        }
+      }
+    },
+    "Wann sind wir da?": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wann sind wir da?"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Are we there yet?"
           }
         }
       }
@@ -17572,6 +20580,22 @@
         }
       }
     },
+    "Was soll es dort geben?": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Was soll es dort geben?"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "What should be available there?"
+          }
+        }
+      }
+    },
     "Was stimmt hier nicht?": {
       "localizations": {
         "de": {
@@ -17584,6 +20608,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "What's wrong here?"
+          }
+        }
+      }
+    },
+    "Weiter erzählen": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Weiter erzählen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Continue telling"
           }
         }
       }
@@ -17648,6 +20688,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "White"
+          }
+        }
+      }
+    },
+    "Weltenbummler": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Weltenbummler"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Globetrotter"
           }
         }
       }
@@ -17876,6 +20932,22 @@
         }
       }
     },
+    "Wie oft": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wie oft"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "How often"
+          }
+        }
+      }
+    },
     "Wiederhergestellt": {
       "localizations": {
         "de": {
@@ -17904,6 +20976,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Animal crossing"
+          }
+        }
+      }
+    },
+    "Wir sind gleich da!": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wir sind gleich da!"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "We're almost there!"
           }
         }
       }
@@ -18660,6 +21748,22 @@
         }
       }
     },
+    "gefahren": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "gefahren"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "driven"
+          }
+        }
+      }
+    },
     "gerade eben": {
       "localizations": {
         "de": {
@@ -19045,6 +22149,22 @@
         }
       }
     },
+    "tagsüber 100": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "tagsüber 100"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "100 during the day"
+          }
+        }
+      }
+    },
     "um %@": {
       "localizations": {
         "de": {
@@ -19393,6 +22513,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Avg. per trip"
+          }
+        }
+      }
+    },
+    "Über 4 Stunden mit mindestens 2 Pausen": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Über 4 Stunden mit mindestens 2 Pausen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Over 4 hours with at least 2 breaks"
           }
         }
       }
