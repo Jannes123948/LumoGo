@@ -261,6 +261,8 @@ final class AppSettings: ObservableObject {
     @Published var plateGame: Bool { didSet { defaults.set(plateGame, forKey: "plate_game") } }
     @Published var plateForeign: Bool { didSet { defaults.set(plateForeign, forKey: "plate_foreign") } }
     @Published var plateVoice: Bool { didSet { defaults.set(plateVoice, forKey: "plate_voice") } }
+    /** Eigene Stimme fürs Kennzeichen-Spiel; leer = dieselbe wie bei den Navi-Ansagen. */
+    @Published var plateVoiceIdentifier: String { didSet { defaults.set(plateVoiceIdentifier, forKey: "plate_voice_identifier") } }
     /** Fahrstil-Auswertung je Fahrt, auf der Karte der Fahrt, als Wochenübersicht. */
     @Published var drivingStyle: Bool { didSet { defaults.set(drivingStyle, forKey: "driving_style") } }
     @Published var drivingStyleMap: Bool { didSet { defaults.set(drivingStyleMap, forKey: "driving_style_map") } }
@@ -613,6 +615,7 @@ final class AppSettings: ObservableObject {
         plateGame = defaults.object(forKey: "plate_game") as? Bool ?? true
         plateForeign = defaults.object(forKey: "plate_foreign") as? Bool ?? true
         plateVoice = defaults.object(forKey: "plate_voice") as? Bool ?? true
+        plateVoiceIdentifier = defaults.string(forKey: "plate_voice_identifier") ?? ""
         drivingStyle = defaults.object(forKey: "driving_style") as? Bool ?? true
         drivingStyleMap = defaults.object(forKey: "driving_style_map") as? Bool ?? true
         drivingStyleWeeks = defaults.object(forKey: "driving_style_weeks") as? Bool ?? true
@@ -855,6 +858,7 @@ final class AppSettings: ObservableObject {
         plateGame = true
         plateForeign = true
         plateVoice = true
+        plateVoiceIdentifier = ""
         drivingStyle = true
         drivingStyleMap = true
         drivingStyleWeeks = true

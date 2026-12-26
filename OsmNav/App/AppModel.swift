@@ -2405,8 +2405,8 @@ final class AppModel: ObservableObject {
 
     // MARK: - Sprachausgabe
 
-    /** [clips] = dieselbe Ansage aus aufgenommenen Bausteinen (eigene Stimme); fehlt einer, spricht die normale Stimme. */
-    private func say(_ text: String, interrupt: Bool = false, force: Bool = false, clips: [String]? = nil) {
+    /** [voice] = andere Stimme als die der Navi-Ansagen. [clips] = dieselbe Ansage aus aufgenommenen Bausteinen (eigene Stimme); fehlt einer, spricht die normale Stimme. */
+    private func say(_ text: String, interrupt: Bool = false, force: Bool = false, voice: String = "", clips: [String]? = nil) {
         guard settings.voiceEnabled || force else { return }
         if demoDrive != nil, !settings.demoDriveVoice, !force { return }
         if settings.customVoice, let clips, let urls = CustomVoiceStore.urls(clips) {
@@ -2416,7 +2416,7 @@ final class AppModel: ObservableObject {
         }
         speech.speak(
             SpeechService.polished(text),
-            voiceIdentifier: settings.voiceIdentifier.isEmpty ? nil : settings.voiceIdentifier,
+            voiceIdentifier: [voice, settings.voiceIdentifier].first { !$0.isEmpty },
             rate: settings.speechRate,
             volume: settings.speechVolume * (force ? 1 : speedVolumeFactor),
             duckOthers: settings.duckMusic,
@@ -3532,7 +3532,12 @@ final class AppModel: ObservableObject {
     /** Vorlesen, woher das Kennzeichen kommt. */
     func speakPlate(_ text: String) {
         guard settings.plateVoice else { return }
-        say(text, force: true)
+        say(text, force: true, voice: settings.plateVoiceIdentifier)
+    }
+
+    /** Hörprobe der Stimme im Kennzeichen-Spiel. */
+    func previewPlateVoice() {
+        say("München, \(Region(id: "DE-BY").name)", interrupt: true, force: true, voice: settings.plateVoiceIdentifier)
     }
 }
 

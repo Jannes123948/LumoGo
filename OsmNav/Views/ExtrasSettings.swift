@@ -94,6 +94,12 @@ struct PlateGameSettingsSection: View {
             if settings.plateGame {
                 SettingToggle("Ausländische Kennzeichen", symbol: "globe.europe.africa.fill", color: .green, isOn: $settings.plateForeign)
                 SettingToggle("Kennzeichen vorlesen", symbol: "speaker.wave.2.fill", color: .orange, isOn: $settings.plateVoice)
+                if settings.plateVoice {
+                    HStack(spacing: 12) {
+                        SettingsIcon(symbol: "person.wave.2.fill", color: .pink)
+                        PlateVoicePicker()
+                    }
+                }
                 NavigationLink { PlateGameView() } label: { Text("Sammlung öffnen") }
             }
         } header: {
