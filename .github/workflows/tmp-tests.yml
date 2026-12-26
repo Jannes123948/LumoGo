@@ -4,7 +4,7 @@ on:
     branches: [release-0.21.0]
 jobs:
   test:
-    runs-on: macos-15
+    runs-on: macos-15-intel
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
