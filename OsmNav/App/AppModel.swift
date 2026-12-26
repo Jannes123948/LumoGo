@@ -1813,7 +1813,7 @@ final class AppModel: ObservableObject {
 
     /** Während der Navigation alle 5 Minuten neu laden (Staus ändern sich schnell). */
     private func refreshTrafficIfDue() {
-        guard navigationActive, settings.trafficAnyEnabled, let route = lastRoute,
+        guard navigationActive, settings.trafficAnyEnabled || settings.rescueLane, let route = lastRoute,
               Date().timeIntervalSince(trafficLoadStartedAt) > 5 * 60 else { return }
         loadTraffic(route, force: true)
     }

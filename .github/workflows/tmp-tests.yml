@@ -14,5 +14,5 @@ jobs:
           for f in HTTP NetworkPolicy OverpassClient TankerkoenigClient WeatherWarnings; do FILES="$FILES OsmNav/Network/$f.swift"; done
           for f in AlongRoute MotorwayInfo RouteProgressTracker SpeedLimits Hazards InstructionFormatter EnglishInstructions DemoDrive RescueLane; do FILES="$FILES OsmNav/Routing/$f.swift"; done
           for f in GeoUtils FormatUtils Localize OpeningHours; do FILES="$FILES OsmNav/Util/$f.swift"; done
-          swiftc -swift-version 5 -o t Tests-tmp/main.swift $FILES 2>&1 | grep -E "error" | sort -u | head -60
+          swiftc -swift-version 5 -enable-bare-slash-regex -o t Tests-tmp/main.swift $FILES 2>&1 | grep -E "error" | sort -u | head -60
           ./t
