@@ -45,13 +45,20 @@ func run(_ speeds: [Double], course: (Int) -> Double = { _ in 90 }) -> DrivingSt
     for (i, v) in speeds.enumerated() { m.add(speed: v, course: course(i), accuracy: 5, time: 1000 + Double(i)) }
     return m
 }
-let calm = run((0..<200).map { min(Double($0) * 1.2, 25) } + (0..<20).map { 25 - Double($0) * 1.2 })
+let up: [Double] = (0..<200).map { min(Double($0) * 1.2, 25.0) }
+let down: [Double] = (0..<20).map { 25.0 - Double($0) * 1.2 }
+let calm = run(up + down)
 check(calm.events.isEmpty, "ruhig: keine Ereignisse \(calm.events)")
-let hard = run(Array(repeating: 25.0, count: 60) + [20, 14, 8, 2, 0, 0, 0])
+let cruising = [Double](repeating: 25, count: 60), stopping: [Double] = [20, 14, 8, 2, 0, 0, 0]
+let hard = run(cruising + stopping)
 check(hard.events.map(\.kind) == [.brake] && hard.events[0].value > 4.5, "Vollbremsung einmal \(hard.events)")
 let start = run([0, 0, 3, 6.5, 10, 13, 15, 15, 15])
 check(start.events.map(\.kind) == [.accelerate], "Kavalierstart \(start.events)")
-let bend = run(Array(repeating: 15.0, count: 30)) { $0 < 10 ? 350 : ($0 < 16 ? (350 + Double($0 - 9) * 18).truncatingRemainder(dividingBy: 360) : 98) }
+let bend = run(Array(repeating: 15.0, count: 30)) { i in
+    if i < 10 { return 350.0 }
+    let turned = 350.0 + Double(min(i, 15) - 9) * 18.0
+    return turned.truncatingRemainder(dividingBy: 360)
+}
 check(bend.events.map(\.kind) == [.corner], "schnelle Kurve über Nord \(bend.events)")
 var noisy = DrivingStyleMonitor(); for i in 0..<50 { noisy.add(speed: i % 2 == 0 ? 30 : 0, course: nil, accuracy: 60, time: Double(i)) }
 check(noisy.events.isEmpty && noisy.result == nil, "ungenaues GPS zählt nicht")
@@ -61,7 +68,13 @@ check(DrivingStyle.weeks([(t0, calm.result!), (t0.addingTimeInterval(-14 * 86400
 
 // Probefahrt: 1 km nach Osten, rechts ab, 500 m nach Süden
 let a = LatLon(51.0, 13.0), dLon = 1000 / (111_195 * cos(51.0 * .pi / 180)), b = LatLon(51.0, 13.0 + dLon), c = LatLon(51.0 - 500 / 111_195, 13.0 + dLon)
-func line(_ p: LatLon, _ q: LatLon, _ n: Int) -> [LatLon] { (0..<n).map { i in LatLon(p.latitude + (q.latitude - p.latitude) * Double(i) / Double(n), p.longitude + (q.longitude - p.longitude) * Double(i) / Double(n)) } }
+func line(_ p: LatLon, _ q: LatLon, _ n: Int) -> [LatLon] {
+    (0..<n).map { i -> LatLon in
+        let f = Double(i) / Double(n)
+        let lat = p.latitude + (q.latitude - p.latitude) * f, lon = p.longitude + (q.longitude - p.longitude) * f
+        return LatLon(lat, lon)
+    }
+}
 let steps = [OsrmStep(maneuver: OsrmManeuver(type: "depart", modifier: nil, exit: nil, location: a), name: "A-Straße", distance: 1000, duration: 72, destinations: nil, exits: nil, lanes: nil),
              OsrmStep(maneuver: OsrmManeuver(type: "turn", modifier: "right", exit: nil, location: b), name: "B-Straße", distance: 500, duration: 45, destinations: nil, exits: nil, lanes: nil),
              OsrmStep(maneuver: OsrmManeuver(type: "arrive", modifier: nil, exit: nil, location: c), name: "", distance: 0, duration: 0, destinations: nil, exits: nil, lanes: nil)]
@@ -113,7 +126,11 @@ let hole = WeatherWarning.Area(rings: [mid.rings[0], [LatLon(50.95, 9.95), LatLo
 check(!hole.contains(LatLon(51.0, 10.0)) && hole.contains(LatLon(50.92, 10.0)), "Loch in der Fläche")
 check(match([warn("a", .ice, 0, 3, [mid], alt: 1000)]).first?.onlyHighGround == true, "nur Höhenlagen")
 let clock = Date()
-_ = WeatherWarningMatcher.match(warnings, line: (0..<8000).map { LatLon(47.6 + Double($0) * 0.0009, 10 + sin(Double($0) / 300) * 0.4) }, duration: 30000, departure: warnings[0].onset)
+let snake = (0..<8000).map { i -> LatLon in
+    let lat = 47.6 + Double(i) * 0.0009, lon = 10.0 + sin(Double(i) / 300) * 0.4
+    return LatLon(lat, lon)
+}
+_ = WeatherWarningMatcher.match(warnings, line: snake, duration: 30000, departure: warnings[0].onset)
 check(Date().timeIntervalSince(clock) < 8, "lange Route in \(Date().timeIntervalSince(clock)) s (ohne Optimierung)")
 
 // Literpreis
