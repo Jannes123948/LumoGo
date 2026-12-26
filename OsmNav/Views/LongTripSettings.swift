@@ -88,6 +88,7 @@ struct LongTripSettingsPage: View {
             } footer: {
                 Text("Abzeichen und Poster findest du im Fahrtenbuch, das Poster nach Fahrten ab 20 km auch gleich bei der Ankunft.")
             }
+            PlateGameSettingsSection()
         }
         .navigationTitle("Lange Fahrt")
     }

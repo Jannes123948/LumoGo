@@ -101,7 +101,7 @@ struct SettingsView: View {
                             .foregroundStyle(.red)
                     }
                 } footer: {
-                    Text("Favoriten, Suchverlauf, Fahrtenbuch und Offline-Karten bleiben erhalten.\n\nKartendaten © OpenStreetMap-Mitwirkende (ODbL) · Kacheln: OpenFreeMap © OpenMapTiles · Routing: OSRM · Meiden: © openrouteservice.org by HeiGIT, Valhalla (FOSSGIS) · Suche: Photon, Nominatim, Overpass · Höhen: Open-Elevation · Wetter: Weather data by Open-Meteo.com (CC BY 4.0) · Regenradar: Deutscher Wetterdienst (CC BY 4.0) · Spritpreise: Tankerkönig / MTS-K (CC BY 4.0) · Verkehr: Autobahn GmbH des Bundes")
+                    Text("Favoriten, Suchverlauf, Fahrtenbuch und Offline-Karten bleiben erhalten.\n\nKartendaten © OpenStreetMap-Mitwirkende (ODbL) · Kacheln: OpenFreeMap © OpenMapTiles · Routing: OSRM · Meiden: © openrouteservice.org by HeiGIT, Valhalla (FOSSGIS) · Suche: Photon, Nominatim, Overpass · Höhen: Open-Elevation · Wetter: Weather data by Open-Meteo.com (CC BY 4.0) · Regenradar und Unwetterwarnungen: Deutscher Wetterdienst (CC BY 4.0) · Kennzeichen: Wikipedia (CC BY-SA 4.0) · Spritpreise: Tankerkönig / MTS-K (CC BY 4.0) · Verkehr: Autobahn GmbH des Bundes")
                 }
             }
             .navigationTitle("Einstellungen")
@@ -863,6 +863,10 @@ private struct NavigationSettingsPage: View {
                     SettingsRow(title: "Spritkosten", symbol: "eurosign.circle.fill", color: .green,
                                 value: settings.fuelCostEnabled ? String(localized: "An") : String(localized: "Aus"))
                 }
+                NavigationLink { DemoSettingsPage() } label: {
+                    SettingsRow(title: "Probefahrt", symbol: "play.rectangle.fill", color: .purple,
+                                value: settings.demoDrive ? String(localized: "An") : String(localized: "Aus"))
+                }
             } header: {
                 Text("Planung")
             }
@@ -1074,6 +1078,12 @@ private struct AvoidSettingsPage: View {
 
 private struct FuelCostSettingsPage: View {
     @EnvironmentObject private var settings: AppSettings
+    @EnvironmentObject private var model: AppModel
+
+    /** Ändert sich Schlüssel, Sorte oder Art, wird der Preis neu geholt. */
+    private var priceSignature: [String] {
+        [settings.tankerkoenigKey, settings.fuelType.rawValue, "\(settings.fuelPriceNearest)", "\(settings.fuelCostEnabled)"]
+    }
 
     var body: some View {
         Form {
@@ -1084,19 +1094,40 @@ private struct FuelCostSettingsPage: View {
                         SettingsRow(title: "Verbrauch", symbol: "drop.fill", color: .orange,
                                     value: String(localized: "\(FormatUtils.decimal(settings.fuelConsumption, digits: 1)) l/100 km"))
                     }
-                    Stepper(value: $settings.fuelPriceManual, in: 0.5...4, step: 0.05) {
-                        SettingsRow(title: "Literpreis", symbol: "fuelpump.fill", color: .blue,
-                                    value: FormatUtils.decimal(settings.fuelPriceManual, digits: 2) + " €")
+                    if model.usesTankerkoenig {
+                        SettingToggle("Preis der nächsten Tankstelle", symbol: "mappin.and.ellipse", color: .red, isOn: $settings.fuelPriceNearest)
+                        tankerkoenigPrice
+                    } else {
+                        Stepper(value: $settings.fuelPriceManual, in: 0.5...4, step: 0.05) {
+                            SettingsRow(title: "Literpreis", symbol: "fuelpump.fill", color: .blue,
+                                        value: FormatUtils.decimal(settings.fuelPriceManual, digits: 2) + " €")
+                        }
                     }
                 }
             } header: {
                 Text("Spritkosten")
             } footer: {
-                Text("Geschätzte Kosten je Route (Profil Auto) und im Fahrtenbuch: Strecke × Verbrauch × Literpreis. Mit Tankerkönig-Schlüssel (unten bei „Spritpreise“) wird der aktuelle Durchschnittspreis der Tankstellen in der Nähe genommen, sonst der eigene Literpreis.")
+                Text("Geschätzte Kosten je Route (Profil Auto) und im Fahrtenbuch: Strecke × Verbrauch × Literpreis. Der Literpreis kommt von Tankerkönig: von der nächsten offenen Tankstelle oder, ausgeschaltet, als Durchschnitt in der Nähe. Dafür brauchst du unten bei „Spritpreise“ den kostenlosen Schlüssel; nur ohne Schlüssel gilt der selbst eingestellte Preis. Ohne Netz zählt der zuletzt geladene.")
             }
             FuelPriceSection()
         }
         .navigationTitle("Spritkosten")
+        .task(id: priceSignature) {
+            // Kurz warten, damit beim Eintippen des Schlüssels nicht jeder Buchstabe fragt.
+            try? await Task.sleep(nanoseconds: 800_000_000)
+            if !Task.isCancelled { model.updateFuelPrice() }
+        }
+    }
+
+    private var tankerkoenigPrice: some View {
+        VStack(alignment: .leading, spacing: 2) {
+            if let price = model.fuelPrice, price.fuel == settings.fuelType {
+                SettingsRow(title: "Literpreis", symbol: "fuelpump.fill", color: .blue, value: FormatUtils.decimal(price.price, digits: 3) + " €")
+                Text(verbatim: "\(price.sourceText) · \(Fmt.smart(price.date))").font(.caption).foregroundStyle(.secondary)
+            } else {
+                SettingsRow(title: "Literpreis", symbol: "fuelpump.fill", color: .blue, value: L("wird geladen …"))
+            }
+        }
     }
 }
 
@@ -1211,6 +1242,13 @@ private struct NavWarningsSettingsPage: View {
                 Text("Sonne")
             } footer: {
                 Text("Steht die Sonne tief (unter 15°) in Fahrtrichtung, erscheint ein Hinweis, und eine Ansage warnt (höchstens alle 20 Minuten). Berechnet aus Uhrzeit, Ort und Routenverlauf, geht auch offline; meldet das Routen-Wetter bedeckten Himmel oder Regen, kommt keine Warnung.")
+            }
+            RescueLaneSettingsSection()
+            Section {
+                NavigationLink { WeatherWarningSettingsPage() } label: {
+                    SettingsRow(title: "Unwetter", symbol: "cloud.bolt.rain.fill", color: .indigo,
+                                value: settings.weatherWarnings ? String(localized: "An") : String(localized: "Aus"))
+                }
             }
         }
         .navigationTitle("Warnungen")
@@ -1390,6 +1428,7 @@ private struct ParkingTripsSettingsPage: View {
             } footer: {
                 Text("Speichert bei Ankunft die gefahrene Strecke mit Ø- und Höchstgeschwindigkeit — im Fahrtenbuch mit Karte und als GPX-Datei teilbar.")
             }
+            DrivingStyleSettingsSection()
         }
         .navigationTitle("Parken & Fahrtenbuch")
     }
@@ -1792,7 +1831,7 @@ private struct BackupSettingsPage: View {
             } header: {
                 Text("Sichern & wiederherstellen")
             } footer: {
-                Text("Eine Datei mit Favoriten, gespeicherten Routen, Fahrtenbuch (ohne aufgezeichnete Strecken), eigenen Markierungen und dem Parkplatz — z. B. in „Dateien“, per AirDrop oder Mail an dich selbst. Beim Wiederherstellen wird zusammengeführt: Vorhandenes bleibt, Fehlendes kommt dazu. GPX-Touren und Einstellungen sind nicht enthalten.")
+                Text("Eine Datei mit Favoriten, gespeicherten Routen, Fahrtenbuch (ohne aufgezeichnete Strecken), eigenen Markierungen, gesammelten Kennzeichen und dem Parkplatz — z. B. in „Dateien“, per AirDrop oder Mail an dich selbst. Beim Wiederherstellen wird zusammengeführt: Vorhandenes bleibt, Fehlendes kommt dazu. GPX-Touren und Einstellungen sind nicht enthalten.")
             }
         }
         .navigationTitle("Datensicherung")

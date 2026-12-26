@@ -104,6 +104,10 @@ struct RoutePanel: View {
                 RouteTrafficRow(traffic: traffic) { model.openTraffic() }
             }
 
+            if settings.weatherWarningsPanel, let warnings = model.weatherOnRoute, warnings.routeId == model.lastRoute?.id {
+                RouteWarningsRow(items: warnings.items) { model.openWeatherWarnings() }
+            }
+
             if model.lastRoute != nil {
                 HStack(spacing: 8) {
                     Button {

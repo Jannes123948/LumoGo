@@ -240,6 +240,39 @@ final class AppSettings: ObservableObject {
     /** Jahresrückblick im Fahrtenbuch. */
     @Published var yearReview: Bool { didSet { defaults.set(yearReview, forKey: "year_review") } }
 
+    // 0.21.0: Probefahrt, Rettungsgasse, Unwetter, Kennzeichen-Spiel, Fahrstil
+    /** Spritkosten: Tankerkönig-Preis der nächsten offenen Tankstelle (aus = Durchschnitt im Umkreis). */
+    @Published var fuelPriceNearest: Bool { didSet { defaults.set(fuelPriceNearest, forKey: "fuel_price_nearest") } }
+    /** Probefahrt: Route zu Hause abspielen, mit Ansagen. */
+    @Published var demoDrive: Bool { didSet { defaults.set(demoDrive, forKey: "demo_drive") } }
+    @Published var demoDriveVoice: Bool { didSet { defaults.set(demoDriveVoice, forKey: "demo_drive_voice") } }
+    /** Rettungsgasse: Erinnerung vor gemeldetem Stau, mit Ansage, auch bei zähem Verkehr ohne Meldung. */
+    @Published var rescueLane: Bool { didSet { defaults.set(rescueLane, forKey: "rescue_lane") } }
+    @Published var rescueLaneVoice: Bool { didSet { defaults.set(rescueLaneVoice, forKey: "rescue_lane_voice") } }
+    @Published var rescueLaneSlow: Bool { didSet { defaults.set(rescueLaneSlow, forKey: "rescue_lane_slow") } }
+    /** Unwetterwarnungen des DWD auf der Route: Ansage, Hinweis in der Navigation, Zeile vor dem Start. */
+    @Published var weatherWarnings: Bool { didSet { defaults.set(weatherWarnings, forKey: "weather_warnings") } }
+    @Published var weatherWarningsVoice: Bool { didSet { defaults.set(weatherWarningsVoice, forKey: "weather_warnings_voice") } }
+    @Published var weatherWarningsBanner: Bool { didSet { defaults.set(weatherWarningsBanner, forKey: "weather_warnings_banner") } }
+    @Published var weatherWarningsPanel: Bool { didSet { defaults.set(weatherWarningsPanel, forKey: "weather_warnings_panel") } }
+    /** Ab dieser Stufe (1–4); Glätte, Schnee und Nebel zählen immer. */
+    @Published var weatherWarningLevel: Int { didSet { defaults.set(weatherWarningLevel, forKey: "weather_warning_level") } }
+    /** Kennzeichen-Spiel, mit ausländischen Kennzeichen, mit Vorlesen. */
+    @Published var plateGame: Bool { didSet { defaults.set(plateGame, forKey: "plate_game") } }
+    @Published var plateForeign: Bool { didSet { defaults.set(plateForeign, forKey: "plate_foreign") } }
+    @Published var plateVoice: Bool { didSet { defaults.set(plateVoice, forKey: "plate_voice") } }
+    /** Fahrstil-Auswertung je Fahrt, auf der Karte der Fahrt, als Wochenübersicht. */
+    @Published var drivingStyle: Bool { didSet { defaults.set(drivingStyle, forKey: "driving_style") } }
+    @Published var drivingStyleMap: Bool { didSet { defaults.set(drivingStyleMap, forKey: "driving_style_map") } }
+    @Published var drivingStyleWeeks: Bool { didSet { defaults.set(drivingStyleWeeks, forKey: "driving_style_weeks") } }
+    /** Ausgeschaltete Arten (`WeatherWarningKind`). */
+    @Published var weatherWarningsDisabled: [String] { didSet { defaults.set(weatherWarningsDisabled, forKey: "weather_warnings_disabled") } }
+
+    func weatherWarningEnabled(_ kind: WeatherWarningKind) -> Bool { !weatherWarningsDisabled.contains(kind.rawValue) }
+    func setWeatherWarning(_ kind: WeatherWarningKind, _ on: Bool) {
+        weatherWarningsDisabled = weatherWarningsDisabled.filter { $0 != kind.rawValue } + (on ? [] : [kind.rawValue])
+    }
+
     // Lange Fahrt (0.20.0)
     /** Reiseführer: Geschichten zu Orten unterwegs (lädt Umgebung und Texte aus dem Internet). */
     @Published var travelGuide: Bool { didSet { defaults.set(travelGuide, forKey: "travel_guide") } }
@@ -566,6 +599,24 @@ final class AppSettings: ObservableObject {
         placeListsEnabled = defaults.object(forKey: "place_lists") as? Bool ?? true
         tripSpeedChart = defaults.object(forKey: "trip_speed_chart") as? Bool ?? true
         yearReview = defaults.object(forKey: "year_review") as? Bool ?? true
+        fuelPriceNearest = defaults.object(forKey: "fuel_price_nearest") as? Bool ?? true
+        demoDrive = defaults.object(forKey: "demo_drive") as? Bool ?? true
+        demoDriveVoice = defaults.object(forKey: "demo_drive_voice") as? Bool ?? true
+        rescueLane = defaults.object(forKey: "rescue_lane") as? Bool ?? true
+        rescueLaneVoice = defaults.object(forKey: "rescue_lane_voice") as? Bool ?? true
+        rescueLaneSlow = defaults.object(forKey: "rescue_lane_slow") as? Bool ?? true
+        weatherWarnings = defaults.object(forKey: "weather_warnings") as? Bool ?? true
+        weatherWarningsVoice = defaults.object(forKey: "weather_warnings_voice") as? Bool ?? true
+        weatherWarningsBanner = defaults.object(forKey: "weather_warnings_banner") as? Bool ?? true
+        weatherWarningsPanel = defaults.object(forKey: "weather_warnings_panel") as? Bool ?? true
+        weatherWarningLevel = defaults.object(forKey: "weather_warning_level") as? Int ?? 2
+        plateGame = defaults.object(forKey: "plate_game") as? Bool ?? true
+        plateForeign = defaults.object(forKey: "plate_foreign") as? Bool ?? true
+        plateVoice = defaults.object(forKey: "plate_voice") as? Bool ?? true
+        drivingStyle = defaults.object(forKey: "driving_style") as? Bool ?? true
+        drivingStyleMap = defaults.object(forKey: "driving_style_map") as? Bool ?? true
+        drivingStyleWeeks = defaults.object(forKey: "driving_style_weeks") as? Bool ?? true
+        weatherWarningsDisabled = defaults.stringArray(forKey: "weather_warnings_disabled") ?? []
         travelGuide = defaults.object(forKey: "travel_guide") as? Bool ?? false
         guideSkipHeard = defaults.object(forKey: "guide_skip_heard") as? Bool ?? true
         guideFreeDrive = defaults.object(forKey: "guide_free_drive") as? Bool ?? true
@@ -790,6 +841,24 @@ final class AppSettings: ObservableObject {
         placeListsEnabled = true
         tripSpeedChart = true
         yearReview = true
+        fuelPriceNearest = true
+        demoDrive = true
+        demoDriveVoice = true
+        rescueLane = true
+        rescueLaneVoice = true
+        rescueLaneSlow = true
+        weatherWarnings = true
+        weatherWarningsVoice = true
+        weatherWarningsBanner = true
+        weatherWarningsPanel = true
+        weatherWarningLevel = 2
+        plateGame = true
+        plateForeign = true
+        plateVoice = true
+        drivingStyle = true
+        drivingStyleMap = true
+        drivingStyleWeeks = true
+        weatherWarningsDisabled = []
         travelGuide = false
         guideSkipHeard = true
         guideFreeDrive = true

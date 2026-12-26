@@ -1,7 +1,7 @@
 import SwiftUI
 
 enum ActiveSheet: String, Identifiable {
-    case settings, favorites, nearby, trips, offline, alongRoute, weather, parking, arrivalPlanner, markers, music, traffic, osm, guide, kids, fuelPlan, breakPlan
+    case settings, favorites, nearby, trips, offline, alongRoute, weather, parking, arrivalPlanner, markers, music, traffic, osm, guide, kids, fuelPlan, breakPlan, warnings, plates
     var id: String { rawValue }
 }
 
@@ -133,6 +133,7 @@ struct ContentView: View {
                     navColumn(NavHudView(), width: width)
                 }
                 if model.navigationActive {
+                    navColumn(DriveExtrasBanners(), width: width)
                     topWidgets(width: width)
                     if let hazard = model.hazardAhead {
                         HazardPill(hazard: hazard)
@@ -411,6 +412,8 @@ struct ContentView: View {
             case .kids: KidsSheet()
             case .fuelPlan: FuelPlanSheet()
             case .breakPlan: BreakPlanSheet()
+            case .warnings: WeatherWarningsSheet()
+            case .plates: PlateGameSheet()
             }
         }
         .sheet(item: $posterTrip) { trip in
