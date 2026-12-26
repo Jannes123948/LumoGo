@@ -12,7 +12,7 @@ jobs:
           X=$(ls -d /Applications/Xcode_26*.app | sort -V | tail -1); sudo xcode-select -s "$X"
           FILES="OsmNav/Model/Models.swift OsmNav/Model/Regions.swift OsmNav/Model/JourneyMath.swift OsmNav/Model/Plates.swift OsmNav/Model/DrivingStyle.swift Shared/AppLanguage.swift Shared/NavWidgetState.swift"
           for f in HTTP NetworkPolicy OverpassClient TankerkoenigClient WeatherWarnings; do FILES="$FILES OsmNav/Network/$f.swift"; done
-          for f in AlongRoute MotorwayInfo RouteProgressTracker SpeedLimits Hazards InstructionFormatter EnglishInstructions DemoDrive RescueLane; do FILES="$FILES OsmNav/Routing/$f.swift"; done
+          for f in AlongRoute MotorwayInfo RoutingHelpers RouteProgressTracker SpeedLimits Hazards InstructionFormatter EnglishInstructions DemoDrive RescueLane; do FILES="$FILES OsmNav/Routing/$f.swift"; done
           for f in GeoUtils FormatUtils Localize OpeningHours; do FILES="$FILES OsmNav/Util/$f.swift"; done
           swiftc -swift-version 5 -enable-bare-slash-regex -o t Tests-tmp/main.swift $FILES 2>&1 | grep -E "error" | sort -u | head -60
           ./t
