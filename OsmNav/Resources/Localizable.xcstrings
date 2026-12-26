@@ -24213,22 +24213,6 @@
         }
       }
     },
-    "Leeren": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Leeren"
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Clear"
-          }
-        }
-      }
-    },
     "Nochmal gesehen": {
       "localizations": {
         "de": {
@@ -24389,22 +24373,6 @@
         }
       }
     },
-    "Dein Stand": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Dein Stand"
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Your progress"
-          }
-        }
-      }
-    },
     "%lld× gesehen, zuerst %@": {
       "localizations": {
         "de": {
@@ -24417,22 +24385,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Seen %lld times, first %@"
-          }
-        }
-      }
-    },
-    "Gesammelt": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Gesammelt"
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Collected"
           }
         }
       }
