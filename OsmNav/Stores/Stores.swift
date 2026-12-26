@@ -132,6 +132,75 @@ enum PlaceListStore {
     static func remove(id: String) { DefaultsCodable.save(key, list().filter { $0.id != id }) }
 }
 
+/** Vom Reiseführer schon erzählte Orte — werden beim nächsten Vorbeifahren weggelassen. */
+struct HeardStory: Codable, Identifiable, Hashable {
+    let id: String
+    let name: String
+    let category: String
+    let date: Date
+    let lat: Double
+    let lon: Double
+    var url: String?
+}
+
+enum GuideHistory {
+    static let key = "osmnav_guide_heard"
+    private static let maxEntries = 3000
+    /** Im Speicher, weil der Reiseführer bei jedem GPS-Fix nachsieht. */
+    private static var cache: [HeardStory]?
+
+    static func list() -> [HeardStory] {
+        if let cache { return cache }
+        let stored: [HeardStory] = DefaultsCodable.load(key)
+        let sorted = stored.sorted { $0.date > $1.date }
+        cache = sorted
+        ids = Set(sorted.map(\.id))
+        return sorted
+    }
+
+    private static var ids = Set<String>()
+    static func contains(_ id: String) -> Bool {
+        _ = list()
+        return ids.contains(id)
+    }
+
+    static func add(_ story: HeardStory) { save([story] + list().filter { $0.id != story.id }) }
+    static func remove(id: String) { save(list().filter { $0.id != id }) }
+    static func clear() { save([]) }
+    /** Nach dem Wiederherstellen einer Sicherung neu lesen. */
+    static func reload() { cache = nil }
+
+    private static func save(_ stories: [HeardStory]) {
+        let kept = Array(stories.prefix(maxEntries))
+        cache = kept
+        ids = Set(kept.map(\.id))
+        DefaultsCodable.save(key, kept)
+    }
+}
+
+/** Verdiente Reise-Abzeichen mit Datum; bleiben auch, wenn das Fahrtenbuch gelöscht wird. */
+enum BadgeStore {
+    private struct Earned: Codable { let id: String; let date: Date }
+    private static let key = "osmnav_badges"
+
+    static func earned() -> [String: Date] {
+        let list: [Earned] = DefaultsCodable.load(key)
+        return Dictionary(list.map { ($0.id, $0.date) }, uniquingKeysWith: { a, _ in a })
+    }
+
+    static func stats() -> BadgeStats { BadgeStats(trips: TripHistoryStore.list(), stories: GuideHistory.list().count) }
+
+    /** Prüft alle Abzeichen und speichert neue; gibt die neuen zurück. */
+    @discardableResult
+    static func evaluate() -> [Badge] {
+        let known = earned(), stats = stats()
+        let new = Badge.all.filter { known[$0.id] == nil && $0.progress(stats) >= 1 }
+        guard !new.isEmpty else { return [] }
+        DefaultsCodable.save(key, known.map { Earned(id: $0.key, date: $0.value) } + new.map { Earned(id: $0.id, date: Date()) })
+        return new
+    }
+}
+
 /** Ein Halt einer gespeicherten Route. */
 struct SavedStop: Codable, Hashable {
     let label: String

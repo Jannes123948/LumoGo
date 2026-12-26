@@ -119,6 +119,7 @@ struct RoutePanel: View {
                         } label: {
                             Label("Route speichern", systemImage: "bookmark")
                         }
+                        PlannerMenuItems()
                         if settings.arrivalPlanner {
                             Button { model.openArrivalPlanner() } label: {
                                 Label("Ankommen um …", systemImage: "alarm")

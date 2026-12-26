@@ -54,6 +54,7 @@ struct MoreMapMenu: View {
                 Button { open(.favorites) } label: { Label("Favoriten & Routen", systemImage: "star.fill") }
                 Button { open(.nearby) } label: { Label("In der Nähe", systemImage: "location.magnifyingglass") }
                 Button { open(.markers) } label: { Label("Markierungen", systemImage: "mappin.and.ellipse") }
+                Button { open(.guide) } label: { Label("Reiseführer", systemImage: "headphones") }
                 if settings.parkingMemory, model.parkedCar != nil {
                     Button { open(.parking) } label: { Label("Mein Auto", systemImage: "car.fill") }
                 }
@@ -288,6 +289,7 @@ struct CompactRoutePanel: View {
             }
             Menu {
                 Button { model.openAlongRoute() } label: { Label("Auf der Route suchen", systemImage: "magnifyingglass") }
+                PlannerMenuItems()
                 if settings.routePreviewEnabled {
                     Button { model.showInstructions = true } label: { Label("Anweisungen anzeigen", systemImage: "list.number") }
                     if model.elevationProfile != nil {
@@ -406,6 +408,18 @@ struct NavActionsPanel: View {
                    symbol: settings.voiceEnabled ? "speaker.slash.fill" : "speaker.wave.2.fill", tint: .purple) { settings.voiceEnabled.toggle() },
             Action(id: "hud", title: L("Head-up"), symbol: "rectangle.on.rectangle", tint: .green) { onHeadUp() },
         ]
+        if settings.travelGuide {
+            list.append(Action(id: "story", title: L("Geschichte"), symbol: "headphones", tint: .orange) { model.tellSomething() })
+        }
+        if settings.kidsView {
+            list.append(Action(id: "kids", title: L("Wann da?"), symbol: "face.smiling", tint: .yellow) { model.requestedSheet = .some(.kids) })
+        }
+        if settings.fuelPlanner, settings.routingProfile == .car {
+            list.append(Action(id: "fuel", title: L("Tankplaner"), symbol: "fuelpump.fill", tint: .blue) { model.requestedSheet = .some(.fuelPlan) })
+        }
+        if settings.breakPlanner, model.activeTour == nil {
+            list.append(Action(id: "breaks", title: L("Pausenplaner"), symbol: "cup.and.saucer.fill", tint: .brown) { model.requestedSheet = .some(.breakPlan) })
+        }
         if settings.musicButton {
             list.append(Action(id: "music", title: L("Musik"), symbol: "music.note", tint: .pink) { miniPlayerShown.toggle() })
         }

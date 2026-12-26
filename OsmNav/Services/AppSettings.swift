@@ -239,6 +239,48 @@ final class AppSettings: ObservableObject {
     @Published var tripSpeedChart: Bool { didSet { defaults.set(tripSpeedChart, forKey: "trip_speed_chart") } }
     /** Jahresrückblick im Fahrtenbuch. */
     @Published var yearReview: Bool { didSet { defaults.set(yearReview, forKey: "year_review") } }
+
+    // Lange Fahrt (0.20.0)
+    /** Reiseführer: Geschichten zu Orten unterwegs (lädt Umgebung und Texte aus dem Internet). */
+    @Published var travelGuide: Bool { didSet { defaults.set(travelGuide, forKey: "travel_guide") } }
+    /** Schon erzählte Orte weglassen. */
+    @Published var guideSkipHeard: Bool { didSet { defaults.set(guideSkipHeard, forKey: "guide_skip_heard") } }
+    /** Reiseführer auch ohne Navigation. */
+    @Published var guideFreeDrive: Bool { didSet { defaults.set(guideFreeDrive, forKey: "guide_free_drive") } }
+    /** Begrüßung an der Landesgrenze, am Bundesland, mit Regeln, mit Ansage. */
+    @Published var borderCountries: Bool { didSet { defaults.set(borderCountries, forKey: "border_countries") } }
+    @Published var borderStates: Bool { didSet { defaults.set(borderStates, forKey: "border_states") } }
+    @Published var borderRules: Bool { didSet { defaults.set(borderRules, forKey: "border_rules") } }
+    @Published var borderVoice: Bool { didSet { defaults.set(borderVoice, forKey: "border_voice") } }
+    /** Tank- und Pausenplaner im Routen-Menü. */
+    @Published var fuelPlanner: Bool { didSet { defaults.set(fuelPlanner, forKey: "fuel_planner") } }
+    @Published var breakPlanner: Bool { didSet { defaults.set(breakPlanner, forKey: "break_planner") } }
+    /** „Halbzeit!“, „Noch 100 Kilometer“ auf langen Fahrten. */
+    @Published var journeyMilestones: Bool { didSet { defaults.set(journeyMilestones, forKey: "journey_milestones") } }
+    /** Kinder-Ansicht „Wann sind wir da?“ in der Navigation. */
+    @Published var kidsView: Bool { didSet { defaults.set(kidsView, forKey: "kids_view") } }
+    /** Reise-Abzeichen im Fahrtenbuch. */
+    @Published var badges: Bool { didSet { defaults.set(badges, forKey: "journey_badges") } }
+    /** Reise-Poster nach der Ankunft und im Fahrtenbuch. */
+    @Published var tripPoster: Bool { didSet { defaults.set(tripPoster, forKey: "trip_poster") } }
+    /** Tankplaner (km bzw. Liter). */
+    @Published var fuelRangeKm: Double { didSet { defaults.set(fuelRangeKm, forKey: "fuel_range_km") } }
+    @Published var fuelReserveKm: Double { didSet { defaults.set(fuelReserveKm, forKey: "fuel_reserve_km") } }
+    @Published var fuelTankLiters: Double { didSet { defaults.set(fuelTankLiters, forKey: "fuel_tank_liters") } }
+    /** Pausenplaner: Abstand und Wünsche (`RestAmenity`). */
+    @Published var breakPlanMinutes: Int { didSet { defaults.set(breakPlanMinutes, forKey: "break_plan_minutes") } }
+    @Published var breakWishes: [String] { didSet { defaults.set(breakWishes, forKey: "break_wishes") } }
+    /** Figur der Kinder-Ansicht. */
+    @Published var kidsFigure: String { didSet { defaults.set(kidsFigure, forKey: "kids_figure") } }
+    @Published var guideFrequency: GuideFrequency { didSet { defaults.set(guideFrequency.rawValue, forKey: "guide_frequency") } }
+    @Published var guideLength: GuideLength { didSet { defaults.set(guideLength.rawValue, forKey: "guide_length") } }
+    /** Abgeschaltete Themen des Reiseführers (`GuideCategory`). */
+    @Published var guideDisabled: [String] { didSet { defaults.set(guideDisabled, forKey: "guide_disabled") } }
+
+    func guideEnabled(_ category: GuideCategory) -> Bool { !guideDisabled.contains(category.rawValue) }
+    func setGuide(_ category: GuideCategory, _ on: Bool) {
+        guideDisabled = guideDisabled.filter { $0 != category.rawValue } + (on ? [] : [category.rawValue])
+    }
     @Published var widerMotorways: Bool { didSet { defaults.set(widerMotorways, forKey: "wider_motorways") } }
     @Published var poiTapEnabled: Bool { didSet { defaults.set(poiTapEnabled, forKey: "poi_tap") } }
     /** Favoriten mit ihrem Symbol auf der Karte zeigen. */
@@ -524,6 +566,28 @@ final class AppSettings: ObservableObject {
         placeListsEnabled = defaults.object(forKey: "place_lists") as? Bool ?? true
         tripSpeedChart = defaults.object(forKey: "trip_speed_chart") as? Bool ?? true
         yearReview = defaults.object(forKey: "year_review") as? Bool ?? true
+        travelGuide = defaults.object(forKey: "travel_guide") as? Bool ?? false
+        guideSkipHeard = defaults.object(forKey: "guide_skip_heard") as? Bool ?? true
+        guideFreeDrive = defaults.object(forKey: "guide_free_drive") as? Bool ?? true
+        borderCountries = defaults.object(forKey: "border_countries") as? Bool ?? true
+        borderStates = defaults.object(forKey: "border_states") as? Bool ?? true
+        borderRules = defaults.object(forKey: "border_rules") as? Bool ?? true
+        borderVoice = defaults.object(forKey: "border_voice") as? Bool ?? true
+        fuelPlanner = defaults.object(forKey: "fuel_planner") as? Bool ?? true
+        breakPlanner = defaults.object(forKey: "break_planner") as? Bool ?? true
+        journeyMilestones = defaults.object(forKey: "journey_milestones") as? Bool ?? true
+        kidsView = defaults.object(forKey: "kids_view") as? Bool ?? true
+        badges = defaults.object(forKey: "journey_badges") as? Bool ?? true
+        tripPoster = defaults.object(forKey: "trip_poster") as? Bool ?? true
+        fuelRangeKm = defaults.object(forKey: "fuel_range_km") as? Double ?? 400
+        fuelReserveKm = defaults.object(forKey: "fuel_reserve_km") as? Double ?? 50
+        fuelTankLiters = defaults.object(forKey: "fuel_tank_liters") as? Double ?? 45
+        breakPlanMinutes = defaults.object(forKey: "break_plan_minutes") as? Int ?? 120
+        breakWishes = defaults.stringArray(forKey: "break_wishes") ?? ["toilets"]
+        kidsFigure = defaults.string(forKey: "kids_figure") ?? "🦊"
+        guideFrequency = GuideFrequency(rawValue: defaults.string(forKey: "guide_frequency") ?? "") ?? .normal
+        guideLength = GuideLength(rawValue: defaults.string(forKey: "guide_length") ?? "") ?? .medium
+        guideDisabled = defaults.stringArray(forKey: "guide_disabled") ?? []
         widerMotorways = defaults.object(forKey: "wider_motorways") as? Bool ?? true
         poiTapEnabled = defaults.object(forKey: "poi_tap") as? Bool ?? true
         favoritesOnMap = defaults.object(forKey: "favorites_on_map") as? Bool ?? true
@@ -726,6 +790,28 @@ final class AppSettings: ObservableObject {
         placeListsEnabled = true
         tripSpeedChart = true
         yearReview = true
+        travelGuide = false
+        guideSkipHeard = true
+        guideFreeDrive = true
+        borderCountries = true
+        borderStates = true
+        borderRules = true
+        borderVoice = true
+        fuelPlanner = true
+        breakPlanner = true
+        journeyMilestones = true
+        kidsView = true
+        badges = true
+        tripPoster = true
+        fuelRangeKm = 400
+        fuelReserveKm = 50
+        fuelTankLiters = 45
+        breakPlanMinutes = 120
+        breakWishes = ["toilets"]
+        kidsFigure = "🦊"
+        guideFrequency = .normal
+        guideLength = .medium
+        guideDisabled = []
         widerMotorways = true
         poiTapEnabled = true
         favoritesOnMap = true

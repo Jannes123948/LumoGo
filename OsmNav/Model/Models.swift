@@ -102,6 +102,14 @@ struct Trip: Codable, Identifiable, Hashable {
     var hasTrack: Bool? = nil
     /** Geschätzte Spritkosten in Euro (ab 0.0.9, nur mit Profil Auto). */
     var fuelCost: Double? = nil
+    // Ab 0.20.0 (Reise-Abzeichen, Poster):
+    /** Durchfahrene Bundesländer/Länder in Reihenfolge („DE-BY“, „AT“). */
+    var regions: [String]? = nil
+    /** Pausen (Stillstand ab 5 Minuten) und ihre Gesamtdauer in Sekunden. */
+    var breaks: Int? = nil
+    var breakSeconds: Double? = nil
+    /** Gehörte Geschichten des Reiseführers. */
+    var stories: Int? = nil
 }
 
 /** Ein aufgezeichneter Streckenpunkt (kompakt gespeichert). */

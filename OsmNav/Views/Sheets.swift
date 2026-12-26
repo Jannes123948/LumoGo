@@ -269,6 +269,11 @@ struct TripHistoryView: View {
             List {
                 if !trips.isEmpty {
                     TripStatsSection(trips: trips)
+                    if settings.badges {
+                        Section {
+                            NavigationLink { BadgesView() } label: { Label("Reise-Abzeichen", systemImage: "rosette") }
+                        }
+                    }
                     if settings.yearReview {
                         Section {
                             NavigationLink { YearReviewView(trips: trips) } label: { Label("Jahresrückblick", systemImage: "sparkles") }
