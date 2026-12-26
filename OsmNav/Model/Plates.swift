@@ -16,7 +16,17 @@ struct Plate: Equatable {
             .filter { !$0.text.isEmpty }
     }
 
-    var plainOrigin: String { origin.replacingOccurrences(of: "*", with: "") }
+    /** Ohne Hervorhebung, normal geschrieben: „*WO*lf*R*atshausen“ → „Wolfratshausen“. */
+    var plainOrigin: String {
+        var result = ""
+        for part in originParts {
+            for letter in part.text {
+                let insideWord = part.bold && (result.last?.isLetter ?? false)
+                result += insideWord ? letter.lowercased() : String(letter)
+            }
+        }
+        return result
+    }
 }
 
 enum Plates {
