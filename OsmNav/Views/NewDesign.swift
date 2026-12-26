@@ -55,6 +55,9 @@ struct MoreMapMenu: View {
                 Button { open(.nearby) } label: { Label("In der Nähe", systemImage: "location.magnifyingglass") }
                 Button { open(.markers) } label: { Label("Markierungen", systemImage: "mappin.and.ellipse") }
                 Button { open(.guide) } label: { Label("Reiseführer", systemImage: "headphones") }
+                if settings.plateGame {
+                    Button { open(.plates) } label: { Label("Kennzeichen-Spiel", systemImage: "rectangle.and.text.magnifyingglass") }
+                }
                 if settings.parkingMemory, model.parkedCar != nil {
                     Button { open(.parking) } label: { Label("Mein Auto", systemImage: "car.fill") }
                 }
@@ -247,6 +250,13 @@ struct CompactRoutePanel: View {
                     Button { model.openTraffic() } label: { trafficChip(traffic) }
                         .buttonStyle(.plain)
                 }
+                if settings.weatherWarningsPanel, let warnings = model.weatherOnRoute, warnings.routeId == model.lastRoute?.id,
+                   let worst = warnings.items.max(by: { $0.warning.level < $1.warning.level }) {
+                    Button { model.openWeatherWarnings() } label: {
+                        InfoChip(symbol: worst.warning.kind.symbol, text: worst.warning.title, tint: worst.warning.level >= 3 ? .red : .orange)
+                    }
+                    .buttonStyle(.plain)
+                }
                 if let tour = model.activeTour {
                     InfoChip(symbol: "point.topleft.down.curvedto.point.bottomright.up", text: tour.name)
                 }
@@ -414,6 +424,11 @@ struct NavActionsPanel: View {
         if settings.kidsView {
             list.append(Action(id: "kids", title: L("Wann da?"), symbol: "face.smiling", tint: .yellow) { model.requestedSheet = .some(.kids) })
         }
+        if settings.plateGame {
+            list.append(Action(id: "plates", title: L("Kennzeichen"), symbol: "rectangle.and.text.magnifyingglass", tint: .indigo) {
+                model.requestedSheet = .some(.plates)
+            })
+        }
         if settings.fuelPlanner, settings.routingProfile == .car {
             list.append(Action(id: "fuel", title: L("Tankplaner"), symbol: "fuelpump.fill", tint: .blue) { model.requestedSheet = .some(.fuelPlan) })
         }
@@ -452,8 +467,11 @@ struct NavActionsPanel: View {
 
     private var content: some View {
         VStack(alignment: .leading, spacing: 10) {
-            Text("Melden").font(.caption.weight(.semibold)).foregroundStyle(settings.hudText.opacity(0.8))
-            grid(reportActions)
+            // In der Probefahrt gibt es nichts zu melden, die Orte wären falsch.
+            if model.demoDrive == nil {
+                Text("Melden").font(.caption.weight(.semibold)).foregroundStyle(settings.hudText.opacity(0.8))
+                grid(reportActions)
+            }
             Text("Mehr").font(.caption.weight(.semibold)).foregroundStyle(settings.hudText.opacity(0.8))
             grid(moreActions)
         }

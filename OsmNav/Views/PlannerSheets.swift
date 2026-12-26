@@ -304,6 +304,9 @@ struct PlannerMenuItems: View {
         if settings.breakPlanner, model.activeTour == nil {
             Button { model.requestedSheet = .some(.breakPlan) } label: { Label("Pausenplaner", systemImage: "cup.and.saucer.fill") }
         }
+        if settings.demoDrive, !model.navigationActive {
+            Button { model.startDemoDrive() } label: { Label("Probefahrt", systemImage: "play.rectangle.fill") }
+        }
     }
 }
 
@@ -321,6 +324,9 @@ struct JourneyMenuButton: View {
                     Button { model.requestedSheet = .some(.kids) } label: { Label("Wann sind wir da?", systemImage: "face.smiling") }
                 }
                 PlannerMenuItems()
+            }
+            if settings.plateGame {
+                Button { model.requestedSheet = .some(.plates) } label: { Label("Kennzeichen-Spiel", systemImage: "rectangle.and.text.magnifyingglass") }
             }
         } label: {
             Image(systemName: "headphones").font(.system(size: 18, weight: .semibold)).frame(width: 48, height: 48).glassCircle()

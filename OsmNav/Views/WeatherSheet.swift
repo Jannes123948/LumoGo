@@ -42,6 +42,18 @@ struct WeatherSheet: View {
                         Text("Jeweils zur voraussichtlichen Durchfahrtszeit. Daten: Open-Meteo.")
                     }
                 }
+
+                if let warnings = model.weatherOnRoute, warnings.routeId == model.lastRoute?.id, !warnings.items.isEmpty {
+                    Section {
+                        ForEach(warnings.items) { item in
+                            RouteWarningsRow(items: [item]) { model.openWeatherWarnings() }
+                        }
+                    } header: {
+                        Text(verbatim: L("Unwetter auf der Route"))
+                    } footer: {
+                        Text(verbatim: L("Quelle: Deutscher Wetterdienst"))
+                    }
+                }
             }
             .navigationTitle("Wetter")
             .navigationBarTitleDisplayMode(.inline)

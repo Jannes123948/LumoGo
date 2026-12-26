@@ -110,6 +110,8 @@ struct Trip: Codable, Identifiable, Hashable {
     var breakSeconds: Double? = nil
     /** Gehörte Geschichten des Reiseführers. */
     var stories: Int? = nil
+    /** Fahrstil-Auswertung (ab 0.21.0, nur Profil Auto). */
+    var style: DrivingStyle? = nil
 }
 
 /** Ein aufgezeichneter Streckenpunkt (kompakt gespeichert). */

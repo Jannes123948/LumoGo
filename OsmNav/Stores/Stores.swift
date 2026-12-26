@@ -201,6 +201,30 @@ enum BadgeStore {
     }
 }
 
+/** Gesammelte Kennzeichen (Kennzeichen-Spiel), neueste zuerst. */
+enum PlateStore {
+    static let key = "osmnav_plates"
+
+    static func list() -> [SeenPlate] { DefaultsCodable.load(key) }
+
+    /** Zählt das Kennzeichen; true = zum ersten Mal gesehen. */
+    @discardableResult
+    static func add(_ code: String, foreign: Bool) -> Bool {
+        var all = list()
+        let new = SeenPlate(code: code, foreign: foreign, firstSeen: Date(), count: 1)
+        if let index = all.firstIndex(where: { $0.id == new.id }) {
+            all[index].count += 1
+            DefaultsCodable.save(key, all)
+            return false
+        }
+        DefaultsCodable.save(key, [new] + all)
+        return true
+    }
+
+    static func remove(id: String) { DefaultsCodable.save(key, list().filter { $0.id != id }) }
+    static func clear() { DefaultsCodable.save(key, [SeenPlate]()) }
+}
+
 /** Ein Halt einer gespeicherten Route. */
 struct SavedStop: Codable, Hashable {
     let label: String

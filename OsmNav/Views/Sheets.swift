@@ -279,6 +279,16 @@ struct TripHistoryView: View {
                             NavigationLink { YearReviewView(trips: trips) } label: { Label("Jahresrückblick", systemImage: "sparkles") }
                         }
                     }
+                    if settings.drivingStyle, settings.drivingStyleWeeks {
+                        Section {
+                            NavigationLink { DrivingStyleWeeksView(trips: trips) } label: { Label(L("Fahrstil"), systemImage: "gauge.medium") }
+                        }
+                    }
+                }
+                if settings.plateGame {
+                    Section {
+                        NavigationLink { PlateGameView() } label: { Label("Kennzeichen-Spiel", systemImage: "rectangle.and.text.magnifyingglass") }
+                    }
                 }
                 if trips.isEmpty {
                     Text("Noch keine Fahrten. Fahrten werden nur bei tatsächlicher Ankunft gespeichert — mit Strecke, wenn „Strecke aufzeichnen“ an ist (Einstellungen → Navigation).")
