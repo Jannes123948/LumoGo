@@ -9,3 +9,9 @@ actor OfflineRouter {
     static let shared = OfflineRouter()
     func nearestRoad(_ point: LatLon) -> (point: LatLon, name: String)? { nil }
 }
+
+/** Eigene Stimme (braucht iOS-Audio): in den Tests ohne Bausteine. */
+enum CustomVoiceStore {
+    static func actionKey(type: String?, modifier: String?, exit: Int?) -> String? { nil }
+    static func distanceKey(_ meters: Double) -> String? { nil }
+}
