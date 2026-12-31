@@ -115,6 +115,85 @@ struct MiniPlayer: View {
 }
 
 /**
+ * Musikzeile in der Navi-Leiste (Neues Widget-Design): Cover, Titel, Zurück, Play/Pause, Weiter und ein feiner
+ * Fortschritt. Nur sichtbar, solange ein Lied läuft oder pausiert ist; Tippen auf den Titel öffnet den großen Player.
+ */
+struct BarMusicRow: View {
+    @EnvironmentObject private var settings: AppSettings
+    @ObservedObject private var music = MusicControl.shared
+    let onOpen: () -> Void
+
+    var body: some View {
+        let _ = music.revision
+        let now = music.nowPlaying
+        // Der Stapel bleibt auch leer im Bild: `onAppear` muss die Musik-App beobachten, bevor etwas läuft.
+        VStack(spacing: 8) {
+            if let now {
+                HStack(spacing: 0) {
+                    Button(action: onOpen) {
+                        HStack(spacing: 10) {
+                            MusicCover(image: now.artwork, size: 38, corner: 9)
+                            VStack(alignment: .leading, spacing: 0) {
+                                Text(verbatim: now.title).font(.subheadline.weight(.bold))
+                                if !now.artist.isEmpty { Text(verbatim: now.artist).font(.caption).opacity(0.85) }
+                            }
+                            .lineLimit(1)
+                            Spacer(minLength: 4)
+                        }
+                        .contentShape(Rectangle())
+                    }
+                    .buttonStyle(.plain)
+                    control("backward.end.fill", size: 16) { music.previous() }
+                        .accessibilityLabel("Voriges Lied")
+                    control(now.isPlaying ? "pause.fill" : "play.fill", size: 18, filled: true) { music.togglePlay() }
+                        .accessibilityLabel(now.isPlaying ? "Pause" : "Abspielen")
+                    control("forward.end.fill", size: 16) { music.next() }
+                        .accessibilityLabel("Nächstes Lied")
+                }
+                BarMusicProgress(duration: now.duration, color: settings.hudText)
+                    .padding(.bottom, 10)
+            }
+        }
+        .frame(maxWidth: .infinity)
+        .foregroundStyle(settings.hudText)
+        // Nicht mitten in der Fahrt nach dem Zugriff fragen (das macht der Schalter bzw. der große Player).
+        .onAppear { if music.accessStatus == .authorized { music.startObserving() } }
+    }
+
+    private func control(_ symbol: String, size: CGFloat, filled: Bool = false, action: @escaping () -> Void) -> some View {
+        Button(action: action) {
+            Image(systemName: symbol)
+                .font(.system(size: size, weight: .semibold))
+                .frame(width: 42, height: 42)
+                .background(settings.hudText.opacity(filled ? 0.18 : 0), in: Circle())
+                .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+    }
+}
+
+/** Feiner Strich: wie weit das Lied ist (eigene Ansicht, damit sich jede Sekunde nur der Strich neu zeichnet). */
+private struct BarMusicProgress: View {
+    let duration: Double
+    let color: Color
+    @State private var elapsed = 0.0
+    private static let tick = Timer.publish(every: 1, on: .main, in: .common).autoconnect()
+
+    var body: some View {
+        GeometryReader { geo in
+            ZStack(alignment: .leading) {
+                Capsule().fill(color.opacity(0.25))
+                Capsule().fill(color).frame(width: geo.size.width * (duration > 0 ? min(elapsed / duration, 1) : 0))
+            }
+        }
+        .frame(height: 3)
+        .accessibilityHidden(true)
+        .onAppear { elapsed = MusicControl.shared.currentTime }
+        .onReceive(Self.tick) { _ in elapsed = MusicControl.shared.currentTime }
+    }
+}
+
+/**
  * Großer Player: Cover, Titel, Fortschritt, Lied zurück/vor, Spulen um die eingestellten Sekunden,
  * Play/Pause, „Als Nächstes“; Album oder Playlist aus LumoGo starten. Steuert die Musik-App von Apple.
  */

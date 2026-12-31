@@ -333,15 +333,18 @@ struct CompactRoutePanel: View {
 // MARK: - Navigation (neues Design): Leiste zum Hochwischen
 
 /**
- * Untere Navi-Leiste mit Griff: hochwischen (oder Griff antippen) öffnet ein Feld mit großen Knöpfen —
- * Melden (Blitzer, Baustelle, Gefahr, Kartenfehler merken, Tempolimit falsch) und Aktionen (Auf der
- * Route suchen, Ankunft teilen, Ansagen, HUD, Musik, Wetter). Runterwischen schließt es wieder.
+ * Untere Navi-Leiste mit Griff: hochwischen (oder Griff antippen) öffnet ein flaches Feld mit zwei Reihen —
+ * Melden (Blitzer, Baustelle, Gefahr, Kartenfehler merken, Tempolimit falsch) und Aktionen (Ansagen, HUD,
+ * Musik, Wetter, Planer …), seitlich wischbar. Runterwischen auf Feld oder Leiste schließt es wieder.
  */
 struct NavDrawer: View {
     @EnvironmentObject private var settings: AppSettings
     /** Querformat: Das Feld steht rechts neben der Navi-Spalte (ContentView), hier bleibt nur die Leiste. */
     let landscape: Bool
     let onHeadUp: () -> Void
+    /** Großer Player bzw. Wetter-Blatt (Neues Widget-Design). */
+    let onMusic: () -> Void
+    let onWeather: () -> Void
     @Binding var expanded: Bool
     @Binding var miniPlayerShown: Bool
     @Binding var weatherPillShown: Bool
@@ -349,11 +352,11 @@ struct NavDrawer: View {
     var body: some View {
         VStack(spacing: 8) {
             if expanded, !landscape {
-                NavActionsPanel(landscape: false, onHeadUp: onHeadUp, expanded: $expanded,
+                NavActionsPanel(onHeadUp: onHeadUp, onMusic: onMusic, expanded: $expanded,
                                 miniPlayerShown: $miniPlayerShown, weatherPillShown: $weatherPillShown)
                     .transition(.move(edge: .bottom).combined(with: .opacity))
             }
-            NavBottomBar()
+            NavBottomBar(onMusic: onMusic, onWeather: onWeather)
                 .overlay(alignment: .top) {
                     Capsule()
                         .fill(settings.hudText.opacity(0.45))
@@ -368,6 +371,7 @@ struct NavDrawer: View {
         }
         .gesture(
             DragGesture(minimumDistance: 12).onEnded { value in
+                guard abs(value.translation.height) > abs(value.translation.width) else { return }
                 withAnimation(.spring(response: 0.3)) {
                     if value.translation.height < -25 { expanded = true }
                     if value.translation.height > 25 { expanded = false }
@@ -377,19 +381,26 @@ struct NavDrawer: View {
     }
 }
 
-/** Aktionsfeld der Navi-Leiste (Melden + Mehr). Im Querformat fünf kleinere Knöpfe je Reihe, damit alles in die Höhe passt. */
+/**
+ * Aktionsfeld der Navi-Leiste: je eine Reihe zum Melden und für Aktionen, damit viel Karte frei bleibt
+ * (Nutzerwunsch). „Auf der Route“ und „Ankunft teilen“ stehen schon in der Leiste darunter.
+ */
 struct NavActionsPanel: View {
     @EnvironmentObject private var model: AppModel
     @EnvironmentObject private var settings: AppSettings
-    let landscape: Bool
     let onHeadUp: () -> Void
+    let onMusic: () -> Void
     @Binding var expanded: Bool
     @Binding var miniPlayerShown: Bool
     @Binding var weatherPillShown: Bool
+    /** Letzte senkrechte Wischbewegung — ein Wisch, der auf einem Knopf beginnt, darf ihn nicht auslösen. */
+    @State private var swipedAt = Date.distantPast
 
     private struct Action: Identifiable {
         let id: String
+        /** Kurz (eine Zeile); VoiceOver liest [spoken]. */
         let title: String
+        var spoken: String? = nil
         let symbol: String
         let tint: Color
         let run: () -> Void
@@ -400,24 +411,30 @@ struct NavActionsPanel: View {
             Action(id: "camera", title: L("Blitzer"), symbol: "camera.fill", tint: .red) { _ = model.addMarker(.speedCamera) },
             Action(id: "works", title: L("Baustelle"), symbol: "hammer.fill", tint: .orange) { _ = model.addMarker(.roadworks) },
             Action(id: "danger", title: L("Gefahr"), symbol: "exclamationmark.triangle.fill", tint: .yellow) { _ = model.addMarker(.danger) },
-            Action(id: "mapbug", title: L("Kartenfehler merken"), symbol: "exclamationmark.bubble.fill", tint: .teal) {
+            Action(id: "mapbug", title: L("Kartenfehler"), spoken: L("Kartenfehler merken"), symbol: "exclamationmark.bubble.fill", tint: .teal) {
                 _ = model.addMarker(.note, note: L("Kartenfehler – später melden"))
             },
         ]
         if settings.osmSpeedFix, model.speedLimit != nil {
-            list.append(Action(id: "speed", title: L("Tempolimit falsch"), symbol: "gauge.medium", tint: .red) { model.speedSignTapped() })
+            list.append(Action(id: "speed", title: L("Tempolimit"), spoken: L("Tempolimit falsch"), symbol: "gauge.medium", tint: .red) { model.speedSignTapped() })
         }
         return list
     }
 
     private var moreActions: [Action] {
         var list = [
-            Action(id: "along", title: L("Auf der Route"), symbol: "magnifyingglass", tint: .blue) { model.openAlongRoute() },
-            Action(id: "share", title: L("Ankunft teilen"), symbol: "square.and.arrow.up", tint: .blue) { model.shareEta() },
             Action(id: "voice", title: settings.voiceEnabled ? L("Ansagen aus") : L("Ansagen an"),
                    symbol: settings.voiceEnabled ? "speaker.slash.fill" : "speaker.wave.2.fill", tint: .purple) { settings.voiceEnabled.toggle() },
             Action(id: "hud", title: L("Head-up"), symbol: "rectangle.on.rectangle", tint: .green) { onHeadUp() },
         ]
+        if settings.musicButton {
+            list.append(Action(id: "music", title: L("Musik"), symbol: "music.note", tint: .pink) {
+                if settings.barWidgets { onMusic() } else { miniPlayerShown.toggle() }
+            })
+        }
+        if settings.weatherButton, !settings.barWidgets {
+            list.append(Action(id: "weather", title: L("Wetter"), symbol: "cloud.sun.fill", tint: .cyan) { weatherPillShown.toggle() })
+        }
         if settings.travelGuide {
             list.append(Action(id: "story", title: L("Geschichte"), symbol: "headphones", tint: .orange) { model.tellSomething() })
         }
@@ -435,87 +452,73 @@ struct NavActionsPanel: View {
         if settings.breakPlanner, model.activeTour == nil {
             list.append(Action(id: "breaks", title: L("Pausenplaner"), symbol: "cup.and.saucer.fill", tint: .brown) { model.requestedSheet = .some(.breakPlan) })
         }
-        if settings.musicButton {
-            list.append(Action(id: "music", title: L("Musik"), symbol: "music.note", tint: .pink) { miniPlayerShown.toggle() })
-        }
-        if settings.weatherButton {
-            list.append(Action(id: "weather", title: L("Wetter"), symbol: "cloud.sun.fill", tint: .cyan) { weatherPillShown.toggle() })
-        }
         return list
     }
 
     var body: some View {
-        if landscape {
-            // Sehr große Schrift: lieber scrollen als über den Rand laufen.
-            ViewThatFits(in: .vertical) {
-                content
-                ScrollView(showsIndicators: false) { content }
-            }
-            .glassPanel(tint: settings.hudBackground.opacity(settings.hudOpacity))
-            .simultaneousGesture(closeDrag)
-        } else {
-            content.glassPanel(tint: settings.hudBackground.opacity(settings.hudOpacity))
-        }
-    }
-
-    /** Im Querformat liegt das Feld nicht in der Leiste und braucht das Runterwischen selbst. */
-    private var closeDrag: some Gesture {
-        DragGesture(minimumDistance: 12).onEnded { value in
-            if value.translation.height > 25 { withAnimation(.spring(response: 0.3)) { expanded = false } }
-        }
-    }
-
-    private var content: some View {
-        VStack(alignment: .leading, spacing: 10) {
+        VStack(alignment: .leading, spacing: 8) {
             // In der Probefahrt gibt es nichts zu melden, die Orte wären falsch.
             if model.demoDrive == nil {
-                Text("Melden").font(.caption.weight(.semibold)).foregroundStyle(settings.hudText.opacity(0.8))
-                grid(reportActions)
+                Text("Melden")
+                    .font(.caption.weight(.semibold))
+                    .foregroundStyle(settings.hudText.opacity(0.8))
+                    .padding(.horizontal, 14)
+                row(reportActions)
+                Rectangle().fill(settings.hudText.opacity(0.2)).frame(height: 1).padding(.horizontal, 14)
             }
-            Text("Mehr").font(.caption.weight(.semibold)).foregroundStyle(settings.hudText.opacity(0.8))
-            grid(moreActions)
+            row(moreActions)
         }
-        .padding(14)
+        .padding(.vertical, 10)
+        // Sehr große Schrift ließe das Feld wieder über die Karte wachsen.
+        .dynamicTypeSize(...DynamicTypeSize.xLarge)
+        .glassPanel(tint: settings.hudBackground.opacity(settings.hudOpacity))
+        .simultaneousGesture(closeDrag)
     }
 
-    private func grid(_ actions: [Action]) -> some View {
-        let circle: CGFloat = landscape ? 40 : 48
-        // Nicht „lazy“: ViewThatFits braucht im Querformat die echte Höhe.
-        let columns = landscape ? 5 : 4
-        let rows = stride(from: 0, to: actions.count, by: columns).map { Array(actions[$0..<min($0 + columns, actions.count)]) }
-        return VStack(spacing: 8) {
-            ForEach(rows, id: \.first?.id) { row in
-                HStack(alignment: .top, spacing: 8) {
-                    ForEach(row) { button($0, circle: circle) }
-                    ForEach(row.count..<columns, id: \.self) { _ in
-                        Color.clear.frame(maxWidth: .infinity, maxHeight: 1)
-                    }
-                }
+    /** Runterwischen direkt auf dem Feld (die Reihen selbst rollen nur seitlich). */
+    private var closeDrag: some Gesture {
+        DragGesture(minimumDistance: 12)
+            .onChanged { value in
+                if abs(value.translation.height) > abs(value.translation.width) { swipedAt = Date() }
             }
+            .onEnded { value in
+                guard value.translation.height > 25, value.translation.height > abs(value.translation.width) else { return }
+                withAnimation(.spring(response: 0.3)) { expanded = false }
+            }
+    }
+
+    /** Eine Reihe; am Rand ist der nächste Knopf angeschnitten zu sehen, wenn es weitergeht. */
+    private func row(_ actions: [Action]) -> some View {
+        ScrollView(.horizontal, showsIndicators: false) {
+            HStack(alignment: .top, spacing: 6) {
+                ForEach(actions) { button($0) }
+            }
+            .padding(.horizontal, 10)
         }
     }
 
-    private func button(_ action: Action, circle: CGFloat) -> some View {
+    private func button(_ action: Action) -> some View {
         Button {
+            guard Date().timeIntervalSince(swipedAt) > 0.3 else { return }
             action.run()
             withAnimation(.spring(response: 0.3)) { expanded = false }
         } label: {
-            VStack(spacing: 5) {
+            VStack(spacing: 4) {
                 Image(systemName: action.symbol)
-                    .font(.system(size: 20, weight: .semibold))
+                    .font(.system(size: 19, weight: .semibold))
                     .foregroundStyle(.white)
-                    .frame(width: circle, height: circle)
+                    .frame(width: 44, height: 44)
                     .background(action.tint, in: Circle())
                 Text(verbatim: action.title)
                     .font(.caption2.weight(.semibold))
                     .foregroundStyle(settings.hudText)
-                    .lineLimit(2)
-                    .multilineTextAlignment(.center)
-                    .minimumScaleFactor(0.8)
+                    .lineLimit(1)
+                    .minimumScaleFactor(0.7)
             }
-            .frame(maxWidth: .infinity)
+            .frame(width: 62)
             .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
+        .accessibilityLabel(Text(verbatim: action.spoken ?? action.title))
     }
 }

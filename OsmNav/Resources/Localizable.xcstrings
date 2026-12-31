@@ -2657,22 +2657,6 @@
         }
       }
     },
-    "Ankunft teilen": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ankunft teilen"
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Share arrival"
-          }
-        }
-      }
-    },
     "Ankunftszeit": {
       "localizations": {
         "de": {
@@ -3265,18 +3249,18 @@
         }
       }
     },
-    "Auf der Autobahn stehen unten rechts die nächsten Rastanlagen und Parkplätze mit Entfernung und Symbolen für Tankstelle, Ladesäule, Restaurant, Café und WC (OpenStreetMap, nur online berechnete Auto-Routen). Die Autobahn-Leiste oben zeigt dann nur Ausfahrten und Kreuze.": {
+    "Links über dem Tempo stehen kleine Symbole, darunter die Entfernung: auf der Autobahn eine Bank für die nächsten Raststätten und Parkplätze, auf allen anderen Straßen eine Zapfsäule für die nächste Tankstelle an der Route (OpenStreetMap, nur online berechnete Auto-Routen). Die Autobahn-Leiste oben zeigt dann nur Ausfahrten und Kreuze.": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Auf der Autobahn stehen unten rechts die nächsten Rastanlagen und Parkplätze mit Entfernung und Symbolen für Tankstelle, Ladesäule, Restaurant, Café und WC (OpenStreetMap, nur online berechnete Auto-Routen). Die Autobahn-Leiste oben zeigt dann nur Ausfahrten und Kreuze."
+            "value": "Links über dem Tempo stehen kleine Symbole, darunter die Entfernung: auf der Autobahn eine Bank für die nächsten Raststätten und Parkplätze, auf allen anderen Straßen eine Zapfsäule für die nächste Tankstelle an der Route (OpenStreetMap, nur online berechnete Auto-Routen). Die Autobahn-Leiste oben zeigt dann nur Ausfahrten und Kreuze."
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "On the motorway, the next service areas and rest stops appear at the bottom right with distance and symbols for fuel, charging, restaurant, café and toilets (OpenStreetMap, car routes calculated online only). The motorway bar at the top then shows only exits and interchanges."
+            "value": "Small symbols above the speed on the left, with the distance below: on the motorway a bench for the next service areas and rest stops, on all other roads a fuel pump for the next petrol station on the route (OpenStreetMap, car routes calculated online only). The motorway bar at the top then shows only exits and interchanges."
           }
         }
       }
@@ -10066,6 +10050,22 @@
         }
       }
     },
+    "Kartenfehler": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kartenfehler"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Map error"
+          }
+        }
+      }
+    },
     "Kartenfehler merken": {
       "localizations": {
         "de": {
@@ -12659,6 +12659,22 @@
         }
       }
     },
+    "Musik und Wetter sitzen während der Navigation in der unteren Leiste statt als Karten oben: links das Wetter-Symbol mit der Temperatur, darüber eine Musikzeile, solange ein Lied läuft oder pausiert ist. Antippen öffnet das Wetter bzw. den großen Player.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Musik und Wetter sitzen während der Navigation in der unteren Leiste statt als Karten oben: links das Wetter-Symbol mit der Temperatur, darüber eine Musikzeile, solange ein Lied läuft oder pausiert ist. Antippen öffnet das Wetter bzw. den großen Player."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "During navigation, music and weather sit in the bottom bar instead of cards at the top: the weather symbol with the temperature on the left, and a music row above it while a song is playing or paused. Tap to open the weather or the large player."
+          }
+        }
+      }
+    },
     "Musik während Ansagen leiser": {
       "localizations": {
         "de": {
@@ -13375,6 +13391,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "New country"
+          }
+        }
+      }
+    },
+    "Neues Widget-Design (Beta)": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Neues Widget-Design (Beta)"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "New widget design (beta)"
           }
         }
       }
@@ -15524,34 +15556,34 @@
         }
       }
     },
-    "Rastanlagen": {
+    "Rasten & Tanken": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Rastanlagen"
+            "value": "Rasten & Tanken"
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Rest areas"
+            "value": "Rest & fuel"
           }
         }
       }
     },
-    "Rastanlagen unten rechts": {
+    "Rast- und Tanksymbole links": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Rastanlagen unten rechts"
+            "value": "Rast- und Tanksymbole links"
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Rest areas at bottom right"
+            "value": "Rest and fuel symbols on the left"
           }
         }
       }

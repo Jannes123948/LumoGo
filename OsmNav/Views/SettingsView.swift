@@ -540,6 +540,15 @@ private struct DesignSettingsPage: View {
                 }
             }
             Section {
+                SettingToggle("Neues Widget-Design (Beta)", symbol: "rectangle.bottomthird.inset.filled", color: .purple, isOn: $settings.barWidgets)
+                    // Jetzt nach dem Zugriff auf Musik fragen, nicht erst während der Fahrt.
+                    .onChange(of: settings.barWidgets) { on in
+                        if on, settings.musicButton { MusicControl.shared.requestAccess { _ in } }
+                    }
+            } footer: {
+                Text("Musik und Wetter sitzen während der Navigation in der unteren Leiste statt als Karten oben: links das Wetter-Symbol mit der Temperatur, darüber eine Musikzeile, solange ein Lied läuft oder pausiert ist. Antippen öffnet das Wetter bzw. den großen Player.")
+            }
+            Section {
                 SettingToggle("Jahreszeiten-Deko", symbol: "snowflake", color: .cyan, isOn: $settings.seasonalDecor)
                 if settings.seasonalDecor {
                     SettingToggle("Schneeflocken & Co. auf der Karte", symbol: "cloud.snow.fill", color: .blue, isOn: $settings.seasonalMapParticles)
@@ -1151,11 +1160,11 @@ private struct NavDisplaySettingsPage: View {
                 Text("Pfeil flüssig: gleitet zwischen den GPS-Punkten, statt zu springen; die Karte fährt gleichmäßig mit. Pfeil unten: mehr Strecke voraus im Blick (wie Google Maps). Straßenname ohne Navigation: unten zwischen den Knöpfen, solange die Karte dir folgt (kommt mit dem Einrasten auf die Straße, offline aus den Routing-Daten). Abbiegepfeil: weißer Pfeil auf der Straße am nächsten Manöver. Autobahn-Leiste: auf der Autobahn die nächsten Ausfahrten und Rastanlagen mit Entfernung, deine Ausfahrt hervorgehoben (OpenStreetMap, nur online berechnete Auto-Routen).")
             }
             Section {
-                SettingToggle("Rastanlagen unten rechts", symbol: "fuelpump.fill", color: .blue, isOn: $settings.restAreaPanel)
+                SettingToggle("Rast- und Tanksymbole links", symbol: "fuelpump.fill", color: .blue, isOn: $settings.restAreaPanel)
             } header: {
-                Text("Rastanlagen")
+                Text("Rasten & Tanken")
             } footer: {
-                Text("Auf der Autobahn stehen unten rechts die nächsten Rastanlagen und Parkplätze mit Entfernung und Symbolen für Tankstelle, Ladesäule, Restaurant, Café und WC (OpenStreetMap, nur online berechnete Auto-Routen). Die Autobahn-Leiste oben zeigt dann nur Ausfahrten und Kreuze.")
+                Text("Links über dem Tempo stehen kleine Symbole, darunter die Entfernung: auf der Autobahn eine Bank für die nächsten Raststätten und Parkplätze, auf allen anderen Straßen eine Zapfsäule für die nächste Tankstelle an der Route (OpenStreetMap, nur online berechnete Auto-Routen). Die Autobahn-Leiste oben zeigt dann nur Ausfahrten und Kreuze.")
             }
             Section {
                 SettingToggle("Head-up-Anzeige spiegeln", symbol: "arrow.up.and.down.righttriangle.up.righttriangle.down", color: .indigo, isOn: $settings.headUpMirror)

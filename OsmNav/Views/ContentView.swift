@@ -19,6 +19,11 @@ struct ContentView: View {
     @State private var wasInBackground = false
     /** Hochwisch-Menü der Navi-Leiste (neues Design) offen. */
     @State private var navDrawerOpen = false
+    /** So viel verdecken Hochwisch-Menü bzw. die hohe Leiste mit Musik unten (0 = nichts) → Pfeil und
+     *  Straßenname rücken darüber. Hochformat und Querformat (Menü rechts) getrennt gemessen. */
+    @State private var bottomCover: CGFloat = 0
+    @State private var sideMenuCover: CGFloat = 0
+    private var menuCover: CGFloat { max(bottomCover, sideMenuCover) }
     /** Fahrt, deren Reise-Poster gezeigt wird. */
     @State private var posterTrip: Trip?
 
@@ -38,14 +43,17 @@ struct ContentView: View {
     /** Breite der linken Spalte im Querformat während der Navigation. */
     private func navColumnWidth(_ total: CGFloat) -> CGFloat { min(400, max(300, total * 0.42)) }
 
+    /** „Neues Widget-Design“: Musik und Wetter sitzen während der Navigation in der unteren Leiste. */
+    private var widgetsInBar: Bool { settings.barWidgets && model.navigationActive }
+
     /** Musik-Player und Wetter (volle Breite wie die Suchleiste). */
     @ViewBuilder
     private func topWidgets(width: CGFloat) -> some View {
-        if miniPlayerShown, settings.musicButton {
+        if miniPlayerShown, settings.musicButton, !widgetsInBar {
             navColumn(MiniPlayer(onOpen: { sheet = .music }), width: width)
                 .transition(.move(edge: .top).combined(with: .opacity))
         }
-        if weatherPillShown, settings.weatherButton {
+        if weatherPillShown, settings.weatherButton, !widgetsInBar {
             navColumn(WeatherPill(onOpen: { sheet = .weather }), width: width)
                 .transition(.move(edge: .top).combined(with: .opacity))
         }
@@ -87,7 +95,13 @@ struct ContentView: View {
     /** Höhe des Straßennamens: direkt unter dem Pfeil, ohne festen Pfeil am unteren Rand (Querformat). */
     private func roadNameY(_ height: CGFloat) -> CGFloat {
         guard roadNameUnderPuck else { return height - 45 }
-        return height * CGFloat(MapController.puckLowScreenFraction) + MapController.puckLabelOffset + 18
+        return MapController.puckY(height: height, covered: menuCover) + MapController.puckLabelOffset + 18
+    }
+
+    /** Verdeckte Höhe im Hochformat; [below] = alles unterhalb des freien Kartenbereichs. */
+    private func portraitMenuCover(_ below: CGFloat) -> CGFloat {
+        guard model.navigationActive, !landscapeNav else { return 0 }
+        return settings.newDesign && navDrawerOpen || settings.barWidgets ? below : 0
     }
 
     /** Größte Breite des Straßennamens unter dem Pfeil; im Querformat nur zwischen Navi-Spalte und Knöpfen. */
@@ -190,25 +204,16 @@ struct ContentView: View {
                 navColumn(CompanionBanners(guide: model.guide, journey: model.journey, navigating: model.navigationActive,
                                            onPoster: { posterTrip = $0 }), width: width)
                 if settings.rainRadar, model.rainRadarTime != nil || model.rainRadarLoading { RainRadarPill() }
-                Spacer(minLength: 0)
-                HStack(alignment: .bottom) {
-                    if !model.navigationActive {
-                        VStack(alignment: .leading, spacing: 10) {
-                            if settings.showCurrentSpeed && settings.speedInFreeMode && model.speedKmh != nil {
-                                SpeedIndicator()
-                            }
-                            // Neues Design: alles Seltene steckt im „Mehr“-Knopf rechts.
-                            if !settings.newDesign { leftButtons }
-                        }
-                    } else if settings.showSpeedLimit || settings.showCurrentSpeed {
-                        SpeedIndicator(sideBySide: landscapeNav)
-                    }
-                    Spacer()
-                    if !landscapeNav {
-                        restStopPanel
-                        rightButtons
-                    }
+                // Der ganze freie Platz zwischen den Hinweisen oben und der Leiste unten. Die Knöpfe zählen
+                // selbst ab, wie viele hineinpassen: Mit `ViewThatFits` ragten sie unter die Leiste, sobald
+                // oben eine Geschichte dazukam (Nutzermeldung).
+                GeometryReader { area in
+                    // Mindesthöhe 0: Passt etwas nicht, ragt es nach oben über die Karte, nie unter die Leiste.
+                    sideControls(height: area.size.height)
+                        .frame(minWidth: 0, maxWidth: .infinity, minHeight: 0, maxHeight: .infinity, alignment: .bottom)
+                        .onChange(of: portraitMenuCover(height - area.frame(in: .global).maxY)) { bottomCover = $0 }
                 }
+                .layoutPriority(-1)
                 if model.navigationActive, let newEta = model.etaShiftedTo {
                     navColumn(EtaShiftBanner(newEta: newEta), width: width)
                         .transition(.move(edge: .bottom).combined(with: .opacity))
@@ -222,10 +227,11 @@ struct ContentView: View {
                 if model.navigationActive {
                     navColumn(Group {
                         if settings.newDesign {
-                            NavDrawer(landscape: landscapeNav, onHeadUp: { headUp = .headUp }, expanded: $navDrawerOpen,
+                            NavDrawer(landscape: landscapeNav, onHeadUp: { headUp = .headUp }, onMusic: { sheet = .music },
+                                      onWeather: { sheet = .weather }, expanded: $navDrawerOpen,
                                       miniPlayerShown: $miniPlayerShown, weatherPillShown: $weatherPillShown)
                         } else {
-                            NavBottomBar()
+                            NavBottomBar(onMusic: { sheet = .music }, onWeather: { sheet = .weather })
                         }
                     }
                     // Figur der Jahreszeit sitzt klein auf der Leiste und wackelt mit dem iPhone.
@@ -256,25 +262,34 @@ struct ContentView: View {
             }
             .padding(.horizontal, 12)
             .padding(.vertical, 8)
+            // Bei offenem Menü und vielen Hinweisen bleibt die Leiste mit dem Griff im Bild (Nutzermeldung:
+            // ließ sich nicht mehr runterwischen).
+            .frame(minHeight: 0, maxHeight: .infinity, alignment: navDrawerOpen ? .bottom : .center)
 
             // „Kartenfehler melden“: Pin in der Bildmitte (= Kartenmitte).
             if model.notePicking, !model.navigationActive {
                 NotePickPin()
             }
 
-            // Querformat in der Navigation: Knöpfe und Rastanlagen rechts neben der Navi-Spalte.
+            // Querformat in der Navigation: Knöpfe rechts neben der Navi-Spalte.
             if landscapeNav {
-                VStack(alignment: .trailing, spacing: 10) {
-                    Spacer(minLength: 0)
+                Group {
                     if sideDrawerShown {
-                        // Das Hochwisch-Menü braucht die ganze Höhe, die Knöpfe weichen solange.
-                        NavActionsPanel(landscape: true, onHeadUp: { headUp = .headUp }, expanded: $navDrawerOpen,
+                        // Solange das Hochwisch-Menü offen ist, weichen die Knöpfe — so bleibt darüber Karte frei.
+                        NavActionsPanel(onHeadUp: { headUp = .headUp }, onMusic: { sheet = .music }, expanded: $navDrawerOpen,
                                         miniPlayerShown: $miniPlayerShown, weatherPillShown: $weatherPillShown)
-                            .layoutPriority(1)
+                            // Feld + Rand unten (8) + Home-Balken (21).
+                            .background(GeometryReader { geo in
+                                Color.clear
+                                    .onAppear { sideMenuCover = geo.size.height + 29 }
+                                    .onChange(of: geo.size.height) { sideMenuCover = $0 + 29 }
+                            })
                             .transition(.move(edge: .bottom).combined(with: .opacity))
                     } else {
-                        restStopPanel
-                        rightButtons
+                        GeometryReader { area in
+                            rightButtons(height: area.size.height)
+                                .frame(minWidth: 0, maxWidth: .infinity, minHeight: 0, maxHeight: .infinity, alignment: .bottomTrailing)
+                        }
                     }
                 }
                 .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .bottomTrailing)
@@ -286,13 +301,14 @@ struct ContentView: View {
             // Straßenname direkt unter dem Pfeil (wie Google Maps) — die Kamera hält den Pfeil beim
             // Folgen fest an derselben Bildschirmstelle (MapController.setPuckLow).
             // Im Querformat ohne festen Pfeil am unteren Rand der freien Karte.
-            if model.navigationActive, roadNameUnderPuck || landscapeNav, !sideDrawerShown, let road = model.hud.roadName {
+            if model.navigationActive, roadNameUnderPuck || landscapeNav && !sideDrawerShown, let road = model.hud.roadName {
                 GeometryReader { geo in
                     RoadNamePill(name: road)
                         .frame(maxWidth: roadNameWidth(full: geo.size.width, width: width))
                         .fixedSize(horizontal: false, vertical: true)
                         .position(x: puckX(full: geo.size.width, width: width),
                                   y: roadNameY(geo.size.height))
+                        .animation(.easeInOut(duration: 0.25), value: menuCover)
                 }
                 .ignoresSafeArea()
                 .allowsHitTesting(false)
@@ -321,7 +337,8 @@ struct ContentView: View {
                         .padding(.horizontal, 16)
                         .padding(.vertical, 10)
                         .glassSurface(Capsule(), tint: Color.black.opacity(0.55), fallback: Color.black.opacity(0.8), shadowRadius: 0)
-                        .padding(.bottom, 140)
+                        // Mit Musikzeile ist die Leiste höher.
+                        .padding(.bottom, widgetsInBar ? 165 : 140)
                 }
                 .transition(.opacity)
                 .allowsHitTesting(false)
@@ -368,6 +385,11 @@ struct ContentView: View {
                 navDrawerOpen = false
             }
         }
+        .onChange(of: navDrawerOpen) { open in
+            if !open { sideMenuCover = 0 }
+        }
+        .onChange(of: landscape) { _ in navDrawerOpen = false }
+        .onChange(of: menuCover) { model.map.setCovered($0) }
         // Ruhe-Bildschirm nach einigen Sekunden ohne Tippen während der Navigation.
         .onReceive(Self.restTimer) { _ in checkRestScreen() }
         .fullScreenCover(item: Binding(get: { headUp.map(HeadUpCover.init) }, set: { headUp = $0?.style })) { cover in
@@ -447,14 +469,55 @@ struct ContentView: View {
         }
     }
 
+    /** Knopf (48 pt) + Abstand. */
+    private static let buttonSlot: CGFloat = 58
+
+    /** Untere Reihe über der Leiste: links Tempo, Rast- und Tanksymbole bzw. Knöpfe, rechts die Kartenknöpfe. */
+    private func sideControls(height: CGFloat) -> some View {
+        HStack(alignment: .bottom) {
+            if model.navigationActive {
+                if landscapeNav {
+                    HStack(alignment: .bottom, spacing: 10) {
+                        navSpeed
+                        restStopSigns(height: height)
+                    }
+                } else {
+                    VStack(spacing: 8) {
+                        // Schild, Tempo-Feld und Abstände brauchen 130 pt.
+                        restStopSigns(height: height - 130)
+                        navSpeed
+                    }
+                }
+            } else {
+                let showSpeed = settings.showCurrentSpeed && settings.speedInFreeMode && model.speedKmh != nil
+                VStack(alignment: .leading, spacing: 10) {
+                    if showSpeed { SpeedIndicator() }
+                    // Neues Design: alles Seltene steckt im „Mehr“-Knopf rechts.
+                    if !settings.newDesign { leftButtons(height: height - (showSpeed ? 64 : 0)) }
+                }
+            }
+            Spacer()
+            if !landscapeNav { rightButtons(height: height) }
+        }
+    }
+
+    @ViewBuilder
+    private var navSpeed: some View {
+        if settings.showSpeedLimit || settings.showCurrentSpeed { SpeedIndicator(sideBySide: landscapeNav) }
+    }
+
     /** Bei wenig Höhe (Routen-Panel offen, große Schrift) nur die wichtigsten Knöpfe — sonst schob die
      *  Knopfspalte das Panel unten aus dem Bildschirm. */
-    private var leftButtons: some View {
-        GlassGroup {
-            ViewThatFits(in: .vertical) {
+    private func leftButtons(height: CGFloat) -> some View {
+        let car = settings.parkingMemory && model.parkedCar != nil ? 1 : 0
+        let osm = settings.osmReport || settings.osmNotesOnMap || settings.osmSpeedFix ? 1 : 0
+        let slots = Int((height + 10) / Self.buttonSlot)
+        return GlassGroup {
+            // Favoriten + Einstellungen immer, dazu In der Nähe, Markierungen und Offline-Karten.
+            if slots >= 5 + car + osm {
                 VStack(spacing: 10) { leftButtonItems(compact: false) }
+            } else if slots >= 2 + car + osm {
                 VStack(spacing: 10) { leftButtonItems(compact: true) }
-                EmptyView()
             }
         }
     }
@@ -513,99 +576,89 @@ struct ContentView: View {
     /** Hochwisch-Menü rechts neben der Navi-Spalte (nur Querformat). */
     private var sideDrawerShown: Bool { landscapeNav && settings.newDesign && navDrawerOpen }
 
+    /** Bank (Rastanlagen, Autobahn) bzw. Zapfsäule (nächste Tankstelle, übrige Straßen); so viele, wie in [height] passen. */
     @ViewBuilder
-    private var restStopPanel: some View {
-        if model.navigationActive, settings.restAreaPanel, !model.restStopsAhead.isEmpty {
-            RestStopPanel(stops: Array(model.restStopsAhead.prefix(landscape ? 2 : 3)))
+    private func restStopSigns(height: CGFloat) -> some View {
+        let room = Int((height + RestStopSigns.spacing) / (RestStopSigns.itemHeight(large: settings.largeHud) + RestStopSigns.spacing))
+        let count = landscapeNav ? (room > 0 ? 3 : 0) : min(3, max(0, room))
+        if settings.restAreaPanel, count > 0, !model.restStopsAhead.isEmpty {
+            RestStopSigns(stops: Array(model.restStopsAhead.prefix(count)), horizontal: landscapeNav)
                 .transition(.opacity)
         }
     }
 
-    /** Übereinander. Im Hochformat bei wenig Höhe (Navigation: Navi-Leiste oben, Ankunftsleiste unten)
-     *  zuerst die weniger wichtigen Knöpfe weglassen — früher rutschten sie dann als waagerechte Reihe
-     *  quer über die Karte (Nutzermeldung). Nur im Querformat nebeneinander. */
-    private var rightButtons: some View {
-        GlassGroup {
-            ViewThatFits(in: .vertical) {
-                VStack(spacing: 10) { rightButtonItems }
-                if landscape {
-                    HStack(spacing: 10) { rightButtonItems }
-                } else {
-                    VStack(spacing: 10) { reducedRightButtonItems(minimal: false) }
-                    VStack(spacing: 10) { reducedRightButtonItems(minimal: true) }
-                }
-                EmptyView()
+    /** Kartenknöpfe rechts, in der Reihenfolge von oben nach unten. */
+    private enum SideButton: Int, CaseIterable, Identifiable {
+        case compass, more, headUp, journey, music, weather, threeD, locate
+        var id: Int { rawValue }
+        /** Bei wenig Höhe zuerst weglassen; Kompass und Standort bleiben. */
+        static let dropOrder: [SideButton] = [.weather, .music, .journey, .threeD, .headUp, .more]
+    }
+
+    private func wants(_ button: SideButton) -> Bool {
+        let nav = model.navigationActive
+        // Neues Design ohne Navigation: Musik, Wetter & Co. stecken im „Mehr“-Knopf.
+        let compact = settings.newDesign && !nav
+        // Offenes Hochwisch-Menü: HUD, Musik und Wetter stehen dort, rechts bleibt die Karte frei.
+        let inMenu = settings.newDesign && nav && navDrawerOpen
+        switch button {
+        case .compass: return showCompass
+        case .more: return compact
+        case .headUp: return nav && !inMenu
+        case .journey: return !settings.newDesign && (nav || settings.travelGuide)
+        // Neues Widget-Design: beides sitzt in der Leiste. Im klassischen Design (ohne Hochwisch-Menü) bleibt
+        // der Musik-Knopf, sonst ließe sich unterwegs keine Musik starten.
+        case .music: return settings.musicButton && !compact && !inMenu && !(widgetsInBar && settings.newDesign)
+        case .weather: return settings.weatherButton && !compact && !inMenu && !widgetsInBar
+        case .threeD: return settings.mapEngine.supports3D
+        case .locate: return !model.followEnabled
+        }
+    }
+
+    /** Übereinander, höchstens so viele, wie in [height] passen: zuerst fallen die weniger wichtigen weg —
+     *  früher rutschten sie dann als waagerechte Reihe quer über die Karte (Nutzermeldung). Nur im
+     *  Querformat bei wenig Höhe nebeneinander. */
+    private func rightButtons(height: CGFloat) -> some View {
+        let wanted = SideButton.allCases.filter { wants($0) }
+        let slots = Int((height + 10) / Self.buttonSlot)
+        var fitting = slots > 0 ? wanted : []
+        for button in SideButton.dropOrder where fitting.count > slots { fitting.removeAll { $0 == button } }
+        let column = fitting
+        let sideways = landscape && slots > 0 && column.count < wanted.count
+        return GlassGroup {
+            if sideways {
+                HStack(spacing: 10) { ForEach(wanted) { rightButton($0) } }
+            } else {
+                VStack(spacing: 10) { ForEach(column) { rightButton($0) } }
             }
         }
     }
 
-    /** Wenig Platz: Kompass, Standort, HUD (Navigation) und 3D; ganz knapp nur Kompass und Standort. */
     @ViewBuilder
-    private func reducedRightButtonItems(minimal: Bool) -> some View {
-        if showCompass {
+    private func rightButton(_ button: SideButton) -> some View {
+        switch button {
+        case .compass:
             CompassButton(direction: model.mapDirection, northUp: model.northUpNavigation) { model.compassTapped() }
-        }
-        if !minimal {
-            if model.navigationActive {
-                MapButton(text: "HUD") { headUp = .headUp }
-                    .accessibilityLabel("Head-up-Anzeige")
-            } else if settings.newDesign {
-                MoreMapMenu(open: { sheet = $0 }, miniPlayerShown: $miniPlayerShown, weatherPillShown: $weatherPillShown)
-            }
-            if settings.mapEngine.supports3D {
-                MapButton(text: model.is3DEnabled ? "2D" : "3D") { model.toggle3D() }
-            }
-        }
-        if !model.followEnabled {
+                .transition(.scale.combined(with: .opacity))
+        case .more:
+            MoreMapMenu(open: { sheet = $0 }, miniPlayerShown: $miniPlayerShown, weatherPillShown: $weatherPillShown)
+        case .headUp:
+            MapButton(text: "HUD") { headUp = .headUp }
+                .accessibilityLabel("Head-up-Anzeige")
+        case .journey:
+            JourneyMenuButton()
+        case .music:
+            MapButton(symbol: "music.note") { if widgetsInBar { sheet = .music } else { miniPlayerShown.toggle() } }
+                .accessibilityLabel("Musik")
+        case .weather:
+            // Wetter-Pille unter der Navigationsleiste ein-/ausblenden (Route bleibt sichtbar).
+            MapButton(symbol: "cloud.sun.fill") { weatherPillShown.toggle() }
+                .accessibilityLabel("Wetter")
+        case .threeD:
+            MapButton(text: model.is3DEnabled ? "2D" : "3D") { model.toggle3D() }
+        case .locate:
             MapButton(symbol: "location.fill") { model.recenter() }
         }
-    }
-
-    @ViewBuilder
-    private var rightButtonItems: some View {
-        if settings.newDesign && !model.navigationActive {
-            if showCompass {
-                CompassButton(direction: model.mapDirection, northUp: model.northUpNavigation) { model.compassTapped() }
-                    .transition(.scale.combined(with: .opacity))
-            }
-            MoreMapMenu(open: { sheet = $0 }, miniPlayerShown: $miniPlayerShown, weatherPillShown: $weatherPillShown)
-            if settings.mapEngine.supports3D {
-                MapButton(text: model.is3DEnabled ? "2D" : "3D") { model.toggle3D() }
-            }
-            if !model.followEnabled {
-                MapButton(symbol: "location.fill") { model.recenter() }
-            }
-        } else {
-            classicRightButtonItems
-        }
-    }
-
-    @ViewBuilder
-    private var classicRightButtonItems: some View {
-            if showCompass {
-                CompassButton(direction: model.mapDirection, northUp: model.northUpNavigation) { model.compassTapped() }
-                    .transition(.scale.combined(with: .opacity))
-            }
-            if model.navigationActive {
-                MapButton(text: "HUD") { headUp = .headUp }
-                    .accessibilityLabel("Head-up-Anzeige")
-            }
-            if !settings.newDesign, model.navigationActive || settings.travelGuide { JourneyMenuButton() }
-            if settings.musicButton {
-                MapButton(symbol: "music.note") { miniPlayerShown.toggle() }
-                    .accessibilityLabel("Musik")
-            }
-            if settings.weatherButton {
-                // Wetter-Pille unter der Navigationsleiste ein-/ausblenden (Route bleibt sichtbar).
-                MapButton(symbol: "cloud.sun.fill") { weatherPillShown.toggle() }
-                    .accessibilityLabel("Wetter")
-            }
-            if settings.mapEngine.supports3D {
-                MapButton(text: model.is3DEnabled ? "2D" : "3D") { model.toggle3D() }
-            }
-            if !model.followEnabled {
-                MapButton(symbol: "location.fill") { model.recenter() }
-            }
     }
 }
 

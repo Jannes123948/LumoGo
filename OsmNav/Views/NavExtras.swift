@@ -1,52 +1,73 @@
 import SwiftUI
 
 /**
- * Rastanlagen voraus (unten rechts, nur auf der Autobahn): je Anlage die Symbole wie auf dem blauen
- * Schild (Tanken, Laden, Essen, Café, WC, Parken), darunter Entfernung und Name; die nächste oben.
+ * Links über dem Tempo: auf der Autobahn je Rastanlage eine Bank, sonst eine Zapfsäule für die nächste
+ * Tankstelle — nur das kleine Schild und darunter die Entfernung, ohne Hintergrund-Balken (Nutzerwunsch).
+ * Das Nächste steht unten am Tempo, im Querformat links.
  */
-struct RestStopPanel: View {
+struct RestStopSigns: View {
     let stops: [RestStopAhead]
+    var horizontal = false
     @EnvironmentObject private var settings: AppSettings
 
+    static let spacing: CGFloat = 8
+    static func itemHeight(large: Bool) -> CGFloat { large ? 60 : 52 }
+
     var body: some View {
-        VStack(alignment: .trailing, spacing: 8) {
-            ForEach(stops, id: \.id) { stop in
-                card(stop)
-            }
+        if horizontal {
+            HStack(spacing: Self.spacing) { ForEach(stops, id: \.id) { sign($0) } }
+        } else {
+            VStack(spacing: Self.spacing) { ForEach(stops.reversed(), id: \.id) { sign($0) } }
         }
     }
 
-    private func card(_ stop: RestStopAhead) -> some View {
+    private func sign(_ stop: RestStopAhead) -> some View {
         let large = settings.largeHud
-        let side: CGFloat = large ? 26 : 22
-        return VStack(alignment: .leading, spacing: 5) {
-            HStack(spacing: 4) {
-                ForEach(Array(stop.symbols.prefix(5)), id: \.self) { name in
-                    Image(systemName: name)
-                        .font(.system(size: side * 0.58, weight: .bold))
-                        .foregroundStyle(.white)
-                        .frame(width: side, height: side)
-                        .background(MotorwayRow.signBlue, in: RoundedRectangle(cornerRadius: 5, style: .continuous))
+        let side: CGFloat = large ? 38 : 34
+        return VStack(spacing: 2) {
+            Group {
+                switch stop.kind {
+                case .rest: BenchShape().fill(.white).frame(width: side * 0.66, height: side * 0.66)
+                case .fuel: Image(systemName: "fuelpump.fill").font(.system(size: side * 0.5, weight: .bold)).foregroundStyle(.white)
                 }
             }
-            HStack(alignment: .firstTextBaseline, spacing: 6) {
-                Text(stop.distanceText)
-                    .font(.system(size: large ? 18 : 15, weight: .bold))
-                    .monospacedDigit()
-                    .fixedSize()
-                Text(stop.title)
-                    .font(.system(size: large ? 14 : 12, weight: .semibold))
-                    .opacity(0.85)
-                    .lineLimit(1)
-            }
+            .frame(width: side, height: side)
+            .background(MotorwayRow.signBlue, in: RoundedRectangle(cornerRadius: 8, style: .continuous))
+            .shadow(color: .black.opacity(0.3), radius: 2, y: 1)
+            // Heller bzw. dunkler Rand statt Hintergrund, damit die Zahl auf der Karte lesbar bleibt.
+            Text(stop.distanceText)
+                .font(.system(size: large ? 15 : 13, weight: .heavy))
+                .monospacedDigit()
+                .foregroundStyle(.primary)
+                .shadow(color: Color(.systemBackground), radius: 1)
+                .shadow(color: Color(.systemBackground), radius: 1)
+                .shadow(color: Color(.systemBackground), radius: 2)
+                .fixedSize()
+                .frame(height: large ? 20 : 16)
         }
-        .foregroundStyle(settings.hudText)
-        .padding(.horizontal, 10)
-        .padding(.vertical, 8)
-        .frame(maxWidth: large ? 220 : 180, alignment: .leading)
-        .glassPanel(tint: settings.hudBackground.opacity(settings.hudOpacity), cornerRadius: 14)
+        .frame(minWidth: horizontal ? 44 : 60)
         .accessibilityElement(children: .ignore)
         .accessibilityLabel("\(stop.title), \(stop.distanceText)")
+    }
+}
+
+/** Parkbank von vorn (dafür gibt es kein passendes SF-Symbol): zwei Lehnenbretter, Sitz, Beine. */
+struct BenchShape: Shape {
+    /** x, y, Breite, Höhe in Anteilen der Kantenlänge; gleich in der iOS-12-Kopie. */
+    private static let bars: [(CGFloat, CGFloat, CGFloat, CGFloat)] = [
+        (0.06, 0.14, 0.88, 0.15), (0.06, 0.35, 0.88, 0.15), (0, 0.58, 1, 0.14),
+        (0.17, 0.14, 0.09, 0.5), (0.74, 0.14, 0.09, 0.5), (0.1, 0.65, 0.1, 0.25), (0.8, 0.65, 0.1, 0.25),
+    ]
+
+    func path(in rect: CGRect) -> Path {
+        let side = min(rect.width, rect.height)
+        let x = rect.midX - side / 2, y = rect.midY - side / 2
+        var path = Path()
+        for bar in Self.bars {
+            path.addRoundedRect(in: CGRect(x: x + bar.0 * side, y: y + bar.1 * side, width: bar.2 * side, height: bar.3 * side),
+                                cornerSize: CGSize(width: side * 0.04, height: side * 0.04))
+        }
+        return path
     }
 }
 
@@ -123,7 +144,41 @@ struct WeatherPill: View {
     }
 }
 
-/** Wetter für die Pille: beim Einblenden und danach höchstens alle 10 Minuten (nach Fehler alle 30 s). */
+/** Wetter in der Navi-Leiste (Neues Widget-Design): Symbol, darunter die Temperatur; Tippen öffnet das Wetter-Blatt. */
+struct BarWeather: View {
+    @EnvironmentObject private var model: AppModel
+    @EnvironmentObject private var settings: AppSettings
+    @StateObject private var loader = WeatherPillLoader()
+    let onOpen: () -> Void
+    private static let minute = Timer.publish(every: 60, on: .main, in: .common).autoconnect()
+
+    var body: some View {
+        let now = loader.weather?.now
+        Button(action: onOpen) {
+            VStack(spacing: 2) {
+                Image(systemName: WeatherCode.symbol(now?.weatherCode ?? 3))
+                    .symbolRenderingMode(.hierarchical)
+                    .font(.system(size: 23, weight: .semibold))
+                    .frame(height: 26)
+                    // Noch kein Wetter geladen: blasse Wolke und „–“.
+                    .opacity(now == nil ? 0.5 : 1)
+                Text(verbatim: now.map { "\(Int($0.temperature.rounded()))°" } ?? "–")
+                    .font(.subheadline.weight(.bold))
+                    .lineLimit(1)
+                    .minimumScaleFactor(0.7)
+            }
+            .foregroundStyle(settings.hudText)
+            .frame(width: 42)
+            .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+        .accessibilityLabel(Text(verbatim: now.map { "\(L("Wetter")), \(Int($0.temperature.rounded()))°, \(WeatherCode.text($0.weatherCode))" } ?? L("Wetter")))
+        .onAppear { loader.load(model.currentPosition) }
+        .onReceive(Self.minute) { _ in loader.load(model.currentPosition) }
+    }
+}
+
+/** Wetter für Pille und Navi-Leiste: beim Einblenden und danach höchstens alle 10 Minuten (nach Fehler alle 30 s). */
 @MainActor
 private final class WeatherPillLoader: ObservableObject {
     @Published var weather: (now: RouteWeatherPoint, inOneHour: RouteWeatherPoint)?

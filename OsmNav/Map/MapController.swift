@@ -133,10 +133,17 @@ final class MapController: NSObject, MLNMapViewDelegate, UIGestureRecognizerDele
     /** Weiter als das (GPS-Sprung, Neustart) springt der Pfeil direkt. */
     private static let maxGlideMeters = 150.0
     /** Anteil der Kartenhöhe, um den der Mittelpunkt in der Navigation nach unten rückt (Pfeil bei ≈ 70 %). */
-    private static let puckLowInsetFraction = 0.4
-    /** Wo der Pfeil dann auf dem Bildschirm steht (Mitte des eingerückten Bereichs) — für die
-     *  Straßennamen-Leiste direkt darunter. */
-    static let puckLowScreenFraction = puckLowInsetFraction + (1 - puckLowInsetFraction) / 2
+    private static let puckLowInsetFraction: CGFloat = 0.4
+    /**
+     * Bildschirmhöhe der Pfeilmitte (auch für die Straßennamen-Leiste direkt darunter). [covered] = Höhe, die
+     * das offene Hochwisch-Menü samt Leiste unten verdeckt: Dann rückt der Pfeil mit seinem Straßennamen darüber.
+     */
+    static func puckY(height: CGFloat, covered: CGFloat, low: Bool = true) -> CGFloat {
+        let normal = height * (low ? puckLowInsetFraction + (1 - puckLowInsetFraction) / 2 : 0.5)
+        guard covered > 0 else { return normal }
+        // Unter der Pfeilmitte: Abstand, Namensleiste (36) und etwas Luft.
+        return min(normal, max(height - covered - puckLabelOffset - 36 - 8, height * 0.3))
+    }
     /** Halbe Pfeilgröße + Abstand: so weit unter der Pfeilmitte beginnt die Namensleiste. */
     static let puckLabelOffset: CGFloat = 23 + 8
     private var selectedPoi: LatLon?
@@ -735,15 +742,31 @@ final class MapController: NSObject, MLNMapViewDelegate, UIGestureRecognizerDele
         applyContentInset()
     }
 
+    /** Offenes Hochwisch-Menü: So viel ist unten verdeckt, der Pfeil rückt in die freie Karte darüber. 0 = Menü zu. */
+    func setCovered(_ height: CGFloat) {
+        guard abs(height - covered) > 0.5 else { return }
+        covered = height
+        applyContentInset()
+    }
+
+    /** Um so viel steht der Pfeil wegen des offenen Menüs höher (weniger Karte voraus). */
+    var puckLift: CGFloat {
+        guard let height = mapView?.bounds.height else { return 0 }
+        return Self.puckY(height: height, covered: 0, low: puckLow) - Self.puckY(height: height, covered: covered, low: puckLow)
+    }
+
+    private var covered: CGFloat = 0
     private var puckLow = false
     private var leftInset: CGFloat = 0
 
     private func applyContentInset(animated: Bool = true) {
         guard let mapView else { return }
-        if puckLow || leftInset > 0 {
+        if puckLow || leftInset > 0 || covered > 0 {
             mapView.automaticallyAdjustsContentInset = false
-            let top = puckLow ? mapView.bounds.height * Self.puckLowInsetFraction : 0
-            mapView.setContentInset(UIEdgeInsets(top: top, left: leftInset, bottom: 0, right: 0), animated: animated, completionHandler: nil)
+            // Der Pfeil steht in der Mitte zwischen den Rändern: tiefer = Rand oben, höher = Rand unten.
+            let height = mapView.bounds.height
+            let shift = 2 * Self.puckY(height: height, covered: covered, low: puckLow) - height
+            mapView.setContentInset(UIEdgeInsets(top: max(shift, 0), left: leftInset, bottom: max(-shift, 0), right: 0), animated: animated, completionHandler: nil)
         } else if !mapView.automaticallyAdjustsContentInset {
             mapView.setContentInset(.zero, animated: animated, completionHandler: nil)
             mapView.automaticallyAdjustsContentInset = true

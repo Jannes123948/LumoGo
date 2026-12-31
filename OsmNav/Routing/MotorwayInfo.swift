@@ -14,10 +14,6 @@ struct MotorwayPoi: Identifiable, Equatable {
     let along: Double
     /** Hier verlässt die Route die Autobahn (bzw. wechselt sie). */
     var isOurExit = false
-    /** Mitte der Rastanlage laut OSM (für die Abfrage, was es dort gibt); nil = nur Ausfahrt-Knoten bekannt. */
-    var areaPoint: LatLon?
-    /** Was es an der Rastanlage gibt; nil = (noch) unbekannt. */
-    var amenities: Set<RestAmenity>?
 
     var symbol: String {
         switch kind {
@@ -29,7 +25,7 @@ struct MotorwayPoi: Identifiable, Equatable {
     }
 }
 
-/** Angebot an einer Rastanlage (für die Symbole unten rechts). */
+/** Angebot an einer Rastanlage (Pausenplaner). */
 enum RestAmenity: String, CaseIterable {
     case fuel, charging, food, cafe, toilets, playground
 
@@ -68,14 +64,24 @@ enum RestAmenity: String, CaseIterable {
     }
 }
 
-/** Rastanlage voraus (Symbole unten rechts): Name, Entfernung, Angebot. */
+/** Schild links über dem Tempo: Rastanlage (Bank, nur Autobahn) oder nächste Tankstelle (Zapfsäule, übrige Straßen). */
 struct RestStopAhead: Equatable {
+    enum Kind: Equatable { case rest, fuel }
+
     let id: String
+    let kind: Kind
     let title: String
     let distanceText: String
-    /** SF-Symbole in fester Reihenfolge (Tanken, Laden, Essen, Café, WC, Parken). */
-    let symbols: [String]
-    let isServices: Bool
+}
+
+/** Tankstelle direkt an der Route. */
+struct FuelStop: Equatable {
+    let id: String
+    let name: String
+    /** Strecke ab Routenstart. */
+    let along: Double
+    /** Stelle auf der Route (ist dort Autobahn, zählt die Tankstelle nicht). */
+    let foot: LatLon
 }
 
 /** Was die Leiste anzeigt: Eintrag + Entfernung ab der aktuellen Position. */
@@ -155,8 +161,6 @@ enum MotorwayInfo {
         let name: String?
         let point: LatLon
         let services: Bool
-        /** `toilets=yes` an der Anlage selbst (häufig bei Parkplätzen). */
-        var toilets = false
     }
 
     /**
@@ -185,49 +189,33 @@ enum MotorwayInfo {
             let lon = (el["lon"] as? Double) ?? ((el["center"] as? [String: Any])?["lon"] as? Double)
             guard let lat, let lon else { return nil }
             let name = tags["name"].flatMap { $0.trimmingCharacters(in: .whitespaces).isEmpty ? nil : $0 }
-            return RestAreaPlace(id: "\(type)\(id)", name: name, point: LatLon(lat, lon), services: tags["highway"] == "services",
-                                 toilets: tags["toilets"] == "yes")
+            return RestAreaPlace(id: "\(type)\(id)", name: name, point: LatLon(lat, lon), services: tags["highway"] == "services")
         }
     }
-
-    private static let amenityPattern = "^(fuel|charging_station|restaurant|fast_food|food_court|cafe|toilets)$"
 
     /**
-     * Was es an den Rastanlagen [pois] gibt (Tankstelle, Essen, WC …): eine Overpass-Abfrage rund um
-     * jede Anlage; jede Einrichtung zählt zur nächstgelegenen Anlage (höchstens 450 m entfernt).
-     * Ergebnis: POI-ID → Angebot (auch leer = abgefragt, nichts gefunden).
+     * Offene Tankstellen direkt an der Route (höchstens 100 m daneben) zwischen [from] und [to]
+     * (Meter ab Routenstart). Laut OSM gerade geschlossene entfallen; ohne Öffnungszeiten zählen sie mit.
      */
-    static func fetchAmenities(_ pois: [MotorwayPoi]) async throws -> [String: Set<RestAmenity>] {
-        let areas = pois.compactMap { poi in poi.areaPoint.map { (poi.id, $0) } }
-        guard !areas.isEmpty else { return [:] }
-        let parts = areas.map { String(format: "nwr[\"amenity\"~\"%@\"](around:400,%.5f,%.5f);", amenityPattern, $0.1.latitude, $0.1.longitude) }
-        let query = "[out:json][timeout:40];(" + parts.joined() + ");out tags center qt;"
-        let data = try await OverpassClient.rawQuery(query, retryCount: 2)
-        guard let root = try JSONSerialization.jsonObject(with: data) as? [String: Any],
-              let elements = root["elements"] as? [[String: Any]] else { throw AppError.parse }
-        var result: [String: Set<RestAmenity>] = [:]
-        for (id, _) in areas { result[id] = [] }
-        for el in elements {
-            guard let tags = el["tags"] as? [String: String], let amenity = tags["amenity"].flatMap(RestAmenity.init(osmAmenity:)) else { continue }
-            let lat = (el["lat"] as? Double) ?? ((el["center"] as? [String: Any])?["lat"] as? Double)
-            let lon = (el["lon"] as? Double) ?? ((el["center"] as? [String: Any])?["lon"] as? Double)
-            guard let lat, let lon else { continue }
-            let point = LatLon(lat, lon)
-            guard let nearest = areas.min(by: { GeoUtils.distanceMeters($0.1, point) < GeoUtils.distanceMeters($1.1, point) }),
-                  GeoUtils.distanceMeters(nearest.1, point) <= 450 else { continue }
-            result[nearest.0, default: []].insert(amenity)
+    static func fetchFuelStops(line: [LatLon], cumulative: [Double], from: Double, to: Double) async throws -> [FuelStop] {
+        guard line.count >= 2, to > from else { return [] }
+        // Nur das Teilstück: Führt die Route später noch einmal hier vorbei, stimmt die Entfernung trotzdem.
+        var part = [AlongRouteSearch.point(at: from, on: line, cumulative: cumulative)]
+        for i in line.indices where cumulative[i] > from && cumulative[i] < to { part.append(line[i]) }
+        part.append(AlongRouteSearch.point(at: to, on: line, cumulative: cumulative))
+        let lengths = AlongRouteSearch.cumulativeDistances(part)
+        let simplified = AlongRouteSearch.simplify(part, cumulative: lengths, spacing: max(200, (to - from) / 100))
+        // Breiter fragen, weil die vereinfachte Linie Kurven abschneidet; danach exakt filtern.
+        let places = try await OverpassClient.fetchAlongLine(simplified, radiusMeters: 300, tags: [("amenity", "fuel")],
+                                                             fallbackName: String(localized: "Tankstelle"))
+        return places.compactMap { place -> FuelStop? in
+            if let raw = place.openingHours, let hours = OpeningHours.parse(raw), !hours.status().isOpen { return nil }
+            let (along, offset) = AlongRouteSearch.project(LatLon(place.lat, place.lon), onto: part, cumulative: lengths)
+            guard offset <= 100 else { return nil }
+            return FuelStop(id: "fuel-\(place.lat),\(place.lon)", name: place.name, along: from + along,
+                            foot: AlongRouteSearch.point(at: along, on: part, cumulative: lengths))
         }
-        return result
-    }
-
-    /** Symbole einer Rastanlage; ohne bekannte Angebote nach Art (Rastanlage: Tanken + Essen). */
-    static func restSymbols(_ poi: MotorwayPoi) -> [String] {
-        var amenities = poi.amenities ?? []
-        // Rastanlagen haben (fast) immer Tankstelle + Essen — in OSM fehlt das oft.
-        if poi.kind == .services, amenities.isDisjoint(with: [.fuel, .food]) {
-            amenities.formUnion([.fuel, .food])
-        }
-        return RestAmenity.allCases.filter { amenities.contains($0) }.map(\.symbol) + ["parkingsign"]
+        .sorted { $0.along < $1.along }
     }
 
     /** Die nächsten Rastanlagen voraus (bis zur eigenen Ausfahrt, höchstens [maxAhead]). */
@@ -237,8 +225,7 @@ enum MotorwayInfo {
                              && $0.along - traveled <= maxAhead && $0.along <= ownExit + 300 }
             .sorted { $0.along < $1.along }
             .prefix(limit)
-            .map { RestStopAhead(id: $0.id, title: $0.title, distanceText: FormatUtils.formatDistance($0.along - traveled),
-                                 symbols: restSymbols($0), isServices: $0.kind == .services) }
+            .map { RestStopAhead(id: $0.id, kind: .rest, title: $0.title, distanceText: FormatUtils.formatDistance($0.along - traveled)) }
     }
 
     /**
@@ -267,17 +254,11 @@ enum MotorwayInfo {
                     let old = result[i]
                     result[i] = MotorwayPoi(id: old.id, kind: .services, title: old.title, ref: nil, along: old.along, isOurExit: old.isOurExit)
                 }
-                if result[i].areaPoint == nil {
-                    result[i].areaPoint = place.point
-                    if place.toilets { result[i].amenities = [.toilets] }
-                }
                 continue
             }
             if added.contains(where: { abs($0.along - along) < 800 }) { continue }
-            var poi = MotorwayPoi(id: place.id, kind: place.services ? .services : .restArea,
+            let poi = MotorwayPoi(id: place.id, kind: place.services ? .services : .restArea,
                                   title: place.name ?? (place.services ? String(localized: "Rastanlage") : String(localized: "Parkplatz")), ref: nil, along: along)
-            poi.areaPoint = place.point
-            if place.toilets { poi.amenities = [.toilets] }
             added.append(poi)
         }
         return (result + added).sorted { $0.along < $1.along }

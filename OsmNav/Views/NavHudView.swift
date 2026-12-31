@@ -186,13 +186,27 @@ struct NavBottomBar: View {
     /** So breit ist „Ankunft“ in der jeweiligen Schrift (wächst mit der Schriftgröße des iPhones). */
     @ScaledMetric(relativeTo: .title3) private var wordWidth: CGFloat = 78
     @ScaledMetric(relativeTo: .title2) private var largeWordWidth: CGFloat = 88
+    private let onMusic: () -> Void
+    private let onWeather: () -> Void
+
+    init(onMusic: @escaping () -> Void, onWeather: @escaping () -> Void) {
+        self.onMusic = onMusic
+        self.onWeather = onWeather
+    }
 
     var body: some View {
-        // Wenig Breite (Querformat: schmale Spalte links): „Beenden“ nur als ✕ und Texte einzeilig —
-        // sonst wurden die Wörter mitten im Wort umbrochen (Nutzermeldung).
-        ViewThatFits(in: .horizontal) {
-            row(compact: false)
-            row(compact: true)
+        VStack(spacing: 0) {
+            // Neues Widget-Design: Musikzeile oben in der Leiste, Wetter links neben der Ankunft.
+            if settings.barWidgets, settings.musicButton { BarMusicRow(onOpen: onMusic) }
+            HStack(spacing: 8) {
+                if settings.barWidgets, settings.weatherButton { BarWeather(onOpen: onWeather) }
+                // Wenig Breite (Querformat: schmale Spalte links): „Beenden“ nur als ✕ und Texte einzeilig —
+                // sonst wurden die Wörter mitten im Wort umbrochen (Nutzermeldung).
+                ViewThatFits(in: .horizontal) {
+                    row(compact: false)
+                    row(compact: true)
+                }
+            }
         }
         .foregroundStyle(settings.hudText)
         .padding(16)

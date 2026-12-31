@@ -345,6 +345,8 @@ final class AppSettings: ObservableObject {
     @Published var liquidGlass: Bool { didSet { defaults.set(liquidGlass, forKey: LiquidGlass.settingsKey) } }
     /** „Neues Design (Beta)“: aufgeräumter Hauptbildschirm (`Views/NewDesign.swift`). */
     @Published var newDesign: Bool { didSet { defaults.set(newDesign, forKey: "new_design") } }
+    /** „Neues Widget-Design (Beta)“: Musik und Wetter während der Navigation in der unteren Leiste statt oben. */
+    @Published var barWidgets: Bool { didSet { defaults.set(barWidgets, forKey: "bar_widgets") } }
     /** Jahreszeiten-Deko über der Karte (`Map/SeasonalDecor.swift`). */
     @Published var seasonalDecor: Bool { didSet { defaults.set(seasonalDecor, forKey: "seasonal_decor") } }
     /** Teile der Jahreszeiten-Deko: fallender Schnee & Co., Figur auf der Navi-Leiste, Logo im Jahreszeiten-Look. */
@@ -385,7 +387,7 @@ final class AppSettings: ObservableObject {
     @Published var maneuverArrow: Bool { didSet { defaults.set(maneuverArrow, forKey: "maneuver_arrow") } }
     /** Auf der Autobahn: nächste Ausfahrten und Rastanlagen. */
     @Published var motorwayBar: Bool { didSet { defaults.set(motorwayBar, forKey: "motorway_bar") } }
-    /** Auf der Autobahn: nächste Rastanlagen mit Symbolen (Tanken, Essen, WC …) unten rechts. */
+    /** Schilder links über dem Tempo: Rastanlagen (Autobahn) bzw. nächste Tankstelle (übrige Straßen). */
     @Published var restAreaPanel: Bool { didSet { defaults.set(restAreaPanel, forKey: "rest_area_panel") } }
     /** Head-up-Anzeige gespiegelt (Spiegelung in der Windschutzscheibe). */
     @Published var headUpMirror: Bool { didSet { defaults.set(headUpMirror, forKey: "head_up_mirror") } }
@@ -658,6 +660,7 @@ final class AppSettings: ObservableObject {
         largeHud = defaults.object(forKey: "large_hud") as? Bool ?? false
         liquidGlass = defaults.object(forKey: LiquidGlass.settingsKey) as? Bool ?? true
         newDesign = defaults.object(forKey: "new_design") as? Bool ?? false
+        barWidgets = defaults.object(forKey: "bar_widgets") as? Bool ?? false
         seasonalDecor = defaults.object(forKey: "seasonal_decor") as? Bool ?? true
         seasonalParticles = defaults.object(forKey: "seasonal_particles") as? Bool ?? true
         seasonalMapParticles = defaults.object(forKey: "seasonal_map_particles") as? Bool ?? true
@@ -892,6 +895,7 @@ final class AppSettings: ObservableObject {
         largeHud = false
         liquidGlass = true
         newDesign = false
+        barWidgets = false
         seasonalDecor = true
         seasonalParticles = true
         seasonalMapParticles = true
