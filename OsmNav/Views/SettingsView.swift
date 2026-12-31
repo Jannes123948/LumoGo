@@ -546,7 +546,7 @@ private struct DesignSettingsPage: View {
                         if on, settings.musicButton { MusicControl.shared.requestAccess { _ in } }
                     }
             } footer: {
-                Text("Musik und Wetter sitzen während der Navigation in der unteren Leiste statt als Karten oben: links das Wetter-Symbol mit der Temperatur, darüber eine Musikzeile, solange ein Lied läuft oder pausiert ist. Antippen öffnet das Wetter bzw. den großen Player.")
+                Text("Musik und Wetter sitzen während der Navigation in der unteren Leiste statt als Karten oben: links das Wetter-Symbol mit der Temperatur, darüber eine Musikzeile, solange ein Lied läuft oder pausiert ist. Antippen öffnet das Wetter bzw. den großen Player. Die Knöpfe rechts auf der Karte blenden beides aus und wieder ein.")
             }
             Section {
                 SettingToggle("Jahreszeiten-Deko", symbol: "snowflake", color: .cyan, isOn: $settings.seasonalDecor)
@@ -1486,11 +1486,37 @@ private struct VoiceSettingsPage: View {
                     Button("Tempo zurücksetzen") { settings.speechRate = SpeechService.defaultRate }
                 }
             } header: {
-                Text("Stimme")
+                Text("Stimme für die Navigation")
             } footer: {
                 Text(voices.contains { $0.quality == .premium }
                      ? "Tipp: Premium-Stimmen klingen am natürlichsten."
                      : "Viel bessere Stimmen gibt es kostenlos: iPhone-Einstellungen → Bedienungshilfen → Gesprochene Inhalte → Stimmen → Deutsch → z.B. „Anna (Premium)“ oder „Helena (Premium)“ laden. Danach erscheinen sie hier.")
+            }
+            .disabled(!settings.voiceEnabled)
+            Section {
+                Picker(selection: $settings.storyVoiceIdentifier) {
+                    Text("Wie Navigation").tag("")
+                    ForEach(voices) { voice in
+                        Text("\(voice.name) · \(voice.qualityLabel)").tag(voice.id)
+                    }
+                } label: {
+                    SettingsRow(title: "Stimme", symbol: "headphones", color: .orange)
+                }
+                SliderRow(title: "Tempo", symbol: "speedometer", color: .blue, minIcon: "tortoise", maxIcon: "hare") {
+                    Slider(value: $settings.storyRate, in: 0.4...0.62)
+                }
+                Button {
+                    model.previewStoryVoice()
+                } label: {
+                    Label("Probe anhören", systemImage: "play.circle.fill")
+                }
+                if settings.storyRate != SpeechService.defaultStoryRate {
+                    Button("Tempo zurücksetzen") { settings.storyRate = SpeechService.defaultStoryRate }
+                }
+            } header: {
+                Text("Stimme für Geschichten")
+            } footer: {
+                Text("Geschichten aus dem Reiseführer können eine eigene Stimme und ein eigenes Tempo haben. Kommt eine Navi-Ansage, macht die Geschichte Pause und erzählt danach weiter.")
             }
             .disabled(!settings.voiceEnabled)
             Section {

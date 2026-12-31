@@ -197,9 +197,9 @@ struct NavBottomBar: View {
     var body: some View {
         VStack(spacing: 0) {
             // Neues Widget-Design: Musikzeile oben in der Leiste, Wetter links neben der Ankunft.
-            if settings.barWidgets, settings.musicButton { BarMusicRow(onOpen: onMusic) }
+            if settings.barWidgets, settings.musicButton, settings.barMusicShown { BarMusicRow(onOpen: onMusic) }
             HStack(spacing: 8) {
-                if settings.barWidgets, settings.weatherButton { BarWeather(onOpen: onWeather) }
+                if settings.barWidgets, settings.weatherButton, settings.barWeatherShown { BarWeather(onOpen: onWeather) }
                 // Wenig Breite (Querformat: schmale Spalte links): „Beenden“ nur als ✕ und Texte einzeilig —
                 // sonst wurden die Wörter mitten im Wort umbrochen (Nutzermeldung).
                 ViewThatFits(in: .horizontal) {

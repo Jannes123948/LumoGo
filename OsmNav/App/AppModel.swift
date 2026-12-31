@@ -39,8 +39,7 @@ final class AppModel: ObservableObject {
     /** Reiseführer (Geschichten unterwegs) und Begleiter der Fahrt (Grenzen, Fortschritt, Abzeichen). */
     private(set) lazy var guide = TravelGuide(settings: settings, speak: { [weak self] sentences, done in
         guard let self else { return done(false) }
-        self.speech.tellStory(sentences, voiceIdentifier: self.settings.voiceIdentifier.isEmpty ? nil : self.settings.voiceIdentifier,
-                              rate: self.settings.speechRate, volume: self.settings.speechVolume, duckOthers: self.settings.duckMusic, completion: done)
+        self.tellStory(sentences, completion: done)
     }, silence: { [weak self] in self?.speech.stopStory() })
     private(set) lazy var journey = JourneyTracker(settings: settings) { [weak self] text in self?.say(text) }
     private let roadSnapper = RoadSnapper()
@@ -354,6 +353,7 @@ final class AppModel: ObservableObject {
             // Karte verschieben schließt Suchliste + Tastatur (wie bei Google/Apple Maps).
             if self.showSearchResults || self.searchFocused { self.dismissSearch() }
             if self.followEnabled { self.followEnabled = false }
+            self.recenterZoom = nil
             // Selbst verschoben: nicht mehr automatisch nachführen.
             self.routeFit = nil
         }
@@ -1486,7 +1486,7 @@ final class AppModel: ObservableObject {
             updateCurrentSpeed(loc)
             updateFreeRoadName(raw)
             updateCompanions(display, speedMps: Double(speedKmh ?? 0) / 3.6, tracker: nil)
-            if followEnabled { map.followPuck(pitch: currentTilt()) }
+            if followEnabled { map.followPuck(zoom: idleFollowZoom, pitch: currentTilt()) }
             return
         }
 
@@ -1615,7 +1615,7 @@ final class AppModel: ObservableObject {
             lastDisplayPosition = display
             map.updatePuck(display, heading: navBearing)
             // Im Stand kommt kein Fix mehr — sonst rückte nur der Pfeil auf die Straße und stand neben der Mitte.
-            if followEnabled { map.followPuck(pitch: currentTilt()) }
+            if followEnabled { map.followPuck(zoom: idleFollowZoom, pitch: currentTilt()) }
         }
     }
 
@@ -2472,6 +2472,18 @@ final class AppModel: ObservableObject {
         say(String(localized: "In 300 Metern rechts abbiegen auf Hauptstraße. Danach links halten."), interrupt: true, force: true)
     }
 
+    /** Hörprobe für Geschichten: Jahrhundert, Jahreszahl und Herrschername sind für die Stimmen am schwierigsten. */
+    func previewStoryVoice() {
+        tellStory([String(localized: "Es war einmal eine Burg aus dem 14. Jahrhundert."),
+                   String(localized: "Im Jahr 1742 zog dort Graf Otto II. ein und blieb bis an sein Lebensende.")]) { _ in }
+    }
+
+    private func tellStory(_ sentences: [String], completion: @escaping (Bool) -> Void) {
+        let voice = settings.storyVoiceIdentifier.isEmpty ? settings.voiceIdentifier : settings.storyVoiceIdentifier
+        speech.tellStory(sentences, voiceIdentifier: voice.isEmpty ? nil : voice, rate: settings.storyRate,
+                         volume: settings.speechVolume, duckOthers: settings.duckMusic, completion: completion)
+    }
+
     /** Kleinster Winkel zwischen zwei Richtungen (0…180°). */
     private static func angleDifference(_ a: Double, _ b: Double) -> Double {
         let d = abs(a - b).truncatingRemainder(dividingBy: 360)
@@ -2501,9 +2513,16 @@ final class AppModel: ObservableObject {
         if navigationActive {
             map.ease(center: center, zoom: navZoom(loc.speed), pitch: currentTilt(), heading: cameraHeading(), duration: 0.8)
         } else {
-            map.ease(center: center, pitch: currentTilt(), duration: 0.8)
+            // Weit herausgezoomt: auch wieder heran (vorher blieb der Zoom stehen, Nutzermeldung).
+            let zoom = map.zoomLevel < 15 ? 16 : map.zoomLevel
+            recenterZoom = (zoom, Date().addingTimeInterval(2.5))
+            map.ease(center: center, zoom: zoom, pitch: currentTilt(), duration: 0.8)
         }
     }
+
+    /** Ziel-Zoom des Standort-Knopfs: Ein GPS-Punkt während der Kamerafahrt bricht sie ab, das Folgen führt sie dann zu Ende. */
+    private var recenterZoom: (zoom: Double, until: Date)?
+    private var idleFollowZoom: Double? { recenterZoom.flatMap { $0.until > Date() ? $0.zoom : nil } }
 
     func toggle3D() {
         is3DEnabled.toggle()

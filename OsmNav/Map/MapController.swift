@@ -118,6 +118,8 @@ final class MapController: NSObject, MLNMapViewDelegate, UIGestureRecognizerDele
     private struct CameraFollow {
         let fromZoom: Double, fromPitch: Double, fromHeading: Double
         let toZoom: Double?, toPitch: Double?, toHeading: Double?
+        /** So weit lag die Kartenmitte beim Start neben dem Pfeil (Standort-Knopf) — wird gleitend abgebaut statt zu springen. */
+        let offsetLat: Double, offsetLon: Double
     }
     private struct PuckAnimation {
         let from: LatLon, to: LatLon
@@ -716,9 +718,11 @@ final class MapController: NSObject, MLNMapViewDelegate, UIGestureRecognizerDele
     func followPuck(zoom: Double? = nil, pitch: Double? = nil, heading: Double? = nil) {
         guard let mapView else { return }
         if var animation = puckAnimation {
+            let center = mapView.centerCoordinate, from = drawnPuck?.0 ?? animation.from
             animation.camera = CameraFollow(
                 fromZoom: mapView.zoomLevel, fromPitch: Double(mapView.camera.pitch), fromHeading: mapView.direction,
-                toZoom: zoom, toPitch: pitch, toHeading: heading
+                toZoom: zoom, toPitch: pitch, toHeading: heading,
+                offsetLat: center.latitude - from.latitude, offsetLon: center.longitude - from.longitude
             )
             puckAnimation = animation
         } else if let (position, _) = puck {
@@ -798,9 +802,10 @@ final class MapController: NSObject, MLNMapViewDelegate, UIGestureRecognizerDele
             let zoom = camera.fromZoom + ((camera.toZoom ?? camera.fromZoom) - camera.fromZoom) * t
             let pitch = camera.fromPitch + ((camera.toPitch ?? camera.fromPitch) - camera.fromPitch) * t
             let heading = Self.interpolateAngle(camera.fromHeading, camera.toHeading ?? camera.fromHeading, t)
+            let center = LatLon(position.latitude + camera.offsetLat * (1 - t), position.longitude + camera.offsetLon * (1 - t))
             mapView.setCamera(MLNMapCamera(
-                lookingAtCenter: position.coordinate,
-                altitude: Self.altitude(forZoom: zoom, pitch: pitch, latitude: position.latitude, viewHeight: Double(mapView.bounds.height)),
+                lookingAtCenter: center.coordinate,
+                altitude: Self.altitude(forZoom: zoom, pitch: pitch, latitude: center.latitude, viewHeight: Double(mapView.bounds.height)),
                 pitch: CGFloat(pitch),
                 heading: heading
             ), animated: false)

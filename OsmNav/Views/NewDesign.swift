@@ -429,11 +429,13 @@ struct NavActionsPanel: View {
         ]
         if settings.musicButton {
             list.append(Action(id: "music", title: L("Musik"), symbol: "music.note", tint: .pink) {
-                if settings.barWidgets { onMusic() } else { miniPlayerShown.toggle() }
+                if !settings.barWidgets { miniPlayerShown.toggle() } else if MusicControl.shared.toggleBarRow(settings) { onMusic() }
             })
         }
-        if settings.weatherButton, !settings.barWidgets {
-            list.append(Action(id: "weather", title: L("Wetter"), symbol: "cloud.sun.fill", tint: .cyan) { weatherPillShown.toggle() })
+        if settings.weatherButton {
+            list.append(Action(id: "weather", title: L("Wetter"), symbol: "cloud.sun.fill", tint: .cyan) {
+                if settings.barWidgets { settings.barWeatherShown.toggle() } else { weatherPillShown.toggle() }
+            })
         }
         if settings.travelGuide {
             list.append(Action(id: "story", title: L("Geschichte"), symbol: "headphones", tint: .orange) { model.tellSomething() })

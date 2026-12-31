@@ -12659,18 +12659,18 @@
         }
       }
     },
-    "Musik und Wetter sitzen während der Navigation in der unteren Leiste statt als Karten oben: links das Wetter-Symbol mit der Temperatur, darüber eine Musikzeile, solange ein Lied läuft oder pausiert ist. Antippen öffnet das Wetter bzw. den großen Player.": {
+    "Musik und Wetter sitzen während der Navigation in der unteren Leiste statt als Karten oben: links das Wetter-Symbol mit der Temperatur, darüber eine Musikzeile, solange ein Lied läuft oder pausiert ist. Antippen öffnet das Wetter bzw. den großen Player. Die Knöpfe rechts auf der Karte blenden beides aus und wieder ein.": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Musik und Wetter sitzen während der Navigation in der unteren Leiste statt als Karten oben: links das Wetter-Symbol mit der Temperatur, darüber eine Musikzeile, solange ein Lied läuft oder pausiert ist. Antippen öffnet das Wetter bzw. den großen Player."
+            "value": "Musik und Wetter sitzen während der Navigation in der unteren Leiste statt als Karten oben: links das Wetter-Symbol mit der Temperatur, darüber eine Musikzeile, solange ein Lied läuft oder pausiert ist. Antippen öffnet das Wetter bzw. den großen Player. Die Knöpfe rechts auf der Karte blenden beides aus und wieder ein."
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "During navigation, music and weather sit in the bottom bar instead of cards at the top: the weather symbol with the temperature on the left, and a music row above it while a song is playing or paused. Tap to open the weather or the large player."
+            "value": "During navigation, music and weather sit in the bottom bar instead of cards at the top: the weather symbol with the temperature on the left, and a music row above it while a song is playing or paused. Tap to open the weather or the large player. The buttons on the right of the map hide and show both."
           }
         }
       }
@@ -18256,6 +18256,102 @@
           "stringUnit": {
             "state": "translated",
             "value": "Voice"
+          }
+        }
+      }
+    },
+    "Stimme für die Navigation": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stimme für die Navigation"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Navigation voice"
+          }
+        }
+      }
+    },
+    "Stimme für Geschichten": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stimme für Geschichten"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Story voice"
+          }
+        }
+      }
+    },
+    "Wie Navigation": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wie Navigation"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Same as navigation"
+          }
+        }
+      }
+    },
+    "Geschichten aus dem Reiseführer können eine eigene Stimme und ein eigenes Tempo haben. Kommt eine Navi-Ansage, macht die Geschichte Pause und erzählt danach weiter.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Geschichten aus dem Reiseführer können eine eigene Stimme und ein eigenes Tempo haben. Kommt eine Navi-Ansage, macht die Geschichte Pause und erzählt danach weiter."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Travel guide stories can have their own voice and speed. When a navigation announcement comes up, the story pauses and then continues."
+          }
+        }
+      }
+    },
+    "Es war einmal eine Burg aus dem 14. Jahrhundert.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Es war einmal eine Burg aus dem 14. Jahrhundert."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Once upon a time there was a castle from the 14th century."
+          }
+        }
+      }
+    },
+    "Im Jahr 1742 zog dort Graf Otto II. ein und blieb bis an sein Lebensende.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Im Jahr 1742 zog dort Graf Otto II. ein und blieb bis an sein Lebensende."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "In 1742, Count Otto II moved in and stayed for the rest of his life."
           }
         }
       }

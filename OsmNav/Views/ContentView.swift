@@ -606,10 +606,9 @@ struct ContentView: View {
         case .more: return compact
         case .headUp: return nav && !inMenu
         case .journey: return !settings.newDesign && (nav || settings.travelGuide)
-        // Neues Widget-Design: beides sitzt in der Leiste. Im klassischen Design (ohne Hochwisch-Menü) bleibt
-        // der Musik-Knopf, sonst ließe sich unterwegs keine Musik starten.
-        case .music: return settings.musicButton && !compact && !inMenu && !(widgetsInBar && settings.newDesign)
-        case .weather: return settings.weatherButton && !compact && !inMenu && !widgetsInBar
+        // Auch im Neuen Widget-Design: Die Knöpfe blenden Musik und Wetter in der Leiste aus und ein (Nutzerwunsch).
+        case .music: return settings.musicButton && !compact && !inMenu
+        case .weather: return settings.weatherButton && !compact && !inMenu
         case .threeD: return settings.mapEngine.supports3D
         case .locate: return !model.followEnabled
         }
@@ -648,11 +647,13 @@ struct ContentView: View {
         case .journey:
             JourneyMenuButton()
         case .music:
-            MapButton(symbol: "music.note") { if widgetsInBar { sheet = .music } else { miniPlayerShown.toggle() } }
+            MapButton(symbol: "music.note") {
+                if !widgetsInBar { miniPlayerShown.toggle() } else if MusicControl.shared.toggleBarRow(settings) { sheet = .music }
+            }
                 .accessibilityLabel("Musik")
         case .weather:
             // Wetter-Pille unter der Navigationsleiste ein-/ausblenden (Route bleibt sichtbar).
-            MapButton(symbol: "cloud.sun.fill") { weatherPillShown.toggle() }
+            MapButton(symbol: "cloud.sun.fill") { if widgetsInBar { settings.barWeatherShown.toggle() } else { weatherPillShown.toggle() } }
                 .accessibilityLabel("Wetter")
         case .threeD:
             MapButton(text: model.is3DEnabled ? "2D" : "3D") { model.toggle3D() }

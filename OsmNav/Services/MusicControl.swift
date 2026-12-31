@@ -72,6 +72,13 @@ final class MusicControl: NSObject, ObservableObject {
 
     // MARK: Zustand
 
+    /** Musik-Knopf im Neuen Widget-Design: Zeile in der Leiste aus-/einblenden. true = es läuft nichts, großen Player öffnen. */
+    func toggleBarRow(_ settings: AppSettings) -> Bool {
+        let playing = nowPlaying != nil
+        settings.barMusicShown = !(settings.barMusicShown && playing)
+        return !playing
+    }
+
     var nowPlaying: MusicNowPlaying? {
         guard accessStatus == .authorized, let item = player.nowPlayingItem else { return nil }
         let id = item.persistentID
