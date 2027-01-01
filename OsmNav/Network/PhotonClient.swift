@@ -10,6 +10,17 @@ enum PhotonClient {
     private static let session = HTTP.session(requestTimeout: 8)
 
     static func search(_ query: String, near: LatLon?) async throws -> [SearchResult] {
+        let query = SearchRanking.cleaned(query)
+        let hits = try await fetch(query, near: near)
+        // Nichts in der Nähe: zusammengeschrieben noch einmal („Kauf land“), nahe Treffer davon zuerst.
+        if let near = near, !SearchRanking.hasNear(hits, near: near), let joined = SearchRanking.joined(query),
+           let more = try? await fetch(joined, near: near), SearchRanking.hasNear(more, near: near) {
+            return SearchRanking.arranged(more, query: joined, near: near)
+        }
+        return SearchRanking.arranged(hits, query: query, near: near)
+    }
+
+    private static func fetch(_ query: String, near: LatLon?) async throws -> [SearchRanking.Hit] {
         var params: [(String, String)] = [
             ("q", query),
             ("limit", "8"),
@@ -31,8 +42,9 @@ enum PhotonClient {
             if let e = p.extent, e.count == 4 {
                 bbox = BoundingBox(south: min(e[1], e[3]), north: max(e[1], e[3]), west: min(e[0], e[2]), east: max(e[0], e[2]))
             }
-            return SearchResult(displayName: displayName(p), lat: feature.geometry.coordinates[1],
-                                lon: feature.geometry.coordinates[0], boundingBox: bbox)
+            let result = SearchResult(displayName: displayName(p), lat: feature.geometry.coordinates[1],
+                                      lon: feature.geometry.coordinates[0], boundingBox: bbox)
+            return SearchRanking.Hit(result: result, osmKey: p.osm_key ?? "", name: p.name ?? "")
         }
     }
 
@@ -72,5 +84,6 @@ enum PhotonClient {
         let state: String?
         let country: String?
         let extent: [Double]?
+        let osm_key: String?
     }
 }

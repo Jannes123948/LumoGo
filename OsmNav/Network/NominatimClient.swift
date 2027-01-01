@@ -14,7 +14,7 @@ enum NominatimClient {
      */
     static func search(_ query: String, near: LatLon? = nil) async throws -> [SearchResult] {
         var params: [(String, String)] = [
-            ("q", query),
+            ("q", SearchRanking.cleaned(query)),
             ("format", "json"),
             ("limit", "6"),
             ("accept-language", AppLanguage.code)
@@ -26,15 +26,17 @@ enum NominatimClient {
         }
         let data = try await HTTP.data(session, for: URLRequest(url: HTTP.url("https://nominatim.openstreetmap.org/search", params)))
         guard let items = try? JSONDecoder().decode([Item].self, from: data) else { throw AppError.parse }
-        return items.compactMap { item in
+        let hits = items.compactMap { item -> SearchRanking.Hit? in
             guard let lat = Double(item.lat), let lon = Double(item.lon) else { return nil }
             // Nominatim liefert [south, north, west, east] als Strings.
             var bbox: BoundingBox?
             if let b = item.boundingbox?.compactMap(Double.init), b.count == 4 {
                 bbox = BoundingBox(south: b[0], north: b[1], west: b[2], east: b[3])
             }
-            return SearchResult(displayName: item.display_name, lat: lat, lon: lon, boundingBox: bbox)
+            let result = SearchResult(displayName: item.display_name, lat: lat, lon: lon, boundingBox: bbox)
+            return SearchRanking.Hit(result: result, osmKey: item.class ?? "", name: item.display_name.components(separatedBy: ",").first ?? "")
         }
+        return SearchRanking.arranged(hits, query: SearchRanking.cleaned(query), near: near)
     }
 
     /** Kurze Adresse eines Punkts („Bautzner Straße 12, Dresden“); nil = nichts gefunden. */
@@ -70,5 +72,6 @@ enum NominatimClient {
         let lat: String
         let lon: String
         let boundingbox: [String]?
+        let `class`: String?
     }
 }

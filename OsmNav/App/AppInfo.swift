@@ -7,5 +7,5 @@ enum AppInfo {
     }
 
     /** Lustiger Codename je Version — bei jedem Release einen neuen eintragen. */
-    static let codename = "Plauder-Papagei"
+    static let codename = "Schilder-Schildkröte"
 }
