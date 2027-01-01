@@ -1,14 +1,12 @@
 import SwiftUI
 
-/** „Mein Auto“: wo es steht, seit wann, Notiz, Parkzeit-Erinnerung, zu Fuß hinführen. */
+/** „Mein Auto“: wo es steht, seit wann, Notiz, Parkuhr, zu Fuß hinführen. */
 struct ParkingSheet: View {
     @EnvironmentObject private var model: AppModel
     @EnvironmentObject private var settings: AppSettings
     @Environment(\.dismiss) private var dismiss
     @State private var note = ""
     @State private var confirmForget = false
-
-    private static let reminderOptions = [15, 30, 60, 90, 120, 180, 240]
 
     var body: some View {
         NavigationStack {
@@ -62,27 +60,7 @@ struct ParkingSheet: View {
                         Text("Notiz")
                     }
 
-                    Section {
-                        Picker(selection: Binding(
-                            get: { car.reminder.map { _ in -1 } ?? 0 },
-                            set: { minutes in
-                                // -1 = die schon gesetzte Erinnerung, nichts ändern.
-                                if minutes != -1 { model.setParkingReminder(minutes: minutes > 0 ? minutes : nil) }
-                            }
-                        )) {
-                            Text("Aus").tag(0)
-                            if let reminder = car.reminder {
-                                Text("um \(reminder.formatted(date: .omitted, time: .shortened))").tag(-1)
-                            }
-                            ForEach(Self.reminderOptions, id: \.self) { minutes in
-                                Text(minutes < 60 ? "in \(minutes) min" : minutes % 60 == 0 ? "in \(minutes / 60) h" : "in \(minutes / 60) h \(minutes % 60) min").tag(minutes)
-                            }
-                        } label: {
-                            SettingsRow(title: "Parkzeit-Erinnerung", symbol: "timer", color: .orange)
-                        }
-                    } footer: {
-                        Text("Eine Mitteilung erinnert dich, wenn der Parkschein abläuft.")
-                    }
+                    ParkingTimerSection(car: car)
 
                     Section {
                         Button("Hier geparkt (aktueller Standort)") { model.rememberParkingHere() }

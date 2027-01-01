@@ -6289,22 +6289,6 @@
         }
       }
     },
-    "Eine Mitteilung erinnert dich, wenn der Parkschein abläuft.": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Eine Mitteilung erinnert dich, wenn der Parkschein abläuft."
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "A notification reminds you when your parking ticket expires."
-          }
-        }
-      }
-    },
     "Einige Autobahnabschnitte kosten Maut.": {
       "localizations": {
         "de": {
@@ -14916,6 +14900,406 @@
         }
       }
     },
+    "Parkuhr": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Parkuhr"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Parking timer"
+          }
+        }
+      }
+    },
+    "Parkschein": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Parkschein"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ticket"
+          }
+        }
+      }
+    },
+    "Parkscheibe": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Parkscheibe"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Parking disc"
+          }
+        }
+      }
+    },
+    "Höchstparkdauer": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Höchstparkdauer"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Maximum stay"
+          }
+        }
+      }
+    },
+    "Parkscheibe stellen auf": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Parkscheibe stellen auf"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Set parking disc to"
+          }
+        }
+      }
+    },
+    "Parken bis": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Parken bis"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Park until"
+          }
+        }
+      }
+    },
+    "Bezahlt bis": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bezahlt bis"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Paid until"
+          }
+        }
+      }
+    },
+    "Parkuhr starten": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Parkuhr starten"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Start parking timer"
+          }
+        }
+      }
+    },
+    "Parkuhr ausschalten": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Parkuhr ausschalten"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Turn off parking timer"
+          }
+        }
+      }
+    },
+    "30 Minuten verlängern": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "30 Minuten verlängern"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Extend by 30 minutes"
+          }
+        }
+      }
+    },
+    "LumoGo erinnert dich rechtzeitig zum Losgehen und noch einmal, wenn die Parkzeit abläuft. Der Fußweg zählt von dort, wo LumoGo zuletzt offen war. Die Parkscheibe wird nach deutscher Regel auf die nächste halbe Stunde gestellt.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "LumoGo erinnert dich rechtzeitig zum Losgehen und noch einmal, wenn die Parkzeit abläuft. Der Fußweg zählt von dort, wo LumoGo zuletzt offen war. Die Parkscheibe wird nach deutscher Regel auf die nächste halbe Stunde gestellt."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "LumoGo reminds you in time to head back and again when your parking time runs out. The walk is counted from where LumoGo was last open. The parking disc is set to the next half hour, as required in Germany."
+          }
+        }
+      }
+    },
+    "Fußweg zum Auto einrechnen": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fußweg zum Auto einrechnen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Include walk to the car"
+          }
+        }
+      }
+    },
+    "Restzeit auf der Karte": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Restzeit auf der Karte"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Time left on the map"
+          }
+        }
+      }
+    },
+    "Die Parkuhr stellst du im Blatt „Mein Auto“: mit Parkschein oder Parkscheibe. Mit Fußweg erinnert LumoGo umso früher, je weiter du vom Auto weg bist.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Die Parkuhr stellst du im Blatt „Mein Auto“: mit Parkschein oder Parkscheibe. Mit Fußweg erinnert LumoGo umso früher, je weiter du vom Auto weg bist."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Set the parking timer under “My car”, with a ticket or a parking disc. With the walk included, LumoGo reminds you earlier the farther you are from the car."
+          }
+        }
+      }
+    },
+    "noch %lld min": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "noch %lld min"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld min left"
+          }
+        }
+      }
+    },
+    "noch %lld h %lld min": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "noch %lld h %lld min"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$lld h %2$lld min left"
+          }
+        }
+      }
+    },
+    "seit %lld min abgelaufen": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "seit %lld min abgelaufen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "expired %lld min ago"
+          }
+        }
+      }
+    },
+    "seit %lld h %lld min abgelaufen": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "seit %lld h %lld min abgelaufen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "expired %1$lld h %2$lld min ago"
+          }
+        }
+      }
+    },
+    "bis %@": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "bis %@"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "until %@"
+          }
+        }
+      }
+    },
+    "Losgehen um %@": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Losgehen um %@"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Leave at %@"
+          }
+        }
+      }
+    },
+    "Jetzt zum Auto gehen": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jetzt zum Auto gehen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Head to your car now"
+          }
+        }
+      }
+    },
+    "Parkscheibe auf %@": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Parkscheibe auf %@"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Parking disc at %@"
+          }
+        }
+      }
+    },
+    "Die Parkzeit endet um %@.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Die Parkzeit endet um %@."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your parking time ends at %@."
+          }
+        }
+      }
+    },
+    "Fußweg etwa %lld min.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fußweg etwa %lld min."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "About %lld min on foot."
+          }
+        }
+      }
+    },
+    "Parkzeit abgelaufen": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Parkzeit abgelaufen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Parking time expired"
+          }
+        }
+      }
+    },
     "Parkplätze am Ziel gefunden.": {
       "localizations": {
         "de": {
@@ -14928,38 +15312,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Parking found near your destination."
-          }
-        }
-      }
-    },
-    "Parkzeit läuft ab": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Parkzeit läuft ab"
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Parking time is running out"
-          }
-        }
-      }
-    },
-    "Parkzeit-Erinnerung": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Parkzeit-Erinnerung"
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Parking reminder"
           }
         }
       }
@@ -21925,54 +22277,6 @@
         }
       }
     },
-    "in %lld h": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "in %lld h"
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "in %lld h"
-          }
-        }
-      }
-    },
-    "in %lld h %lld min": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "in %lld h %lld min"
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "in %lld h %lld min"
-          }
-        }
-      }
-    },
-    "in %lld min": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "in %lld min"
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "in %lld min"
-          }
-        }
-      }
-    },
     "km": {
       "localizations": {
         "de": {
@@ -24341,22 +24645,6 @@
         }
       }
     },
-    "Leeren": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Leeren"
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Clear"
-          }
-        }
-      }
-    },
     "Nochmal gesehen": {
       "localizations": {
         "de": {
@@ -24517,22 +24805,6 @@
         }
       }
     },
-    "Dein Stand": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Dein Stand"
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Your progress"
-          }
-        }
-      }
-    },
     "%lld× gesehen, zuerst %@": {
       "localizations": {
         "de": {
@@ -24545,22 +24817,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Seen %lld times, first %@"
-          }
-        }
-      }
-    },
-    "Gesammelt": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Gesammelt"
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Collected"
           }
         }
       }
@@ -24673,6 +24929,262 @@
           "stringUnit": {
             "state": "translated",
             "value": "A file with favorites, saved routes, trip log (without recorded tracks), your own markers, collected licence plates and the parking spot — e.g. in “Files”, via AirDrop or mail to yourself. Restoring merges: what exists stays, what is missing is added. GPX tours and settings are not included."
+          }
+        }
+      }
+    },
+    "Alle anzeigen": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alle anzeigen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Show all"
+          }
+        }
+      }
+    },
+    "Aus der Sammlung entfernen": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aus der Sammlung entfernen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Remove from collection"
+          }
+        }
+      }
+    },
+    "Bundesländer": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bundesländer"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "German states"
+          }
+        }
+      }
+    },
+    "Deine Sammlung": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deine Sammlung"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your collection"
+          }
+        }
+      }
+    },
+    "Lange drücken, um ein Kennzeichen zu entfernen.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lange drücken, um ein Kennzeichen zu entfernen."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Press and hold to remove a plate."
+          }
+        }
+      }
+    },
+    "Neu in deiner Sammlung!": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Neu in deiner Sammlung!"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "New in your collection!"
+          }
+        }
+      }
+    },
+    "Neues Bundesland: %@!": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Neues Bundesland: %@!"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "New state: %@!"
+          }
+        }
+      }
+    },
+    "Noch nicht gesehen": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Noch nicht gesehen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Not seen yet"
+          }
+        }
+      }
+    },
+    "Schon %lld× gesehen": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Schon %lld× gesehen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Already seen %lld×"
+          }
+        }
+      }
+    },
+    "Stimme im Spiel": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stimme im Spiel"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Voice in the game"
+          }
+        }
+      }
+    },
+    "Welches Kennzeichen siehst du?": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Welches Kennzeichen siehst du?"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Which plate do you see?"
+          }
+        }
+      }
+    },
+    "Wie bei der Navigation": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wie bei der Navigation"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Same as navigation"
+          }
+        }
+      }
+    },
+    "Zuletzt gesehen": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zuletzt gesehen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Recently seen"
+          }
+        }
+      }
+    },
+    "Am häufigsten": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Am häufigsten"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Most seen"
+          }
+        }
+      }
+    },
+    "A–Z": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A–Z"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A–Z"
+          }
+        }
+      }
+    },
+    "Neueste": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Neueste"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Newest"
           }
         }
       }

@@ -27,6 +27,9 @@ struct Plate: Equatable {
         }
         return result
     }
+
+    /** Name für Listen: Herkunft, sonst der erste Kreis. */
+    var title: String { plainOrigin.isEmpty ? (districts.first ?? code) : plainOrigin }
 }
 
 enum Plates {
@@ -67,6 +70,16 @@ enum Plates {
         plates.values.filter { $0.states.contains(state) }.count
     }
 
+    /** Anzahl der Kürzel je Land (einmal gezählt, die Übersicht fragt oft danach). */
+    static let totals: [String: Int] = all.values.reduce(into: [:]) { totals, plate in
+        for state in plate.states { totals[state, default: 0] += 1 }
+    }
+
+    /** Alle Kürzel eines Landes, alphabetisch. */
+    static func plates(in state: String) -> [Plate] {
+        all.values.filter { $0.states.contains(state) }.sorted { $0.code.localizedCompare($1.code) == .orderedAscending }
+    }
+
     // MARK: - Ausland
 
     struct Country: Equatable {
@@ -97,6 +110,29 @@ struct SeenPlate: Codable, Hashable, Identifiable {
 
     /** „D:WOR“ bzw. „X:CH“ — „B“ ist sonst Berlin und Belgien zugleich. */
     var id: String { (foreign ? "X:" : "D:") + code }
+}
+
+/** Reihenfolge im Sammelalbum. */
+enum PlateSort: String, CaseIterable, Identifiable {
+    case newest, name, count
+    var id: String { rawValue }
+
+    var label: String {
+        switch self {
+        case .newest: return L("Neueste")
+        case .name: return L("A–Z")
+        case .count: return L("Am häufigsten")
+        }
+    }
+
+    /** Die Sammlung liegt schon mit dem neuesten Kennzeichen zuerst vor. */
+    func apply(_ plates: [SeenPlate]) -> [SeenPlate] {
+        switch self {
+        case .newest: return plates
+        case .name: return plates.sorted { $0.code.localizedCompare($1.code) == .orderedAscending }
+        case .count: return plates.sorted { ($1.count, $0.code) < ($0.count, $1.code) }
+        }
+    }
 }
 
 /** Stand des Spiels. */

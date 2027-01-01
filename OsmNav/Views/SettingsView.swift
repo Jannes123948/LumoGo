@@ -1424,6 +1424,14 @@ private struct ParkingTripsSettingsPage: View {
                 Text("Kommst du mit dem Auto am Ziel an (oder beendest die Navigation kurz davor), merkt sich LumoGo, wo es steht: Auto-Symbol auf der Karte und Auto-Knopf links — mit Adresse, Notiz, Parkzeit-Erinnerung und „Zu Fuß hinführen“.")
             }
             Section {
+                SettingToggle("Fußweg zum Auto einrechnen", symbol: "figure.walk", color: .green, isOn: $settings.parkingTimerWalk)
+                SettingToggle("Restzeit auf der Karte", symbol: "timer", color: .orange, isOn: $settings.parkingTimerOnMap)
+            } header: {
+                Text("Parkuhr")
+            } footer: {
+                Text("Die Parkuhr stellst du im Blatt „Mein Auto“: mit Parkschein oder Parkscheibe. Mit Fußweg erinnert LumoGo umso früher, je weiter du vom Auto weg bist.")
+            }
+            Section {
                 SettingToggle("Parken am Ziel vorschlagen", symbol: "parkingsign.circle.fill", color: .blue, isOn: $settings.destinationParking)
             } footer: {
                 Text("Etwa 1,5 km vor dem Ziel schlägt LumoGo Parkplätze und Parkhäuser in Laufweite vor. Nimmst du einen an, führt die Navigation dorthin und danach zu Fuß weiter. Freie Plätze und Preise sind nicht bekannt (OpenStreetMap, nur online).")

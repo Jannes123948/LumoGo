@@ -83,8 +83,14 @@ struct SearchPanel: View {
                 } else {
                     WaypointsCard()
                 }
-            } else if !model.searchFocused, let start = model.returnTripOffer {
-                ReturnTripChip(start: start)
+            } else if !model.searchFocused {
+                if settings.parkingTimerOnMap, settings.parkingMemory, let car = model.parkedCar, let expires = car.expires,
+                   !ParkingTimer.isLongOver(expires) {
+                    ParkingTimerChip(car: car, expires: expires)
+                }
+                if let start = model.returnTripOffer {
+                    ReturnTripChip(start: start)
+                }
             }
         }
     }

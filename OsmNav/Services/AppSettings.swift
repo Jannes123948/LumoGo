@@ -264,6 +264,8 @@ final class AppSettings: ObservableObject {
     @Published var plateGame: Bool { didSet { defaults.set(plateGame, forKey: "plate_game") } }
     @Published var plateForeign: Bool { didSet { defaults.set(plateForeign, forKey: "plate_foreign") } }
     @Published var plateVoice: Bool { didSet { defaults.set(plateVoice, forKey: "plate_voice") } }
+    /** Eigene Stimme fürs Kennzeichen-Spiel; leer = dieselbe wie bei den Navi-Ansagen. */
+    @Published var plateVoiceIdentifier: String { didSet { defaults.set(plateVoiceIdentifier, forKey: "plate_voice_identifier") } }
     /** Fahrstil-Auswertung je Fahrt, auf der Karte der Fahrt, als Wochenübersicht. */
     @Published var drivingStyle: Bool { didSet { defaults.set(drivingStyle, forKey: "driving_style") } }
     @Published var drivingStyleMap: Bool { didSet { defaults.set(drivingStyleMap, forKey: "driving_style_map") } }
@@ -413,6 +415,9 @@ final class AppSettings: ObservableObject {
     @Published var tunnelMode: Bool { didSet { defaults.set(tunnelMode, forKey: "tunnel_mode") } }
     /** Parkplatz bei Ankunft merken, Auto-Symbol auf der Karte. */
     @Published var parkingMemory: Bool { didSet { defaults.set(parkingMemory, forKey: "parking_memory") } }
+    /** Parkuhr: Fußweg zum Auto einrechnen, Restzeit unter der Suchleiste. */
+    @Published var parkingTimerWalk: Bool { didSet { defaults.set(parkingTimerWalk, forKey: "parking_timer_walk") } }
+    @Published var parkingTimerOnMap: Bool { didSet { defaults.set(parkingTimerOnMap, forKey: "parking_timer_on_map") } }
     /** Aus anderen Apps geteilte Orte übernehmen; [sharedPlaceRoute] = gleich Route berechnen. */
     @Published var sharedPlaces: Bool { didSet { defaults.set(sharedPlaces, forKey: "shared_places") } }
     @Published var sharedPlaceRoute: Bool { didSet { defaults.set(sharedPlaceRoute, forKey: "shared_place_route") } }
@@ -623,6 +628,7 @@ final class AppSettings: ObservableObject {
         plateGame = defaults.object(forKey: "plate_game") as? Bool ?? true
         plateForeign = defaults.object(forKey: "plate_foreign") as? Bool ?? true
         plateVoice = defaults.object(forKey: "plate_voice") as? Bool ?? true
+        plateVoiceIdentifier = defaults.string(forKey: "plate_voice_identifier") ?? ""
         drivingStyle = defaults.object(forKey: "driving_style") as? Bool ?? true
         drivingStyleMap = defaults.object(forKey: "driving_style_map") as? Bool ?? true
         drivingStyleWeeks = defaults.object(forKey: "driving_style_weeks") as? Bool ?? true
@@ -706,6 +712,8 @@ final class AppSettings: ObservableObject {
         musicShowNext = defaults.object(forKey: "music_show_next") as? Bool ?? true
         tunnelMode = defaults.object(forKey: "tunnel_mode") as? Bool ?? true
         parkingMemory = defaults.object(forKey: "parking_memory") as? Bool ?? true
+        parkingTimerWalk = defaults.object(forKey: "parking_timer_walk") as? Bool ?? true
+        parkingTimerOnMap = defaults.object(forKey: "parking_timer_on_map") as? Bool ?? true
         sharedPlaces = defaults.object(forKey: "shared_places") as? Bool ?? true
         sharedPlaceRoute = defaults.object(forKey: "shared_place_route") as? Bool ?? true
         alternativeRoutes = defaults.object(forKey: "alternative_routes") as? Bool ?? true
@@ -870,6 +878,7 @@ final class AppSettings: ObservableObject {
         plateGame = true
         plateForeign = true
         plateVoice = true
+        plateVoiceIdentifier = ""
         drivingStyle = true
         drivingStyleMap = true
         drivingStyleWeeks = true
@@ -945,6 +954,8 @@ final class AppSettings: ObservableObject {
         musicShowNext = true
         tunnelMode = true
         parkingMemory = true
+        parkingTimerWalk = true
+        parkingTimerOnMap = true
         sharedPlaces = true
         sharedPlaceRoute = true
         alternativeRoutes = true
